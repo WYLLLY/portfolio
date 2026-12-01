@@ -26,8 +26,7 @@ export default function CvPage() {
         <h1>Curriculum vitae</h1>
         <p>
           Junior Software Engineer | Python Backend Developer<br />
-          Paris, France · English C1 · German B1<br />
-          42 Piscine · August
+          Paris, France · English C1 · German B1
         </p>
       </header>
       <section className={styles.section} aria-labelledby="cv-downloads">
