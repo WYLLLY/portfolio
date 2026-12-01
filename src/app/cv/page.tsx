@@ -24,7 +24,11 @@ export default function CvPage() {
       <header className={styles.header}>
         <p className="eyebrow">William Decatoire</p>
         <h1>Curriculum vitae</h1>
-        <p>Junior Software Engineer | Python Backend Developer<br />Paris, France</p>
+        <p>
+          Junior Software Engineer | Python Backend Developer<br />
+          Paris, France · English C1 · German B1<br />
+          42 Piscine · August
+        </p>
       </header>
       <section className={styles.section} aria-labelledby="cv-downloads">
         <h2 id="cv-downloads">Download my CV</h2>
