@@ -94,13 +94,15 @@ export default function Home() {
       <section className="home-engineering shell" id="engineering" aria-labelledby="engineering-title">
         <div className="home-section-header">
           <div><p className="home-section-index">02 / ENGINEERING</p><h2 id="engineering-title">How I work.</h2></div>
-          <p>Systems are shaped by the decisions that remain sound when conditions change.</p>
+          <p>I define the problem, review the implementation, and verify the result.</p>
         </div>
         <div className="home-engineering-grid">
-          <p className="home-engineering-intro">I focus on backend engineering with Python, building reliable APIs and data-intensive systems.</p>
+          <p className="home-engineering-intro">I build Python backends and use tests to check how they behave under failure.</p>
           <div className="home-capabilities" aria-label="Engineering skills">
             <div><h3>Backend focus</h3><p>FastAPI, PostgreSQL, SQLAlchemy, Redis, and asynchronous processing. My work spans API design, data modeling, transactions, concurrency, idempotency, authentication, testing, and durable AI workflows with validated tool calling.</p></div>
-            <div><h3>Engineering workflow</h3><p>Good working proficiency in Linux, alongside Git, Docker, pytest, Ruff, mypy, GitHub Actions, and AI coding agents such as Codex. I use approved specifications, test-first implementation, independent code review, and verification against real PostgreSQL and Redis.</p></div>
+            <div><h3>Computer Science</h3><p>Data structures and algorithms, with attention to time and space complexity, invariants, and edge cases. <Link className="inline-link" href="/projects/python-dsa">Explore Python DSA</Link>.</p></div>
+            <div><h3>Agentic Development</h3><p>I break problems into tasks and define the specification, constraints, and acceptance criteria before delegating scoped work to Claude Code and OpenAI Codex. I keep implementation and AI-assisted code review separate, use test-driven development, and decide what to accept after reviewing the diff and verifying the results.</p></div>
+            <div><h3>Engineering tools</h3><p>I work in Linux with Git, Docker, pytest, Ruff, mypy, and GitHub Actions. I run integration tests against real PostgreSQL and Redis where behaviour depends on them.</p></div>
             <div><h3>Certification goals</h3><p>Targeting {site.certificationGoals.map((goal, index) => <span key={goal.code}>{index > 0 ? " and " : ""}<a className="inline-link" href={goal.href}>{goal.code} — {goal.title}</a></span>)}. These are goals, not certifications already earned.</p></div>
             <div><h3>Currently developing</h3><p>I am building practical experience with message queues, observability, cloud infrastructure, Terraform, Kubernetes, and production operations.</p></div>
           </div>
