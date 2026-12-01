@@ -495,3 +495,19 @@ h1, h2, h3, p { margin-top: 0; }
 .workspace-figure img { display: block; width: 100%; height: auto; }
 .workspace-figure figcaption { padding: 18px 22px; border-top: 1px solid var(--ledger-line); color: var(--ledger-muted); font: 11px/1.8 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 .workspace-figure a { color: var(--ledger-paper); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Future-project plans reuse the project rows and case-study sections. */
+.home-planned { padding-top: 100px; scroll-margin-top: 28px; }
+.planned-card-repository { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 14px 0 24px; color: var(--subtle); font-size: 12px; border-bottom: 1px solid var(--line); }
+.planned-architecture { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.planned-architecture figcaption { color: var(--accent); font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .08em; line-height: 1.7; }
+.planned-architecture ol { list-style: none; padding: 0; margin: 20px 0; }
+.planned-architecture li { padding: 14px 0; border-top: 1px solid var(--line); }
+.planned-architecture h3 { margin: 7px 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.planned-architecture .project-focus { margin: 0; }
+.planned-architecture > p { font-size: 13px; }
+.case-meta { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .home-planned { padding-top: 70px; }
+  .planned-architecture { padding: 16px; }
+}

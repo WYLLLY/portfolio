@@ -1,3 +1,5 @@
+import { plannedProjects } from "./planned-projects";
+
 export type Project = {
   slug: string;
   title: string;
@@ -30,6 +32,22 @@ export type Project = {
     validation?: string;
   };
   repository?: string;
+  repositoryVisibility?: "private" | "public";
+  plan?: {
+    projectNumber: number;
+    goals: string[];
+    stack: string[];
+    architecture: { label: string; detail: string }[];
+    architectureNote: string;
+    challenges: string[];
+    development: string[];
+  };
+  evidence?: {
+    kind: "Result" | "Metric" | "Demo" | "Screenshot";
+    title: string;
+    description: string;
+    href?: string;
+  }[];
 };
 
 export const projects: Project[] = [
@@ -386,6 +404,7 @@ export const projects: Project[] = [
     repository: "https://github.com/WYLLLY/python-dsa",
   },
 
+  ...plannedProjects,
 ];
 
 export function getProject(slug: string) {

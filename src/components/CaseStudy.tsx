@@ -17,7 +17,7 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
     <main id="main" className="case-study shell">
       <Link href="/#projects" className="back-link"><span aria-hidden="true">←</span> All projects</Link>
       <header className="case-header">
-        <p className="eyebrow"><span className="eyebrow-rule" />Personal Engineering Project</p>
+        <p className="eyebrow"><span className="eyebrow-rule" />Personal Engineering Project{project.plan && ` / Project ${project.plan.projectNumber}`}</p>
         <h1>{project.title}</h1>
         <p className="case-deck">{project.summary}</p>
         <div className="case-meta"><StatusBadge status={project.status} /><span>{project.focus}</span></div>
@@ -36,6 +36,21 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
         {children}
         <CaseStudySection title={project.sectionLabels?.overview ?? "Overview"}><p>{project.overview}</p></CaseStudySection>
         <CaseStudySection title={project.sectionLabels?.challenge ?? "Engineering Challenge"}><p>{project.challenge}</p></CaseStudySection>
+        {project.plan && <>
+          <CaseStudySection title="Technical & Business Goals"><ul>{project.plan.goals.map((goal) => <li key={goal}>{goal}</li>)}</ul></CaseStudySection>
+          <CaseStudySection title="Proposed Technology Stack"><ul>{project.plan.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul></CaseStudySection>
+          <CaseStudySection title="Proposed Architecture">
+            <figure className="planned-architecture">
+              <figcaption>PLANNED SYSTEM / CONCEPTUAL FLOW</figcaption>
+              <ol aria-label="Proposed architecture flow">{project.plan.architecture.map((node, index) => (
+                <li key={node.label}><span className="project-focus">{String(index + 1).padStart(2, "0")}{index > 0 && " / ↓"}</span><h3>{node.label}</h3><p>{node.detail}</p></li>
+              ))}</ol>
+              <p>{project.plan.architectureNote}</p>
+            </figure>
+          </CaseStudySection>
+          <CaseStudySection title="Technical Challenges & Skills"><ul>{project.plan.challenges.map((challenge) => <li key={challenge}>{challenge}</li>)}</ul></CaseStudySection>
+          <CaseStudySection title="Development Strategy"><ol>{project.plan.development.map((step) => <li key={step}>{step}</li>)}</ol></CaseStudySection>
+        </>}
         <CaseStudySection title={project.sectionLabels?.scope ?? (project.status === "completed" ? "Implemented Scope" : "Planned Scope")}>
           <ul>{project.scope.map((item) => <li key={item}>{item}</li>)}</ul>
         </CaseStudySection>
@@ -47,9 +62,18 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </CaseStudySection>
         ))}
+        {project.evidence && project.evidence.length > 0 ? (
+          <CaseStudySection title="Project Evidence">{project.evidence.map((item) => (
+            <div key={`${item.kind}-${item.title}`}><h3>{item.kind}: {item.title}</h3><p>{item.description}</p>{item.href && <p><a className="inline-link" href={item.href}>View {item.kind.toLowerCase()} ↗</a></p>}</div>
+          ))}</CaseStudySection>
+        ) : project.plan && (
+          <CaseStudySection title="Future Evidence"><p>Results, measured metrics, demonstrations and screenshots will be added after implementation and verification. None are available yet.</p></CaseStudySection>
+        )}
+        {project.plan && !project.repository && <CaseStudySection title="Repository"><p>A GitHub repository link will be added when available.</p></CaseStudySection>}
         {project.repository && (
           <CaseStudySection title="Repository">
-            <p><a className="inline-link" href={project.repository}>View project repository <span aria-hidden="true">↗</span></a></p>
+            <p><a className="inline-link" href={project.repository}>{project.repositoryVisibility === "private" ? "View private GitHub repository" : "View project repository"} <span aria-hidden="true">↗</span></a></p>
+            {project.repositoryVisibility === "private" && <p>This repository is private. GitHub access is required to view it.</p>}
           </CaseStudySection>
         )}
       </div>
