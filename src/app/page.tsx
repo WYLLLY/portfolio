@@ -5,8 +5,7 @@ import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
 const [payment, orders, ai, production] = projects;
-const additionalProjects = projects.slice(4).filter((project) => !project.plan);
-const comingSoonProjects = projects.filter((project) => project.plan);
+const additionalProjects = projects.slice(4);
 const completedCount = projects.filter((project) => project.status === "completed").length;
 const developingCount = projects.filter((project) => project.status === "in-development").length;
 const plannedCount = projects.filter((project) => project.status === "planned").length;
@@ -41,7 +40,7 @@ export default function Home() {
             <p className="home-section-index">01 / SELECTED WORK</p>
             <h2 id="projects-title">Systems, examined closely.</h2>
           </div>
-          <p>{completedCount} completed projects. {developingCount} in development. {plannedCount} planned.<br />All are personal engineering work.<br /><a href="#planned" className="inline-link">Explore planned projects ↓</a><br /><Link href="/maintenance" className="inline-link">November maintenance reports</Link></p>
+          <p>{completedCount} completed projects. {developingCount} in development. {plannedCount} planned.<br />All are personal engineering work.<br /><Link href="/maintenance" className="inline-link">November maintenance reports</Link></p>
         </div>
 
         <div className="home-project-grid">
@@ -90,19 +89,6 @@ export default function Home() {
           </Link>
         </div>
         <div className="project-list">{additionalProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index + 4} />)}</div>
-      </section>
-
-      <section className="home-planned shell" id="planned" aria-labelledby="planned-title">
-        <div className="home-section-header">
-          <div><p className="home-section-index">UP NEXT / PROJECT PLANS</p><h2 id="planned-title">Planned / Coming Soon</h2></div>
-          <p>Four future projects, from API quality to delivery automation. These pages describe intended work; implementation and results are still to come.</p>
-        </div>
-        <div className="project-list">{comingSoonProjects.map((project, index) => (
-          <div key={project.slug}>
-            <ProjectRow project={project} index={additionalProjects.length + 4 + index} />
-            {project.repository && <p className="planned-card-repository"><a className="inline-link" href={project.repository}>GitHub repository ↗</a><span>{project.repositoryVisibility === "private" ? "Private · access required" : "Public repository"}</span></p>}
-          </div>
-        ))}</div>
       </section>
 
       <section className="home-engineering shell" id="engineering" aria-labelledby="engineering-title">

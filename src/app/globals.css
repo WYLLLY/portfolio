@@ -497,8 +497,6 @@ h1, h2, h3, p { margin-top: 0; }
 .workspace-figure a { color: var(--ledger-paper); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Future-project plans reuse the project rows and case-study sections. */
-.home-planned { padding-top: 100px; scroll-margin-top: 28px; }
-.planned-card-repository { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 14px 0 24px; color: var(--subtle); font-size: 12px; border-bottom: 1px solid var(--line); }
 .planned-architecture { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .planned-architecture figcaption { color: var(--accent); font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .08em; line-height: 1.7; }
 .planned-architecture ol { list-style: none; padding: 0; margin: 20px 0; }
@@ -508,6 +506,5 @@ h1, h2, h3, p { margin-top: 0; }
 .planned-architecture > p { font-size: 13px; }
 .case-meta { flex-wrap: wrap; }
 @media (max-width: 640px) {
-  .home-planned { padding-top: 70px; }
   .planned-architecture { padding: 16px; }
 }
