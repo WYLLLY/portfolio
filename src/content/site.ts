@@ -3,11 +3,11 @@ export const site = {
   role: "Backend Engineer",
   email: "willdec93250@gmail.com",
   github: "https://github.com/WYLLLY",
-  headline: "Building backend systems with a focus on correctness, resilience, and observability.",
+  headline: "Python backend engineering, data structures and algorithms, and supervised agentic development.",
   certificationGoals: [
     { code: "GH-200", title: "GitHub Actions", href: "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/" },
     { code: "GH-600", title: "GitHub Certified: Agentic AI Developer", href: "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/" },
   ],
   description:
-    "William Decatoire is a backend engineer focused on Python, reliable APIs, and data-intensive systems. Explore completed work and ongoing personal engineering projects.",
+    "William Decatoire builds Python backends, practises data structures and algorithms, and supervises agentic development with Claude Code and OpenAI Codex.",
 } as const;

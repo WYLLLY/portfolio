@@ -359,11 +359,11 @@ export const projects: Project[] = [
     slug: "python-dsa",
     title: "Python DSA",
     summary:
-      "A collection of 30 Python problems to practise the patterns behind arrays, trees, graphs and dynamic programming.",
+      "30 algorithm problems in typed Python across 12 categories, with time and space complexity analysis.",
     focus: "Algorithms & problem solving",
     status: "completed",
     completionNote:
-      "30 exercises, from Easy to Hard. Each one includes a typed Python solution, an explanation and tests. The full collection is available on GitHub.",
+      "Each exercise includes a typed solution, an explanation and tests. The GitHub repository includes the problem index, test-first evidence and CI configuration.",
     overview:
       "I put this collection together to work on the fundamentals: searching, grouping values, traversing structures and keeping track of state. The aim is to be able to explain why a solution works and when to use it. Each problem has a rewritten statement, a walkthrough and notes on time and space complexity.",
     challenge:
@@ -374,7 +374,7 @@ export const projects: Project[] = [
       "Heaps, greedy methods and dynamic programming: choosing what to keep now and what information will matter for the next step.",
     ],
     validation: [
-      "Each exercise has pytest examples and edge cases. The collection has 207 passing tests, with checks running on Python 3.12, 3.13 and 3.14.",
+      "I used test-driven development in four batches. The suite has 207 passing pytest tests. GitHub Actions runs pytest, Ruff and mypy on Python 3.12, 3.13 and 3.14.",
       "For several problems, a simple brute-force solution acts as a reference on small inputs. It makes mistakes in an optimized solution easier to spot, especially around repeated values and window boundaries.",
     ],
     sectionLabels: {
