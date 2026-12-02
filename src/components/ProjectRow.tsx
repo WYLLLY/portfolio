@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/content/projects";
+import { ProjectCardDiagram } from "./ProjectDiagram";
 import { StatusBadge } from "./StatusBadge";
 
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
@@ -11,6 +12,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
         <span className="project-summary">{project.summary}</span>
         <span className="project-focus">{project.focus}</span>
       </span>
+      <ProjectCardDiagram project={project} />
       <span className="project-end">
         <StatusBadge status={project.status} />
         <span className="project-arrow" aria-hidden="true">↗</span>

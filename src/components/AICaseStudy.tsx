@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/content/projects";
 import { AIArchitecture } from "./AIArchitecture";
+import { ProjectCaseDiagram } from "./ProjectDiagram";
 import { StatusBadge } from "./StatusBadge";
 
 const decisions = [
@@ -53,6 +54,8 @@ export function AICaseStudy({ project }: { project: Project }) {
             <div className="ledger-aside-field"><span>BOUNDARY</span><p>Synthetic provider verification<br />Paid OpenAI smoke skipped</p></div>
           </aside>
         </header>
+
+        <ProjectCaseDiagram project={project} />
 
         <div className="ledger-fact-strip" aria-label="Verified project facts">
           <div><strong>07</strong><span>MILESTONES MERGED</span></div>

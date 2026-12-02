@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Project } from "@/content/projects";
+import { ProjectCaseDiagram } from "./ProjectDiagram";
 import { StatusBadge } from "./StatusBadge";
 
 function CaseStudySection({ title, children }: { title: string; children: React.ReactNode }) {
@@ -22,6 +23,8 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
         <p className="case-deck">{project.summary}</p>
         <div className="case-meta"><StatusBadge status={project.status} /><span>{project.focus}</span></div>
       </header>
+
+      <ProjectCaseDiagram project={project} />
 
       <div className="development-note">
         <span className="note-marker" aria-hidden="true" />
@@ -72,8 +75,9 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
         {project.plan && !project.repository && <CaseStudySection title="Repository"><p>A GitHub repository link will be added when available.</p></CaseStudySection>}
         {project.repository && (
           <CaseStudySection title="Repository">
-            <p><a className="inline-link" href={project.repository}>{project.repositoryVisibility === "private" ? "View private GitHub repository" : "View project repository"} <span aria-hidden="true">↗</span></a></p>
-            {project.repositoryVisibility === "private" && <p>This repository is private. GitHub access is required to view it.</p>}
+            {project.repositoryVisibility === "private"
+              ? <p>This repository is private and is not publicly accessible.</p>
+              : <p><a className="inline-link" href={project.repository}>View project repository <span aria-hidden="true">↗</span></a></p>}
           </CaseStudySection>
         )}
       </div>

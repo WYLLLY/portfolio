@@ -24,7 +24,7 @@ export default function CvPage() {
       <header className={styles.header}>
         <p className="eyebrow">William Decatoire</p>
         <h1>Curriculum vitae</h1>
-        <p>Junior Software Engineer | Python Backend Developer<br />Paris, France</p>
+        <p>Junior Software Engineer · Python Backend<br />Available immediately · Open to international relocation at my own expense</p>
       </header>
       <section className={styles.section} aria-labelledby="cv-downloads">
         <h2 id="cv-downloads">Download my CV</h2>
@@ -33,6 +33,13 @@ export default function CvPage() {
           <a href="/cv/William_Decatoire_CV_EN.pdf" download lang="en">English CV <span>PDF ↗</span></a>
           <a href="/cv/William_Decatoire_CV_FR.pdf" download lang="fr">CV français <span>PDF ↗</span></a>
         </div>
+      </section>
+      <section className={styles.section} aria-labelledby="cv-featured">
+        <h2 id="cv-featured">Start with the evidence</h2>
+        <ul className={styles.projects}>
+          <li><Link href="/projects/payment-ledger-system">Payment &amp; Ledger System ↗</Link><p>Atomic transfers, a double-entry ledger, and recovery after a simulated provider timeout.</p></li>
+          <li><Link href="/workflow">Agentic development with Claude Code and Codex ↗</Link><p>From acceptance criteria to separate review and automated verification.</p></li>
+        </ul>
       </section>
       <section className={styles.section} aria-labelledby="cv-certification-goals">
         <h2 id="cv-certification-goals">Certification goals</h2>

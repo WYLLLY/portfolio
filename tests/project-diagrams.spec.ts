@@ -1,0 +1,76 @@
+import { expect, test } from "@playwright/test";
+import { projects } from "../src/content/projects";
+
+for (const width of [320, 390, 1363]) {
+  const size = { width, height: 936 };
+  test(`all project maps render and link to their matching pages at ${width}px`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    const cards = page.getByTestId("project-card-diagram");
+    await expect(cards).toHaveCount(projects.length);
+    for (const project of projects) {
+      const href = `/projects/${project.slug}`;
+      const card = page.locator(`a[href="${href}"]`).filter({ has: cards });
+      await expect(card).toHaveCount(1);
+      await card.click();
+      await expect(page).toHaveURL(new RegExp(`${href}$`));
+      const diagram = page.getByTestId("project-case-diagram");
+      await expect(diagram).toBeVisible();
+      await expect(diagram).toHaveAttribute("data-diagram-status", project.status);
+      const design = await diagram.locator(".project-map-wire").first().evaluate((element) => getComputedStyle(element).strokeDasharray);
+      expect(design === "none").toBe(project.status === "completed");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await page.goto("/");
+    }
+  });
+}
+
+test("all internal links and fragments resolve across the portfolio", async ({ page, baseURL }) => {
+  const paths = ["/", "/cv", "/workflow", "/maintenance", ...projects.map((p) => `/projects/${p.slug}`)];
+  const pages = new Map<string, Set<string>>();
+  const internal = new Set<string>();
+  for (const path of paths) {
+    const response = await page.goto(path);
+    expect(response?.ok(), path).toBeTruthy();
+    await expect(page.locator("main")).toHaveCount(1);
+    pages.set(path, new Set(await page.locator("[id]").evaluateAll((nodes) => nodes.map((node) => node.id))));
+    for (const href of await page.locator("a[href]").evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).href))) {
+      if (new URL(href).origin === baseURL) internal.add(href);
+    }
+  }
+  for (const href of internal) {
+    const { pathname, hash } = new URL(href);
+    if (!pages.has(pathname)) {
+      expect((await page.request.get(href)).ok(), href).toBeTruthy();
+    }
+    if (hash) expect(pages.get(pathname)?.has(decodeURIComponent(hash.slice(1))), href).toBeTruthy();
+  }
+  for (const link of ["/cv/William_Decatoire_CV_EN.pdf", "/cv/William_Decatoire_CV_FR.pdf"]) {
+    const response = await page.request.get(link);
+    expect(response.ok(), link).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
+  expect((await page.request.get("/favicon.svg")).ok()).toBeTruthy();
+  expect((await page.request.get("/robots.txt")).ok()).toBeTruthy();
+  expect((await page.request.get("/sitemap.xml")).ok()).toBeTruthy();
+  const missing = await page.goto("/projects/nonexistent-portfolio-project");
+  expect(missing?.status()).toBe(404);
+  await expect(page.getByRole("link", { name: /Return to homepage/ })).toHaveAttribute("href", "/");
+});
+
+test("original Payment, AI and backup scenarios remain interactive", async ({ page }) => {
+  const scenarios = [
+    ["payment-ledger-system", "Timeout", "Funds remain reserved · pending or needs_review"],
+    ["ai-task-execution-platform", "Timeout", "Call unknown · task suspended · provision retained"],
+    ["snapshot-backup-engine", "Interrupted", "No partial snapshot · previous versions retained"],
+  ];
+  for (const [slug, button, outcome] of scenarios) {
+    await page.goto(`/projects/${slug}`);
+    const control = page.getByRole("button", { name: button, exact: true });
+    await control.focus();
+    await page.keyboard.press("Space");
+    await expect(control).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText(outcome, { exact: true })).toBeVisible();
+  }
+});

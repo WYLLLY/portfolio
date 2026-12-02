@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { PaymentArchitecture } from "./PaymentArchitecture";
+import { ProjectCaseDiagram } from "./ProjectDiagram";
 import { StatusBadge } from "./StatusBadge";
 
 const decisions = [
@@ -62,6 +63,8 @@ export function PaymentCaseStudy({ project }: { project: Project }) {
             <div className="ledger-aside-field"><span>BOUNDARY</span><p>Fictional funds<br />Simulated external provider</p></div>
           </aside>
         </header>
+
+        <ProjectCaseDiagram project={project} />
 
         <div className="ledger-fact-strip" aria-label="Verified project facts">
           <div><strong>06</strong><span>MILESTONES MERGED</span></div>
