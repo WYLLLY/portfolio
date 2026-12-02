@@ -10,6 +10,7 @@ export function SiteHeader() {
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           <Link href="/#projects">Projects</Link>
+          <Link href="/#dsa">DSA</Link>
           <Link href="/#engineering">Engineering</Link>
           <Link href="/cv">CV</Link>
           <a href={site.github}>GitHub</a>

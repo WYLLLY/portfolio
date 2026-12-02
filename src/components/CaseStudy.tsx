@@ -15,7 +15,7 @@ function CaseStudySection({ title, children }: { title: string; children: React.
 export function CaseStudy({ project, children }: { project: Project; children?: ReactNode }) {
   return (
     <main id="main" className="case-study shell">
-      <Link href="/#projects" className="back-link"><span aria-hidden="true">←</span> All projects</Link>
+      <Link href={project.category === "dsa" ? "/#dsa" : "/#projects"} className="back-link"><span aria-hidden="true">←</span> {project.category === "dsa" ? "DSA collection" : "All projects"}</Link>
       <header className="case-header">
         <p className="eyebrow"><span className="eyebrow-rule" />Personal Engineering Project{project.plan && ` / Project ${project.plan.projectNumber}`}</p>
         <h1>{project.title}</h1>
@@ -77,7 +77,7 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
           </CaseStudySection>
         )}
       </div>
-      <Link href="/#projects" className="case-bottom-link"><span aria-hidden="true">←</span> Back to selected projects</Link>
+      <Link href={project.category === "dsa" ? "/#dsa" : "/#projects"} className="case-bottom-link"><span aria-hidden="true">←</span> {project.category === "dsa" ? "Back to DSA collection" : "Back to selected projects"}</Link>
     </main>
   );
 }

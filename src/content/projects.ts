@@ -5,6 +5,7 @@ export type Project = {
   title: string;
   summary: string;
   focus: string;
+  category?: "dsa";
   status: "in-development" | "completed" | "planned";
   completionNote?: string;
   overview: string;
@@ -375,6 +376,7 @@ export const projects: Project[] = [
 
   {
     slug: "python-dsa",
+    category: "dsa",
     title: "Python DSA",
     summary:
       "A collection of 30 Python problems to practise the patterns behind arrays, trees, graphs and dynamic programming.",

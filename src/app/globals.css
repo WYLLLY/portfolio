@@ -508,3 +508,10 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 640px) {
   .planned-architecture { padding: 16px; }
 }
+
+/* Algorithm practice is separate from the engineering project collection. */
+.home-dsa { margin-top: 170px; padding-top: 30px; border-top: 1px solid var(--home-line); scroll-margin-top: 28px; }
+@media (max-width: 700px) {
+  .home-dsa { margin-top: 112px; }
+  .site-nav, .footer-links { flex-wrap: wrap; }
+}
