@@ -1,6 +1,6 @@
 # Updating future projects
 
-The four editorial plans live in `src/content/planned-projects.ts` and are included in the shared project registry. They generate homepage entries, static project pages, metadata and sitemap entries through the existing routes. All four appear in the same project list as the existing work, using the same ProjectRow component and continuous display numbering. Project numbers 8 and 9 on the dedicated pages identify the source projects; list numbers reflect portfolio order.
+The four editorial plans live in `src/content/planned-projects.ts` and are included in the shared project registry. They generate homepage entries, static project pages, metadata and sitemap entries through the existing routes. All four appear in the same project list as the existing work, using the same ProjectRow component and continuous display numbering. Project numbers 8 and 9 on the dedicated pages identify the source projects; list numbers reflect portfolio order. Entries with `category: "dsa"` appear in the separate Data Structures & Algorithms section and are excluded from engineering-project counts. The existing Python DSA route remains unchanged.
 
 - Project 8: API Testing Framework; repository `WYLLLY/api-qa-framework`.
 - Project 9: Multi-Tenant SaaS Platform; repository `WYLLLY/typescript-multi-tenant-saas`.

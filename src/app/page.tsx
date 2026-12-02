@@ -4,11 +4,13 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
-const [payment, orders, ai, production] = projects;
-const additionalProjects = projects.slice(4);
-const completedCount = projects.filter((project) => project.status === "completed").length;
-const developingCount = projects.filter((project) => project.status === "in-development").length;
-const plannedCount = projects.filter((project) => project.status === "planned").length;
+const engineeringProjects = projects.filter((project) => project.category !== "dsa");
+const dsaProjects = projects.filter((project) => project.category === "dsa");
+const [payment, orders, ai, production] = engineeringProjects;
+const additionalProjects = engineeringProjects.slice(4);
+const completedCount = engineeringProjects.filter((project) => project.status === "completed").length;
+const developingCount = engineeringProjects.filter((project) => project.status === "in-development").length;
+const plannedCount = engineeringProjects.filter((project) => project.status === "planned").length;
 
 export default function Home() {
   return (
@@ -91,9 +93,17 @@ export default function Home() {
         <div className="project-list">{additionalProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index + 4} />)}</div>
       </section>
 
+      <section className="home-dsa shell" id="dsa" aria-labelledby="dsa-title">
+        <div className="home-section-header">
+          <div><p className="home-section-index">02 / ALGORITHM PRACTICE</p><h2 id="dsa-title">Data Structures &amp; Algorithms</h2></div>
+          <p>Python exercises, worked explanations and tests. A separate collection for practising problem-solving fundamentals.</p>
+        </div>
+        <div className="project-list">{dsaProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index} />)}</div>
+      </section>
+
       <section className="home-engineering shell" id="engineering" aria-labelledby="engineering-title">
         <div className="home-section-header">
-          <div><p className="home-section-index">02 / ENGINEERING</p><h2 id="engineering-title">How I work.</h2></div>
+          <div><p className="home-section-index">03 / ENGINEERING</p><h2 id="engineering-title">How I work.</h2></div>
           <p>Systems are shaped by the decisions that remain sound when conditions change.</p>
         </div>
         <div className="home-engineering-grid">
@@ -108,7 +118,7 @@ export default function Home() {
       </section>
 
       <section className="home-contact shell" id="contact" aria-labelledby="contact-title">
-        <p className="home-section-index">03 / CONTACT</p>
+        <p className="home-section-index">04 / CONTACT</p>
         <div className="home-contact-grid"><h2 id="contact-title">Let&apos;s talk<br /><em>engineering.</em></h2><div><p>Interested in discussing a Software or Backend Engineering opportunity?</p><a className="home-contact-email" href={"mailto:" + site.email}>{site.email} <span aria-hidden="true">↗</span></a><a className="home-inline-link" href={site.github}>View GitHub profile <span aria-hidden="true">↗</span></a></div></div>
       </section>
     </main>
