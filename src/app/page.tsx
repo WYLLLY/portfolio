@@ -1,13 +1,25 @@
 import Link from "next/link";
 import { ProjectRow } from "@/components/ProjectRow";
 import { StatusBadge } from "@/components/StatusBadge";
-import { projects } from "@/content/projects";
+import { getProject, projects } from "@/content/projects";
 import { site } from "@/content/site";
 
 const engineeringProjects = projects.filter((project) => project.category !== "dsa");
 const dsaProjects = projects.filter((project) => project.category === "dsa");
-const [payment, orders, ai, production] = engineeringProjects;
-const additionalProjects = engineeringProjects.slice(4);
+function getFeaturedProject(slug: string) {
+  const project = getProject(slug);
+  if (!project || project.category === "dsa") {
+    throw new Error(`Invalid featured engineering project: ${slug}`);
+  }
+  return project;
+}
+
+const payment = getFeaturedProject("payment-ledger-system");
+const ai = getFeaturedProject("ai-task-execution-platform");
+const orders = getFeaturedProject("event-driven-order-processing");
+const production = getFeaturedProject("production-platform");
+const featuredSlugs = new Set([payment.slug, ai.slug, orders.slug, production.slug]);
+const additionalProjects = engineeringProjects.filter(({ slug }) => !featuredSlugs.has(slug));
 const completedCount = engineeringProjects.filter((project) => project.status === "completed").length;
 const developingCount = engineeringProjects.filter((project) => project.status === "in-development").length;
 const plannedCount = engineeringProjects.filter((project) => project.status === "planned").length;
@@ -28,7 +40,10 @@ export default function Home() {
           <div className="home-hero-position">
             <span className="home-rail-label">BACKEND ENGINEERING / SELECTED WORK</span>
             <p>{site.headline}</p>
-            <a href="#projects" className="home-inline-link">Explore selected work <span aria-hidden="true">↘</span></a>
+            <div className="home-hero-actions">
+              <Link href={"/projects/" + payment.slug} className="home-hero-primary">Explore Payment &amp; Ledger <span aria-hidden="true">↗</span></Link>
+              <a href="#projects" className="home-inline-link">Explore selected work <span aria-hidden="true">↘</span></a>
+            </div>
           </div>
         </div>
         <div className="home-hero-baseline" aria-label="Engineering focus">
@@ -70,18 +85,18 @@ export default function Home() {
             </div>
           </Link>
 
-          <Link className="home-order-project home-project-link" href={"/projects/" + orders.slug}>
-            <div className="home-card-overline"><span>02 / DISTRIBUTED SYSTEMS</span><StatusBadge status={orders.status} /></div>
-            <div className="home-order-graphic" aria-hidden="true"><span>order</span><span>inventory</span><span>payment</span><span>fulfillment</span></div>
-            <div className="home-card-bottom"><div><h3>{orders.title}</h3><p>{orders.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
-            <span className="home-project-disclaimer">Planned workflow / resilient processing</span>
-          </Link>
-
           <Link className="home-ai-project home-project-link" href={"/projects/" + ai.slug}>
-            <div className="home-card-overline"><span>03 / AI BACKEND</span><StatusBadge status={ai.status} /></div>
+            <div className="home-card-overline"><span>02 / AI BACKEND</span><StatusBadge status={ai.status} /></div>
             <div className="home-ai-graphic" aria-hidden="true"><span>queued</span><span className="home-ai-active">running<span className="home-ai-pulse" /></span><span>succeeded</span></div>
             <div className="home-card-bottom"><div><h3>{ai.title}</h3><p>{ai.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
             <span className="home-project-disclaimer">Bounded tool calling / durable execution</span>
+          </Link>
+
+          <Link className="home-order-project home-project-link" href={"/projects/" + orders.slug}>
+            <div className="home-card-overline"><span>03 / DISTRIBUTED SYSTEMS</span><StatusBadge status={orders.status} /></div>
+            <div className="home-order-graphic" aria-hidden="true"><span>order</span><span>inventory</span><span>payment</span><span>fulfillment</span></div>
+            <div className="home-card-bottom"><div><h3>{orders.title}</h3><p>{orders.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+            <span className="home-project-disclaimer">Planned workflow / resilient processing</span>
           </Link>
 
           <Link className="home-production-project home-project-link" href={"/projects/" + production.slug}>
