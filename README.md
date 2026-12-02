@@ -19,8 +19,6 @@ Open `http://localhost:3000`.
 pnpm typecheck
 pnpm lint
 pnpm build
-pnpm exec playwright install --only-shell chromium
-pnpm test:e2e
 ```
 
 ## Update project content
