@@ -1,0 +1,102 @@
+type Point = readonly [x: number, y: number, label: string];
+
+type ProjectDiagram = {
+  title: string;
+  summary: string;
+  description: string;
+  points: readonly Point[];
+  paths: readonly string[];
+};
+
+// The curves are schematic; they are not telemetry or production measurements.
+const diagrams: Record<string, ProjectDiagram> = {
+  "payment-ledger-system": {
+    title: "Converge on one transfer.",
+    summary: "Two concurrent calls. One transfer.",
+    description: "Both calls use the same idempotency key and payload. The PostgreSQL integration test verifies that both receive the same result and that only one transfer and journal entry are created.",
+    points: [[48, 49, "Call A"], [48, 117, "Call B"], [363, 83, "One transfer"]],
+    paths: ["M48 49 H135 C206 49 204 83 274 83 H363", "M48 117 H135 C206 117 204 83 274 83"],
+  },
+  "ai-task-execution-platform": {
+    title: "Resume from the checkpoint.",
+    summary: "A worker stops. The workflow resumes.",
+    description: "The system retains workflow state in PostgreSQL so work can resume after interruption. The map shows a simplified worker recovery path. Provider behavior is verified with simulations.",
+    points: [[49, 70, "Task"], [166, 70, "Checkpoint"], [272, 112, "New worker"], [397, 70, "Resume"]],
+    paths: ["M49 70 H397", "M166 70 C190 70 194 112 239 112 H281 C336 112 333 70 397 70"],
+  },
+  "event-driven-order-processing": {
+    title: "One state, many events.",
+    summary: "Duplicates should not move an order twice.",
+    description: "The intended flow will coordinate inventory, payment and fulfillment while enforcing valid order-state transitions. The dashed paths show a design to validate, not measured behavior.",
+    points: [[51, 81, "Order"], [166, 42, "Inventory"], [166, 122, "Payment"], [386, 81, "Fulfillment"]],
+    paths: ["M51 81 C113 81 110 42 166 42 H208 C292 42 294 81 386 81", "M51 81 C113 81 110 122 166 122 H208 C292 122 294 81 386 81"],
+  },
+  "production-platform": {
+    title: "Close the operational loop.",
+    summary: "Deploy, observe, recover.",
+    description: "The project is intended to make releases observable and repeatable and to rehearse rollbacks. This map is a design under development, not evidence of a live deployment.",
+    points: [[49, 67, "Build"], [154, 67, "Deploy"], [279, 67, "Observe"], [388, 119, "Rollback"]],
+    paths: ["M49 67 H279 C338 67 324 119 388 119", "M388 119 H188 Q154 119 154 94 V67"],
+  },
+  "python-code-analyzer": {
+    title: "Follow the imports.",
+    summary: "An import cycle becomes a report.",
+    description: "Static imports form a directed graph. The analyzer detects cycles without running project code and writes deterministic output.",
+    points: [[61, 77, "Module A"], [164, 40, "Module B"], [165, 125, "Module C"], [371, 80, "Report"]],
+    paths: ["M61 77 Q109 39 164 40 Q199 79 165 125 Q107 125 61 77", "M165 125 C236 125 254 80 371 80"],
+  },
+  "security-log-analyzer": {
+    title: "Correlate the evidence.",
+    summary: "Raw events become an explainable alert.",
+    description: "The offline CLI normalizes SSH log timestamps, groups events in windows and records the evidence behind each alert. Validation used synthetic data.",
+    points: [[48, 43, "SSH logs"], [48, 115, ""], [185, 80, "UTC window"], [374, 80, "Alert + proof"]],
+    paths: ["M48 43 H99 Q136 43 148 66 Q160 80 185 80 H374", "M48 115 H99 Q136 115 148 95 Q160 80 185 80"],
+  },
+  "snapshot-backup-engine": {
+    title: "Publish only durable snapshots.",
+    summary: "Two versions can reuse the same file bytes.",
+    description: "Unchanged content is reused by SHA-256. A complete SQLite manifest is published only after the referenced objects are durable. The picture shows reuse, not a storage benchmark.",
+    points: [[50, 42, "Version 1"], [50, 119, "Version 2"], [201, 80, "SHA-256"], [385, 80, "Manifest"]],
+    paths: ["M50 42 H94 Q131 42 150 66 Q169 80 201 80 H385", "M50 119 H94 Q131 119 150 98 Q169 80 201 80"],
+  },
+  "python-dsa": {
+    title: "Reason, then test.",
+    summary: "A typed solution meets examples and edge cases.",
+    description: "The collection contains 30 practice exercises and 207 passing pytest tests. For several exercises, a brute-force solution acts as a reference on small inputs.",
+    points: [[47, 81, "Problem"], [185, 42, "Solution"], [185, 120, "Edge cases"], [385, 81, "Tests"]],
+    paths: ["M47 81 Q107 81 129 57 T185 42 H221 Q280 42 303 68 T385 81", "M47 81 Q107 81 129 105 T185 120 H221 Q280 120 303 94 T385 81"],
+  },
+  "api-testing-framework": {
+    title: "Check the contract.",
+    summary: "Fixtures and edge cases feed an API report.",
+    description: "The proposed framework would use HTTPX for requests, OpenAPI and generated cases for validation, and sanitized diagnostics for reporting.",
+    points: [[50, 54, "Fixtures"], [50, 117, "Edge cases"], [194, 82, "HTTP + spec"], [385, 82, "Report"]],
+    paths: ["M50 54 H113 C157 54 156 82 194 82 H385", "M50 117 H113 C157 117 156 82 194 82"],
+  },
+  "typescript-multi-tenant-saas": {
+    title: "Draw the tenant boundary.",
+    summary: "Each organization gets its own scoped path.",
+    description: "The proposed design would enforce the tenant and role at the API boundary and scope queries to that organization. The two paths are intentionally kept separate.",
+    points: [[55, 45, "Tenant A"], [55, 117, "Tenant B"], [211, 45, "Role check"], [211, 117, "Role check"], [371, 45, "A records"], [371, 117, "B records"]],
+    paths: ["M55 45 H371", "M55 117 H371"],
+  },
+  "distributed-systems-reliability-testing": {
+    title: "Run the failure experiment.",
+    summary: "Baseline, bounded fault, recovery.",
+    description: "The planned experiment would establish a baseline, inject a bounded fault in a controlled test system, restore the dependency, then check durable invariants. No measurements are implied.",
+    points: [[48, 83, "Baseline"], [191, 115, "Inject fault"], [309, 81, "Restore"], [401, 59, "Verify"]],
+    paths: ["M48 83 H108 Q150 83 156 105 T191 115 Q240 115 261 88 T309 81 Q354 81 362 68 T401 59"],
+  },
+  "automated-infrastructure-cicd": {
+    title: "Gate the release.",
+    summary: "Checks decide whether a release can proceed.",
+    description: "The proposal combines reviewed infrastructure plans, host configuration, build and security checks, then release observation and recovery. No hosted deployment is claimed.",
+    points: [[46, 48, "Infra plan"], [46, 114, "Build checks"], [202, 81, "Gate"], [371, 81, "Release"]],
+    paths: ["M46 48 H121 C164 48 164 81 202 81 H371", "M46 114 H121 C164 114 164 81 202 81"],
+  },
+};
+
+export function getProjectDiagram(slug: string): ProjectDiagram {
+  if (!Object.hasOwn(diagrams, slug)) throw new Error(`Missing diagram for project: ${slug}`);
+  return diagrams[slug];
+}
