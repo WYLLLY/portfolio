@@ -411,6 +411,43 @@ export const projects: Project[] = [
   },
 
   {
+    slug: "automated-infrastructure-cicd",
+    title: "Automated Infrastructure & CI/CD",
+    summary: "A completed Linux delivery lab that rehearses artifact promotion, rollback without data loss, and PostgreSQL recovery.",
+    focus: "Infrastructure & delivery automation",
+    status: "completed",
+    completionNote: "Project 11: milestones M1–M5 delivered and verified end to end on clean Linux ARM64. The public repository CI passes 37 tests.",
+    repository: "https://github.com/WYLLLY/automated-infrastructure-cicd",
+    repositoryVisibility: "public",
+    overview: "I built reproducible development, staging, and simulated production environments using Linux, Docker Compose, OpenTofu, Ansible, and Nginx. Each release starts from an immutable archive; the same artifact can be promoted or rolled back while retaining the PostgreSQL data.",
+    challenge: "Reverting an application build cannot repair a lost database. The lab tests those recovery paths separately and checks that pending work survives a database restore without a duplicate effect in the synthetic replay.",
+    scope: [
+      "Recreate development, staging, and simulated production from versioned infrastructure and host configuration.",
+      "Promote an immutable release archive and rehearse rollback without discarding the database.",
+      "Observe releases through private Prometheus, Grafana, and alerts; exercise PostgreSQL backup and restore.",
+    ],
+    validation: [
+      "The local M1–M5 verification passed on a clean Linux ARM64 host with 36 unit tests. The public repository CI passes 37 tests, including a Buildx compatibility regression.",
+      "In the restore drill, a pending synthetic order was replayed once, with no duplicate effect. Local recovery took 17.87 seconds in that run.",
+      "Each phase and the final pass received independent review and approval.",
+    ],
+    verifiedSections: [
+      {
+        title: "Engineering Decisions & Tradeoffs",
+        paragraphs: [
+          "I define the checks before implementation, then use an independent review to look for missing failure evidence. I fix the findings and rerun the gates before calling the milestone done.",
+        ],
+      },
+      {
+        title: "Limitations",
+        paragraphs: [
+          "The experiments ran in a local simulation; no AWS or other cloud services were provisioned. The restore time is a single local measurement, not a production recovery target or an SLO.",
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "python-dsa",
     category: "dsa",
     title: "Python DSA",

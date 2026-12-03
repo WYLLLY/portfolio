@@ -89,8 +89,8 @@ const diagrams: Record<string, ProjectDiagram> = {
   },
   "automated-infrastructure-cicd": {
     title: "Gate the release.",
-    summary: "Checks decide whether a release can proceed.",
-    description: "The proposal combines reviewed infrastructure plans, host configuration, build and security checks, then release observation and recovery. No hosted deployment is claimed.",
+    summary: "Promote one archive; keep data through rollback.",
+    description: "Versioned infrastructure and release checks gate the promotion of the immutable archive. A rollback changes the application artifact, not the database. The sequence shows local simulation, not production behavior.",
     points: [[46, 48, "Infra plan"], [46, 114, "Build checks"], [202, 81, "Gate"], [371, 81, "Release"]],
     paths: ["M46 48 H121 C164 48 164 81 202 81 H371", "M46 114 H121 C164 114 164 81 202 81"],
   },
