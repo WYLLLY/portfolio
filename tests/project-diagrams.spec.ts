@@ -83,4 +83,5 @@ test("the completed reliability lab is discoverable with its evidence and workfl
   await expect(page.getByRole("heading", { name: "Distributed Systems Reliability Testing", exact: true })).toBeVisible();
   await expect(page.getByText("94 tests passed:", { exact: false })).toBeVisible();
   await expect(page.getByText("My development loop starts with tests.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/distributed-reliability-lab-public");
 });

@@ -380,7 +380,9 @@ export const projects: Project[] = [
     summary: "A completed Python lab for testing recovery, idempotency, and data consistency under controlled dependency failures.",
     focus: "Distributed systems & reliability",
     status: "completed",
-    completionNote: "Project 10: milestones M1–M5 delivered, with 94 tests passing in the test sandbox. The source repository is private.",
+    completionNote: "Project 10: milestones M1–M5 delivered, with 94 tests passing in the test sandbox.",
+    repository: "https://github.com/WYLLLY/distributed-reliability-lab-public",
+    repositoryVisibility: "public",
     overview: "I built a disposable reliability lab around a FastAPI reference service, backed by PostgreSQL and Redis. Toxiproxy introduces bounded dependency failures, Locust drives controlled load, and Prometheus and Grafana make runs observable.",
     challenge: "A timeout alone cannot tell you whether an operation committed. Recovery checks need to examine durable state and repeated effects, not just HTTP responses or a dashboard going green.",
     scope: [
