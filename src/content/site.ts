@@ -1,7 +1,7 @@
 export const site = {
   name: "William Decatoire",
   role: "Junior Software Engineer · Python Backend",
-  email: "willdec93250@gmail.com",
+  email: "william.decatoire@gmail.com",
   github: "https://github.com/WYLLLY",
   headline: "I build Python backends that handle retries, timeouts, and worker failures.",
   certificationGoals: [
