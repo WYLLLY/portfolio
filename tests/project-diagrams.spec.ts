@@ -74,3 +74,13 @@ test("original Payment, AI and backup scenarios remain interactive", async ({ pa
     await expect(page.getByText(outcome, { exact: true })).toBeVisible();
   }
 });
+
+test("the completed reliability lab is discoverable with its evidence and workflow", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator('a[href="/projects/distributed-systems-reliability-testing"]').filter({ has: page.getByTestId("project-card-diagram") });
+  await expect(card).toContainText("Completed");
+  await card.click();
+  await expect(page.getByRole("heading", { name: "Distributed Systems Reliability Testing", exact: true })).toBeVisible();
+  await expect(page.getByText("94 tests passed:", { exact: false })).toBeVisible();
+  await expect(page.getByText("My development loop starts with tests.", { exact: false })).toBeVisible();
+});

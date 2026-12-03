@@ -83,7 +83,7 @@ const diagrams: Record<string, ProjectDiagram> = {
   "distributed-systems-reliability-testing": {
     title: "Run the failure experiment.",
     summary: "Baseline, bounded fault, recovery.",
-    description: "The planned experiment would establish a baseline, inject a bounded fault in a controlled test system, restore the dependency, then check durable invariants. No measurements are implied.",
+    description: "The lab establishes a baseline, injects a bounded fault, restores the dependency, and checks durable invariants. This diagram shows the experiment sequence, not a production measurement.",
     points: [[48, 83, "Baseline"], [191, 115, "Inject fault"], [309, 81, "Restore"], [401, 59, "Verify"]],
     paths: ["M48 83 H108 Q150 83 156 105 T191 115 Q240 115 261 88 T309 81 Q354 81 362 68 T401 59"],
   },
