@@ -85,3 +85,15 @@ test("the completed reliability lab is discoverable with its evidence and workfl
   await expect(page.getByText("My development loop starts with tests.", { exact: false })).toBeVisible();
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/distributed-reliability-lab-public");
 });
+
+test("the completed infrastructure lab shows release and restore evidence", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator('a[href="/projects/automated-infrastructure-cicd"]').filter({ has: page.getByTestId("project-card-diagram") });
+  await expect(card).toContainText("Completed");
+  await card.click();
+  await expect(page.getByRole("heading", { name: "Automated Infrastructure & CI/CD", exact: true })).toBeVisible();
+  await expect(page.getByText("36 unit tests passed", { exact: false })).toBeVisible();
+  await expect(page.getByText("17.87 seconds", { exact: false })).toBeVisible();
+  await expect(page.getByText("not a production recovery target or an SLO", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/automated-infrastructure-cicd");
+});
