@@ -92,7 +92,7 @@ test("the completed infrastructure lab shows release and restore evidence", asyn
   await expect(card).toContainText("Completed");
   await card.click();
   await expect(page.getByRole("heading", { name: "Automated Infrastructure & CI/CD", exact: true })).toBeVisible();
-  await expect(page.getByText("36 unit tests passed", { exact: false })).toBeVisible();
+  await expect(page.getByText("The public repository CI passes 37 tests, including a Buildx compatibility regression.", { exact: false })).toBeVisible();
   await expect(page.getByText("17.87 seconds", { exact: false })).toBeVisible();
   await expect(page.getByText("not a production recovery target or an SLO", { exact: false })).toBeVisible();
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/automated-infrastructure-cicd");

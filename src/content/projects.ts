@@ -416,7 +416,7 @@ export const projects: Project[] = [
     summary: "A completed Linux delivery lab that rehearses artifact promotion, rollback without data loss, and PostgreSQL recovery.",
     focus: "Infrastructure & delivery automation",
     status: "completed",
-    completionNote: "Project 11: milestones M1–M5 delivered, with 36 passing unit tests and a clean end-to-end Linux ARM64 run on the final project revision.",
+    completionNote: "Project 11: milestones M1–M5 delivered and verified end to end on clean Linux ARM64. The public repository CI passes 37 tests.",
     repository: "https://github.com/WYLLLY/automated-infrastructure-cicd",
     repositoryVisibility: "public",
     overview: "I built reproducible development, staging, and simulated production environments using Linux, Docker Compose, OpenTofu, Ansible, and Nginx. Each release starts from an immutable archive; the same artifact can be promoted or rolled back while retaining the PostgreSQL data.",
@@ -427,7 +427,7 @@ export const projects: Project[] = [
       "Observe releases through private Prometheus, Grafana, and alerts; exercise PostgreSQL backup and restore.",
     ],
     validation: [
-      "36 unit tests passed and the full M1–M5 workflow passed on a clean Linux ARM64 host, on the final project revision.",
+      "The local M1–M5 verification passed on a clean Linux ARM64 host with 36 unit tests. The public repository CI passes 37 tests, including a Buildx compatibility regression.",
       "In the restore drill, a pending synthetic order was replayed once, with no duplicate effect. Local recovery took 17.87 seconds in that run.",
       "Each phase and the final pass received independent review and approval.",
     ],
