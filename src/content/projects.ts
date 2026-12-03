@@ -375,6 +375,40 @@ export const projects: Project[] = [
   },
 
   {
+    slug: "distributed-systems-reliability-testing",
+    title: "Distributed Systems Reliability Testing",
+    summary: "A completed Python lab for testing recovery, idempotency, and data consistency under controlled dependency failures.",
+    focus: "Distributed systems & reliability",
+    status: "completed",
+    completionNote: "Project 10: milestones M1–M5 delivered, with 94 tests passing in the test sandbox. The source repository is private.",
+    overview: "I built a disposable reliability lab around a FastAPI reference service, backed by PostgreSQL and Redis. Toxiproxy introduces bounded dependency failures, Locust drives controlled load, and Prometheus and Grafana make runs observable.",
+    challenge: "A timeout alone cannot tell you whether an operation committed. Recovery checks need to examine durable state and repeated effects, not just HTTP responses or a dashboard going green.",
+    scope: [
+      "Run a baseline, inject a bounded dependency fault, restore the dependency, and verify recovery.",
+      "Check idempotency and data consistency against PostgreSQL across retries and concurrent requests.",
+      "Run bounded load with Locust and inspect the experiment using Prometheus and Grafana.",
+    ],
+    validation: [
+      "94 tests passed: 75 unit and PostgreSQL checks, 5 HTTP end-to-end checks, and 14 recovery checks.",
+      "CI runs in a disposable testing sandbox. The results describe controlled lab scenarios, not production behavior or SLOs.",
+    ],
+    verifiedSections: [
+      {
+        title: "Engineering Decisions & Tradeoffs",
+        paragraphs: [
+          "My development loop starts with tests. After implementation, an independent review checks behavior, failure cases, and missing evidence. I fix the findings and rerun the tests. CI must pass before merge, and I rerun verification on main.",
+        ],
+      },
+      {
+        title: "Limitations",
+        paragraphs: [
+          "Faults were injected locally in a disposable environment. Neither the load experiment nor the test count is evidence of production capacity, availability, or an SLO.",
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "python-dsa",
     category: "dsa",
     title: "Python DSA",
