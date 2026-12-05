@@ -228,23 +228,30 @@ export const projects: Project[] = [
   {
     slug: "production-platform",
     title: "Production Platform",
-    summary:
-      "A roadmap for bringing several backend services onto one operational platform, beyond the completed local CI/CD lab.",
+    summary: "A local staging platform for two backend services, with an observed isolated rollback and a verified PostgreSQL restore.",
     focus: "Cross-service operations",
-    status: "planned",
-    overview:
-      "Automated Infrastructure & CI/CD is the completed local lab: it proves repeatable releases, rollback and database recovery for a reference application. Production Platform is a separate roadmap for applying those practices across multiple backend services. No shared production environment or cloud deployment is claimed.",
-    challenge:
-      "A release that works for one reference app does not show how multiple services share monitoring, respond to incidents or recover independently.",
+    status: "completed",
+    completionNote: "Local V1 delivered: two separately deployable services, a shared readiness dashboard, a rollback drill and a verified logical restore. No cloud deployment is claimed.",
+    repositoryVisibility: "private",
+    overview: "I deployed pinned versions of Payment & Ledger and the AI Task Execution control plane in separate networks with independent databases. A local read-only dashboard watches both services and tracks readiness, errors and probe latency. The AI worker and paid providers are disabled.",
+    challenge: "An unhealthy release on one service should not replace or disrupt the other. A rollback is not evidence that a database can be restored.",
     scope: [
-      "Bring Payment & Ledger and AI Task Execution into one reproducible staging environment, with independent deployment and rollback.",
-      "Correlate logs, metrics and traces across the services, then define what to measure for availability and latency.",
-      "Document release, incident and database recovery runbooks that make service ownership and recovery limits explicit.",
+      "Reproducible local Docker staging with separate service release paths and no public application ports.",
+      "A common dashboard with independent HTTP readiness probes and bounded evidence.",
+      "Rollback to an exact AI image and logical Payment recovery into a fresh network-isolated database.",
     ],
     validation: [
-      "Deploy both services from clean inputs and roll back one while verifying the other stays available.",
-      "Measure latency, throughput and resource use under a repeatable, entirely local workload.",
-      "Run an incident exercise and a database restore; record measured recovery time and observed data loss.",
+      "AI readiness changed from 200 to a deliberate 503 and back to 200. Payment remained in the same container, recorded zero failed probes across 15 fresh observations, and returned the same synthetic wallet before, during and after.",
+      "AI readiness returned 13.72 seconds after issuing rollback in the recorded local run.",
+      "The Payment database was restored into a separate PostgreSQL instance; owner, currency and both balances matched for one synthetic wallet.",
+    ],
+    verifiedSections: [
+      {
+        title: "Limitations",
+        paragraphs: [
+          "These are local readiness observations and one logical restore, not a production SLA, an application performance benchmark, an offsite backup, or cloud evidence. No real payment or AI model was called.",
+        ],
+      },
     ],
   },
 
@@ -557,6 +564,53 @@ export const projects: Project[] = [
           "This is a local synthetic test lab, not a hosted API, a production load benchmark, or a security audit. Diagnostics were checked against maintained synthetic secret canaries. No public package release is claimed.",
         ],
       },
+    ],
+  },
+  {
+    slug: "typescript-multi-tenant-saas",
+    title: "Multi-Tenant SaaS Platform — Full Stack",
+    summary: "A TypeScript B2B workspace with tenant-isolated projects and tasks, role-based access, and simulated subscription billing.",
+    focus: "Full stack & tenant isolation",
+    status: "completed",
+    repositoryVisibility: "private",
+    completionNote: "Completed and verified for a reproducible local release. Billing was simulated locally; no real payments or hosted SaaS are claimed.",
+    overview: "Organizations can invite members, switch workspaces, manage projects and tasks, and inspect activity in a scoped dashboard. The Next.js frontend and backend-for-frontend sit in front of a private NestJS API.",
+    challenge: "A shared application and database must keep data scoped when users switch tenants, requests reuse pooled connections, and asynchronous work continues outside the original request.",
+    scope: [
+      "Organization membership, invitations, session recovery, role-based permissions and organization switching.",
+      "Tenant-scoped projects, tasks and comments, with management views and audit history.",
+      "A durable local billing simulator and idempotent handling of signed synthetic events.",
+      "Containerized local release with HTTPS, image verification, restart and backup/restore drills.",
+    ],
+    validation: [
+      "167 unit tests and 156 real PostgreSQL integration tests passed locally.",
+      "81 Chromium checks passed in each of two HTTPS environments: 9 real-network journeys and 72 checks with selected responses mocked per environment.",
+      "Fresh database startup, container restart and encrypted backup/restore drills passed locally. An independent reviewer approved the verified release candidate.",
+    ],
+    verifiedSections: [
+      {
+        title: "Architecture",
+        paragraphs: [
+          "Caddy terminates local HTTPS. Next.js handles the browser UI and BFF. NestJS owns authorization and business rules; Prisma accesses PostgreSQL, where row-level security adds a second tenant boundary.",
+          "A background worker handles local email and simulated billing. The simulator retains its own provider state so billing behavior can be checked without contacting an external payment service.",
+        ],
+      },
+      {
+        title: "Engineering Decisions & Tradeoffs",
+        paragraphs: [
+          "The application checks membership and role while PostgreSQL independently scopes records. Integration checks use real PostgreSQL to test tenant isolation and connection reuse.",
+          "Signed synthetic events test idempotent billing without creating real subscriptions, invoices or payments.",
+        ],
+      },
+      {
+        title: "Limitations",
+        paragraphs: [
+          "Local simulation only. No live Stripe integration, production deployment, high-availability claim or security certification. The release scan records two bounded exceptions for the local Caddy configuration.",
+        ],
+      },
+    ],
+    evidence: [
+      { kind: "Result", title: "Local release verification", description: "Independent source review, HTTPS browser checks, real PostgreSQL tests, and restart and restore drills. Results are summarized here because the source repository and its CI are private." },
     ],
   },
   ...plannedProjects,

@@ -76,7 +76,7 @@ const diagrams: Record<string, ProjectDiagram> = {
   "typescript-multi-tenant-saas": {
     title: "Draw the tenant boundary.",
     summary: "Each organization gets its own scoped path.",
-    description: "The diagram shows the implemented tenant and role boundary at the API and the separate organization scopes. Final release verification is still in progress.",
+    description: "NestJS checks the role in the current organization before accessing records. PostgreSQL row-level security reinforces the two tenant scopes in the shared database.",
     points: [[55, 45, "Tenant A"], [55, 117, "Tenant B"], [211, 45, "Role check"], [211, 117, "Role check"], [371, 45, "A records"], [371, 117, "B records"]],
     paths: ["M55 45 H371", "M55 117 H371"],
   },
