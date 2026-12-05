@@ -162,11 +162,12 @@ test("the illustrated home grid keeps 13 project links, full diagrams and the fe
   }
 });
 
-test("the production platform roadmap links to, but does not duplicate, the completed CI/CD lab", async ({ page }) => {
+test("the production platform case records measured local rollout and recovery", async ({ page }) => {
   await page.goto("/projects/production-platform");
-  await expect(page.getByText("Planned / Coming Soon")).toBeVisible();
-  await expect(page.getByText(/No shared production environment or cloud deployment is claimed/)).toBeVisible();
+  await expect(page.locator("main .status-badge")).toHaveText("Completed");
+  await expect(page.getByText(/zero failed probes across 15 fresh observations/)).toBeVisible();
+  await expect(page.getByText(/one synthetic wallet/)).toBeVisible();
+  await expect(page.getByText("This repository is private", { exact: false })).toBeVisible();
   await page.getByRole("link", { name: /See the completed Automated Infrastructure/ }).click();
   await expect(page).toHaveURL(/\/projects\/automated-infrastructure-cicd$/);
-  await expect(page.locator("main .status-badge")).toHaveText("Completed");
 });

@@ -228,23 +228,30 @@ export const projects: Project[] = [
   {
     slug: "production-platform",
     title: "Production Platform",
-    summary:
-      "A roadmap for bringing several backend services onto one operational platform, beyond the completed local CI/CD lab.",
+    summary: "A local staging platform for two backend services, with an observed isolated rollback and a verified PostgreSQL restore.",
     focus: "Cross-service operations",
-    status: "planned",
-    overview:
-      "Automated Infrastructure & CI/CD is the completed local lab: it proves repeatable releases, rollback and database recovery for a reference application. Production Platform is a separate roadmap for applying those practices across multiple backend services. No shared production environment or cloud deployment is claimed.",
-    challenge:
-      "A release that works for one reference app does not show how multiple services share monitoring, respond to incidents or recover independently.",
+    status: "completed",
+    completionNote: "Local V1 delivered: two separately deployable services, a shared readiness dashboard, a rollback drill and a verified logical restore. No cloud deployment is claimed.",
+    repositoryVisibility: "private",
+    overview: "I deployed pinned versions of Payment & Ledger and the AI Task Execution control plane in separate networks with independent databases. A local read-only dashboard watches both services and tracks readiness, errors and probe latency. The AI worker and paid providers are disabled.",
+    challenge: "An unhealthy release on one service should not replace or disrupt the other. A rollback is not evidence that a database can be restored.",
     scope: [
-      "Bring Payment & Ledger and AI Task Execution into one reproducible staging environment, with independent deployment and rollback.",
-      "Correlate logs, metrics and traces across the services, then define what to measure for availability and latency.",
-      "Document release, incident and database recovery runbooks that make service ownership and recovery limits explicit.",
+      "Reproducible local Docker staging with separate service release paths and no public application ports.",
+      "A common dashboard with independent HTTP readiness probes and bounded evidence.",
+      "Rollback to an exact AI image and logical Payment recovery into a fresh network-isolated database.",
     ],
     validation: [
-      "Deploy both services from clean inputs and roll back one while verifying the other stays available.",
-      "Measure latency, throughput and resource use under a repeatable, entirely local workload.",
-      "Run an incident exercise and a database restore; record measured recovery time and observed data loss.",
+      "AI readiness changed from 200 to a deliberate 503 and back to 200. Payment remained in the same container, recorded zero failed probes across 15 fresh observations, and returned the same synthetic wallet before, during and after.",
+      "AI readiness returned 13.72 seconds after issuing rollback in the recorded local run.",
+      "The Payment database was restored into a separate PostgreSQL instance; owner, currency and both balances matched for one synthetic wallet.",
+    ],
+    verifiedSections: [
+      {
+        title: "Limitations",
+        paragraphs: [
+          "These are local readiness observations and one logical restore, not a production SLA, an application performance benchmark, an offsite backup, or cloud evidence. No real payment or AI model was called.",
+        ],
+      },
     ],
   },
 
