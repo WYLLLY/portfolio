@@ -87,11 +87,16 @@ test("the CV shows the flagship project proofs without changing the downloads", 
   await expect(page.getByRole("link", { name: "CV français PDF" })).toBeVisible();
 });
 
-test("in-progress SaaS is not advertised as unstarted, completed, or public", async ({ page }) => {
+test("the completed local SaaS case study keeps its evidence and access scope clear", async ({ page }) => {
   await page.goto("/projects/typescript-multi-tenant-saas");
-  await expect(page.locator(".case-meta")).toContainText("In Development");
-  await expect(page.locator(".development-note")).toContainText("Final release validation is still in progress");
-  await expect(page.getByText("Implementation has not started.", { exact: false })).toHaveCount(0);
+  await expect(page.locator(".case-meta")).toContainText("Completed");
+  await expect(page.locator(".development-note")).toContainText("Billing was simulated locally");
+  await expect(page.getByRole("heading", { name: "Implemented Scope" })).toBeVisible();
+  await expect(page.getByText("167 unit tests and 156 real PostgreSQL integration tests", { exact: false })).toBeVisible();
+  await expect(page.getByText("9 real-network journeys and 72 checks with selected responses mocked", { exact: false })).toBeVisible();
+  await expect(page.getByText("This repository is private and is not publicly accessible.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Proposed Architecture" })).toHaveCount(0);
   await expect(page.locator('a[href*="WYLLLY/typescript-multi-tenant-saas"]')).toHaveCount(0);
 });
 

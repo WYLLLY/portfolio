@@ -559,6 +559,53 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "typescript-multi-tenant-saas",
+    title: "Multi-Tenant SaaS Platform — Full Stack",
+    summary: "A TypeScript B2B workspace with tenant-isolated projects and tasks, role-based access, and simulated subscription billing.",
+    focus: "Full stack & tenant isolation",
+    status: "completed",
+    repositoryVisibility: "private",
+    completionNote: "Completed and verified for a reproducible local release. Billing was simulated locally; no real payments or hosted SaaS are claimed.",
+    overview: "Organizations can invite members, switch workspaces, manage projects and tasks, and inspect activity in a scoped dashboard. The Next.js frontend and backend-for-frontend sit in front of a private NestJS API.",
+    challenge: "A shared application and database must keep data scoped when users switch tenants, requests reuse pooled connections, and asynchronous work continues outside the original request.",
+    scope: [
+      "Organization membership, invitations, session recovery, role-based permissions and organization switching.",
+      "Tenant-scoped projects, tasks and comments, with management views and audit history.",
+      "A durable local billing simulator and idempotent handling of signed synthetic events.",
+      "Containerized local release with HTTPS, image verification, restart and backup/restore drills.",
+    ],
+    validation: [
+      "167 unit tests and 156 real PostgreSQL integration tests passed locally.",
+      "81 Chromium checks passed in each of two HTTPS environments: 9 real-network journeys and 72 checks with selected responses mocked per environment.",
+      "Fresh database startup, container restart and encrypted backup/restore drills passed locally. An independent reviewer approved the verified release candidate.",
+    ],
+    verifiedSections: [
+      {
+        title: "Architecture",
+        paragraphs: [
+          "Caddy terminates local HTTPS. Next.js handles the browser UI and BFF. NestJS owns authorization and business rules; Prisma accesses PostgreSQL, where row-level security adds a second tenant boundary.",
+          "A background worker handles local email and simulated billing. The simulator retains its own provider state so billing behavior can be checked without contacting an external payment service.",
+        ],
+      },
+      {
+        title: "Engineering Decisions & Tradeoffs",
+        paragraphs: [
+          "The application checks membership and role while PostgreSQL independently scopes records. Integration checks use real PostgreSQL to test tenant isolation and connection reuse.",
+          "Signed synthetic events test idempotent billing without creating real subscriptions, invoices or payments.",
+        ],
+      },
+      {
+        title: "Limitations",
+        paragraphs: [
+          "Local simulation only. No live Stripe integration, production deployment, high-availability claim or security certification. The release scan records two bounded exceptions for the local Caddy configuration.",
+        ],
+      },
+    ],
+    evidence: [
+      { kind: "Result", title: "Local release verification", description: "Independent source review, HTTPS browser checks, real PostgreSQL tests, and restart and restore drills. Results are summarized here because the source repository and its CI are private." },
+    ],
+  },
   ...plannedProjects,
 ];
 
