@@ -7,6 +7,9 @@ test("the full-screen identity precedes the 13-project grid on desktop", async (
   await expect(cover.getByRole("heading", { name: "William Decatoire", level: 1 })).toBeInViewport();
   await expect(cover.getByText("Software Engineer / Python Backend")).toBeInViewport();
   await expect(cover.getByText("Also working with JavaScript and Java")).toBeInViewport();
+  await expect(cover.getByRole("list", { name: "Languages" }).getByRole("listitem")).toHaveText([
+    "French Native", "English C1", "German B1", "Spanish Basic",
+  ]);
   await expect(cover.getByRole("link", { name: "View CV" })).toBeInViewport({ ratio: 1 });
   await expect(cover.locator(".project-card-diagram, a[href*='/projects/']")).toHaveCount(0);
   await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();

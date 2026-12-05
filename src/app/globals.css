@@ -647,3 +647,7 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media(max-width:420px){.wd-cover .wd-cover-role{font-size:clamp(15px,4.6vw,19px)}.wd-cover .wd-cover-top{padding-bottom:12px}}
 @media(max-width:360px){#main .wd-cover.home-hero{min-height:calc(100svh - 148px)}}
+
+.wd-cover .wd-cover-languages{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 18px;list-style:none;padding:0;margin:20px auto 0;color:var(--cover-muted);font:11px/1.5 var(--cover-mono)}
+.wd-cover .wd-cover-languages span{color:var(--cover-accent);margin-left:3px}
+@media(max-width:420px){.wd-cover .wd-cover-languages{max-width:275px;gap:6px 13px;margin-top:16px}}

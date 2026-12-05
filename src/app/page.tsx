@@ -69,6 +69,12 @@ export default function Home() {
          <h1 id="home-title">William <em>Decatoire</em></h1>
          <p className="wd-cover-role">Software Engineer <span aria-hidden="true">/</span> Python Backend</p>
          <p className="wd-cover-secondary">Also working with JavaScript and Java</p>
+         <ul className="wd-cover-languages" aria-label="Languages">
+           <li>French <span>Native</span></li>
+           <li>English <span>C1</span></li>
+           <li>German <span>B1</span></li>
+           <li>Spanish <span>Basic</span></li>
+         </ul>
         </div>
         <div className="wd-cover-foot">
          <a href="#projects" className="wd-cover-scroll"><i aria-hidden="true">↓</i><span>Explore the {engineeringProjects.length} projects</span></a>
