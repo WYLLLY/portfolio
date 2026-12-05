@@ -229,22 +229,22 @@ export const projects: Project[] = [
     slug: "production-platform",
     title: "Production Platform",
     summary:
-      "Developing the deployment, observability, and operational layer for the backend projects above.",
-    focus: "Production reliability",
-    status: "in-development",
+      "A roadmap for bringing several backend services onto one operational platform, beyond the completed local CI/CD lab.",
+    focus: "Cross-service operations",
+    status: "planned",
     overview:
-      "This personal project will make the other backend systems reproducible, deployable, observable, and recoverable in a production-like environment. Each infrastructure component will be included for a documented reason.",
+      "Automated Infrastructure & CI/CD is the completed local lab: it proves repeatable releases, rollback and database recovery for a reference application. Production Platform is a separate roadmap for applying those practices across multiple backend services. No shared production environment or cloud deployment is claimed.",
     challenge:
-      "A service is only useful in operation if deployments are safe, failures are visible, capacity limits are understood, and recovery steps can be practiced.",
+      "A release that works for one reference app does not show how multiple services share monitoring, respond to incidents or recover independently.",
     scope: [
-      "Establish reproducible environments, automated checks, deployment health signals, and safe migration practices.",
-      "Connect logs, metrics, and traces to operational questions and service objectives.",
-      "Document capacity limits, rollback, backups, and incident response with real measurements and exercises.",
+      "Bring Payment & Ledger and AI Task Execution into one reproducible staging environment, with independent deployment and rollback.",
+      "Correlate logs, metrics and traces across the services, then define what to measure for availability and latency.",
+      "Document release, incident and database recovery runbooks that make service ownership and recovery limits explicit.",
     ],
     validation: [
-      "Provoke unhealthy instances, connection exhaustion, worker backlog, and dependency timeouts.",
-      "Measure latency, throughput, and resource use under repeatable load scenarios.",
-      "Practice a bad deployment rollback and a basic recovery procedure, then record the observed outcome.",
+      "Deploy both services from clean inputs and roll back one while verifying the other stays available.",
+      "Measure latency, throughput and resource use under a repeatable, entirely local workload.",
+      "Run an incident exercise and a database restore; record measured recovery time and observed data loss.",
     ],
   },
 
