@@ -60,32 +60,25 @@ function AdditionalProjectCard({ project, index, full }: { project: Project; ind
 export default function Home() {
   return (
     <main id="main" className="home-page">
-      <section className="home-hero shell" aria-labelledby="home-title">
-        <div className="home-hero-topline">
-          <span>Independent engineering portfolio</span>
-          <span>Selected work · 2026</span>
+      <section className="home-hero shell wd-cover" aria-labelledby="home-title">
+        <div className="wd-cover-top">
+         <span>Independent engineering portfolio</span>
+         <span><i aria-hidden="true" /> Available now · Self-funded relocation</span>
         </div>
-        <div className="home-hero-grid">
-          <div className="home-hero-identity">
-            <p className="home-hero-kicker"><span className="home-kicker-mark" aria-hidden="true" /><span>{site.name} <span className="home-kicker-separator" aria-hidden="true">/</span> {site.role}</span></p>
-            <h1 id="home-title">Systems that<br /><em>hold.</em></h1>
-          </div>
-          <div className="home-hero-position">
-            <span className="home-rail-label">AVAILABLE NOW · SELF-FUNDED RELOCATION</span>
-            <p className="home-hero-deck">{site.headline}</p>
-            <div className="home-hero-proof">
-              <span className="home-rail-label">PAYMENT / FAILURE RECOVERY</span>
-              <p>When the simulated provider times out, funds stay reserved. The worker reconciles the result or flags the payment for review.</p>
-            </div>
-            <div className="home-hero-actions">
-              <Link href={"/projects/" + payment.slug} className="home-hero-primary">Explore Payment &amp; Ledger <span aria-hidden="true">↗</span></Link>
-              <Link href="/cv" className="home-hero-secondary">View CV <span aria-hidden="true">↗</span></Link>
-            </div>
-            <a href="#agentic-development" className="home-hero-workflow">How I use Claude Code &amp; Codex <span aria-hidden="true">↘</span></a>
-          </div>
+        <div className="wd-cover-identity">
+         <h1 id="home-title">William <em>Decatoire</em></h1>
+         <p className="wd-cover-role">Software Engineer <span aria-hidden="true">/</span> Python Backend</p>
+         <p className="wd-cover-secondary">Also working with JavaScript and Java</p>
+         <ul className="wd-cover-languages" aria-label="Languages">
+           <li>French <span>Native</span></li>
+           <li>English <span>C1</span></li>
+           <li>German <span>B1</span></li>
+           <li>Spanish <span>Basic</span></li>
+         </ul>
         </div>
-        <div className="home-hero-baseline" aria-label="Engineering focus">
-          <span>Correctness</span><span>Failure recovery</span><span>Operational clarity</span>
+        <div className="wd-cover-foot">
+         <a href="#projects" className="wd-cover-scroll"><i aria-hidden="true">↓</i><span>Explore the {engineeringProjects.length} projects</span></a>
+         <Link href="/cv" className="wd-cover-cv">View CV <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 
