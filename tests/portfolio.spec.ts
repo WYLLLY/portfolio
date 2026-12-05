@@ -183,3 +183,10 @@ test("the two operations case studies explain different problems and link both w
   await page.getByRole("link", { name: /See the completed Automated Infrastructure/ }).click();
   await expect(page).toHaveURL(/\/projects\/automated-infrastructure-cicd$/);
 });
+
+test("the Java case study records the verified December dependency update", async ({ page }) => {
+  await page.goto("/projects/multi-tenant-saas-platform");
+  await expect(page.getByRole("heading", { name: /December dependency maintenance/ })).toBeVisible();
+  await expect(page.getByText("both npm audit scopes reported zero advisories", { exact: false })).toBeVisible();
+  await expect(page.getByText("This repository is private", { exact: false })).toBeVisible();
+});

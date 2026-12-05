@@ -491,7 +491,10 @@ export const projects: Project[] = [
     challenge: "Workspace roles and tenant isolation must survive ordinary membership changes, concurrent task edits, and a database restore.",
     scope: ["Verified accounts, organizations, invitations and role-scoped access.", "Shared projects, versioned tasks and scoped dashboards.", "Local HTTPS, operational checks and a disposable database restore drill."],
     validation: ["The November maintenance report records 189 tests including 12 desktop and mobile HTTPS checks, plus a disposable restore drill. These are local results, not evidence of a hosted service."],
-    evidence: [{ kind: "Result", title: "November maintenance report", description: "Read the public summary of verification and limits; the repository remains private.", href: "/maintenance#multi-tenant-saas-platform" }],
+    evidence: [
+      { kind: "Result", title: "November maintenance report", description: "Read the public summary of verification and limits; the repository remains private.", href: "/maintenance#multi-tenant-saas-platform" },
+      { kind: "Result", title: "December dependency maintenance", description: "Updated two frontend development dependencies and the affected pinned runtime packages: libexpat, NGINX and its matching modules, and BusyBox. The locked install and both npm audit scopes reported zero advisories on 5 December 2026. HTTPS browser tests, the PostgreSQL restore drill, and image scans were rerun. These are point-in-time checks, not a production security guarantee." },
+    ],
     repositoryVisibility: "private",
   },
 
