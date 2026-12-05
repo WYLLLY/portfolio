@@ -32,7 +32,7 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
           ? project.completionNote
           : project.status === "planned"
             ? "This project is planned. Implementation has not started. The sections below describe intended scope and future validation, with no completed work or test results claimed."
-            : "This project is in development. The sections below describe its intended scope and validation plan. Implementation evidence will be added as the work progresses."}</p>
+            : project.progressNote ?? "This project is in development. The sections below describe its intended scope and validation plan. Implementation evidence will be added as the work progresses."}</p>
       </div>
 
       <div className="case-content">
@@ -72,8 +72,8 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
         ) : project.plan && (
           <CaseStudySection title="Future Evidence"><p>Results, measured metrics, demonstrations and screenshots will be added after implementation and verification. None are available yet.</p></CaseStudySection>
         )}
-        {project.plan && !project.repository && <CaseStudySection title="Repository"><p>A GitHub repository link will be added when available.</p></CaseStudySection>}
-        {project.repository && (
+        {project.plan && !project.repository && project.repositoryVisibility !== "private" && <CaseStudySection title="Repository"><p>A GitHub repository link will be added when available.</p></CaseStudySection>}
+        {(project.repository || project.repositoryVisibility === "private") && (
           <CaseStudySection title="Repository">
             {project.repositoryVisibility === "private"
               ? <p>This repository is private and is not publicly accessible.</p>

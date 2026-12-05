@@ -17,10 +17,11 @@ function getFeaturedProject(slug: string) {
 
 const payment = getFeaturedProject("payment-ledger-system");
 const ai = getFeaturedProject("ai-task-execution-platform");
-const orders = getFeaturedProject("event-driven-order-processing");
-const production = getFeaturedProject("production-platform");
-const featuredSlugs = new Set([payment.slug, ai.slug, orders.slug, production.slug]);
-const additionalProjects = engineeringProjects.filter(({ slug }) => !featuredSlugs.has(slug));
+const reliability = getFeaturedProject("distributed-systems-reliability-testing");
+const infrastructure = getFeaturedProject("automated-infrastructure-cicd");
+const featuredSlugs = new Set([payment.slug, reliability.slug, ai.slug, infrastructure.slug]);
+const statuses = ["completed", "in-development", "planned"] as const;
+const additionalProjects = statuses.flatMap((status) => engineeringProjects.filter((project) => project.status === status && !featuredSlugs.has(project.slug)));
 const completedCount = engineeringProjects.filter((project) => project.status === "completed").length;
 const developingCount = engineeringProjects.filter((project) => project.status === "in-development").length;
 const plannedCount = engineeringProjects.filter((project) => project.status === "planned").length;
@@ -83,24 +84,24 @@ export default function Home() {
             <ProjectCardDiagram project={payment} />
           </Link>
 
+          <Link className="home-order-project home-project-link" href={"/projects/" + reliability.slug}>
+            <div className="home-card-overline"><span>02 / RELIABILITY ENGINEERING</span><StatusBadge status={reliability.status} /></div>
+            <ProjectCardDiagram project={reliability} />
+            <div className="home-card-bottom"><div><h3>{reliability.title}</h3><p>{reliability.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+            <span className="home-project-disclaimer">Controlled failures / measured recovery</span>
+          </Link>
+
           <Link className="home-ai-project home-project-link" href={"/projects/" + ai.slug}>
-            <div className="home-card-overline"><span>02 / AI BACKEND</span><StatusBadge status={ai.status} /></div>
+            <div className="home-card-overline"><span>03 / AI BACKEND</span><StatusBadge status={ai.status} /></div>
             <ProjectCardDiagram project={ai} />
             <div className="home-card-bottom"><div><h3>{ai.title}</h3><p>{ai.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
             <span className="home-project-disclaimer">Bounded tool calling / durable execution</span>
           </Link>
 
-          <Link className="home-order-project home-project-link" href={"/projects/" + orders.slug}>
-            <div className="home-card-overline"><span>03 / DISTRIBUTED SYSTEMS</span><StatusBadge status={orders.status} /></div>
-            <ProjectCardDiagram project={orders} />
-            <div className="home-card-bottom"><div><h3>{orders.title}</h3><p>{orders.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
-            <span className="home-project-disclaimer">Planned workflow / resilient processing</span>
-          </Link>
-
-          <Link className="home-production-project home-project-link" href={"/projects/" + production.slug}>
-            <div className="home-production-heading"><span>04 / PRODUCTION ENGINEERING</span><StatusBadge status={production.status} /></div>
-            <div className="home-production-body"><div><h3>{production.title}</h3><p>{production.summary}</p></div><ProjectCardDiagram project={production} /><span className="home-link-arrow" aria-hidden="true">↗</span></div>
-            <span className="home-project-disclaimer">Planned operational layer</span>
+          <Link className="home-production-project home-project-link" href={"/projects/" + infrastructure.slug}>
+            <div className="home-production-heading"><span>04 / PRODUCTION ENGINEERING</span><StatusBadge status={infrastructure.status} /></div>
+            <div className="home-production-body"><div><h3>{infrastructure.title}</h3><p>{infrastructure.summary}</p></div><ProjectCardDiagram project={infrastructure} /><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+            <span className="home-project-disclaimer">Local release gates / rollback and restore</span>
           </Link>
         </div>
         <div className="project-list">{additionalProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index + 4} />)}</div>

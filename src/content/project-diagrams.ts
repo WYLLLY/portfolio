@@ -76,7 +76,7 @@ const diagrams: Record<string, ProjectDiagram> = {
   "typescript-multi-tenant-saas": {
     title: "Draw the tenant boundary.",
     summary: "Each organization gets its own scoped path.",
-    description: "The proposed design would enforce the tenant and role at the API boundary and scope queries to that organization. The two paths are intentionally kept separate.",
+    description: "The diagram shows the implemented tenant and role boundary at the API and the separate organization scopes. Final release verification is still in progress.",
     points: [[55, 45, "Tenant A"], [55, 117, "Tenant B"], [211, 45, "Role check"], [211, 117, "Role check"], [371, 45, "A records"], [371, 117, "B records"]],
     paths: ["M55 45 H371", "M55 117 H371"],
   },
@@ -93,6 +93,20 @@ const diagrams: Record<string, ProjectDiagram> = {
     description: "Versioned infrastructure and release checks gate the promotion of the immutable archive. A rollback changes the application artifact, not the database. The sequence shows local simulation, not production behavior.",
     points: [[46, 48, "Infra plan"], [46, 114, "Build checks"], [202, 81, "Gate"], [371, 81, "Release"]],
     paths: ["M46 48 H121 C164 48 164 81 202 81 H371", "M46 114 H121 C164 114 164 81 202 81"],
+  },
+  "fraud-detection-ml-service": {
+    title: "Score only what is in scope.",
+    summary: "Validate, then return a score or an explicit refusal.",
+    description: "The inference boundary validates synthetic transaction inputs before passing supported cases to the versioned model. No real fraud accuracy is implied.",
+    points: [[50, 82, "Request"], [195, 82, "Validate"], [374, 49, "Score"], [374, 116, "Unscorable"]],
+    paths: ["M50 82 H195", "M195 82 H265 Q305 82 310 49 H374", "M195 82 H265 Q305 82 310 116 H374"],
+  },
+  "multi-tenant-saas-platform": {
+    title: "Scope each workspace.",
+    summary: "The role check and database enforce the same tenant boundary.",
+    description: "A Java service applies membership and roles before accessing tenant-scoped PostgreSQL records. The two paths are kept separate.",
+    points: [[52, 48, "Tenant A"], [52, 114, "Tenant B"], [211, 48, "Role check"], [211, 114, "Role check"], [371, 48, "A records"], [371, 114, "B records"]],
+    paths: ["M52 48 H371", "M52 114 H371"],
   },
 };
 
