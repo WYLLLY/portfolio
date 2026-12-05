@@ -601,3 +601,11 @@ h1, h2, h3, p { margin-top: 0; }
   .project-case-diagram .project-map { border-left: 0; border-top: 1px solid var(--map-rule); padding: 5px 0 0; }
   .project-map text { font-size: 15px; }
 }
+
+/* Keep the featured artwork at the same scale on the extended project grid. */
+.home-additional-project { min-width: 0; }
+.home-additional-project:not(.home-production-project) { min-height: 340px; }
+.home-additional-project .home-card-overline,
+.home-additional-project.home-production-project .home-production-heading { flex-wrap: wrap; }
+.home-additional-project .home-card-bottom { margin-block: auto 0; }
+.home-additional-project .project-card-diagram { min-width: 0; }
