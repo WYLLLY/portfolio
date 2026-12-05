@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SnapshotCaseStudy } from "@/components/SnapshotCaseStudy";
 import { AnalyzerCaseStudy } from "@/components/AnalyzerCaseStudy";
@@ -48,5 +49,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (project.slug === "ai-task-execution-platform") return <AICaseStudy project={project} />;
   if (project.slug === "python-code-analyzer") return <AnalyzerCaseStudy project={project} />;
   if (project.slug === "snapshot-backup-engine") return <SnapshotCaseStudy project={project} />;
+  if (project.slug === "production-platform") return (
+    <CaseStudy project={project}>
+      <p><Link className="inline-link" href="/projects/automated-infrastructure-cicd">See the completed Automated Infrastructure &amp; CI/CD lab ↗</Link></p>
+    </CaseStudy>
+  );
   return <CaseStudy project={project} />;
 }
