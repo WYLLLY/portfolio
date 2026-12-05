@@ -1,13 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-test("the Payment entry point is in the first desktop viewport", async ({ page }) => {
+test("the full-screen identity precedes the 13-project grid on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Explore Payment & Ledger" })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole("link", { name: "View CV" })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole("link", { name: "How I use Claude Code & Codex" })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText("Junior Software Engineer · Python Backend")).toBeInViewport();
-  await expect(page.getByText(/funds stay reserved\. The worker reconciles/)).toBeInViewport();
+  const cover = page.locator(".wd-cover");
+  await expect(cover.getByRole("heading", { name: "William Decatoire", level: 1 })).toBeInViewport();
+  await expect(cover.getByText("Software Engineer / Python Backend")).toBeInViewport();
+  await expect(cover.getByText("Also working with JavaScript and Java")).toBeInViewport();
+  await expect(cover.getByRole("link", { name: "View CV" })).toBeInViewport({ ratio: 1 });
+  await expect(cover.locator(".project-card-diagram, a[href*='/projects/']")).toHaveCount(0);
+  await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
+  await cover.getByRole("link", { name: "Explore the 13 projects" }).click();
+  await expect(page).toHaveURL(/#projects$/);
   const featured = page.locator(".home-project-grid > a:not(.home-additional-project)");
   await expect(featured).toHaveCount(4);
   for (const [index, slug] of [
@@ -26,12 +30,14 @@ for (const width of [320, 390]) {
     const page = await browser.newPage({ baseURL, viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
     try {
       await page.goto("/");
-      await expect(page.getByRole("heading", { name: /Systems that\s*hold\./ })).toBeVisible();
-      const heroLink = page.getByRole("link", { name: "Explore Payment & Ledger" });
+      await expect(page.getByRole("heading", { name: "William Decatoire", level: 1 })).toBeVisible();
+      const heroLink = page.getByRole("link", { name: "Explore the 13 projects" });
       await expect(heroLink).toBeInViewport({ ratio: 1 });
-      await expect(page.getByRole("link", { name: "How I use Claude Code & Codex" })).toBeInViewport({ ratio: 1 });
+      await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       await heroLink.tap();
+      await expect(page).toHaveURL(/#projects$/);
+      await page.locator("#projects .home-featured-project").tap();
       await expect(page).toHaveURL(/\/projects\/payment-ledger-system$/);
       await expect(page.getByRole("heading", { level: 1, name: /Payment &\s*Ledger System\./ })).toBeVisible();
       const nav = page.getByRole("navigation", { name: "Main navigation" });
@@ -55,8 +61,8 @@ for (const width of [320, 390]) {
 
 test("the workflow link reaches the agentic development section", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "How I use Claude Code & Codex" }).click();
-  await expect(page).toHaveURL(/#agentic-development$/);
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Engineering" }).click();
+  await expect(page).toHaveURL(/#engineering$/);
   const workflow = page.locator("#agentic-development");
   await expect(workflow.getByRole("heading", { name: "Agentic development." })).toBeInViewport();
   await expect(workflow.getByRole("listitem")).toHaveCount(4);
