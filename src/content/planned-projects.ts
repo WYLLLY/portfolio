@@ -5,10 +5,11 @@ export const plannedProjects: Project[] = [
   {
     "slug": "api-testing-framework",
     "title": "API Testing Framework — Python",
-    "summary": "A planned REST API testing framework for contracts, generated edge cases, OpenAPI validation and automated reports.",
+    "summary": "A Python REST API testing framework in development, with a reusable HTTP test core and OpenAPI contract validation.",
     "focus": "API quality & test automation",
-    "status": "planned",
-    "overview": "A reusable Python framework is planned to help teams check REST APIs consistently. It would bring transport helpers, contract checks and generated test data into one workflow, while keeping service-specific assertions separate from the shared core.",
+    "status": "in-development",
+    "progressNote": "The implementation branch passed CI for HTTP helpers, a PostgreSQL-backed reference API and OpenAPI contract checks. The final framework release and reporting are not yet verified.",
+    "overview": "The framework separates reusable HTTP helpers and contract checks from service-specific assertions. A controlled reference API supports integration checks. Generated edge cases and reporting remain part of the planned full workflow.",
     "challenge": "Example-based tests can miss boundary values and contract drift. The design must distinguish a service defect from an invalid test assumption, an unavailable dependency or a malformed API specification.",
     "scope": [
       "Configurable HTTPX clients, authentication fixtures, timeouts and isolated test data.",
@@ -22,7 +23,7 @@ export const plannedProjects: Project[] = [
       "Run integration checks against a controlled API, retaining failing Hypothesis examples and checking report contents for secret exposure."
     ],
     "sectionLabels": {
-      "scope": "Planned Features",
+      "scope": "Current and Planned Scope",
       "validation": "Testing Strategy"
     },
     "plan": {
@@ -69,6 +70,7 @@ export const plannedProjects: Project[] = [
         "Exercise a controlled reference API before adding reporting and CI integration."
       ]
     },
+    "evidence": [{ "kind": "Result", "title": "Implementation branch checks", "description": "GitHub Actions passed on the implementation branch after the HTTP test core, PostgreSQL reference API and OpenAPI checks were added. This is branch-level evidence, not a released framework." }],
     "repositoryVisibility": "private"
   },
   {
