@@ -9,8 +9,16 @@ test("the Payment entry point is in the first desktop viewport", async ({ page }
   await expect(page.getByText("Junior Software Engineer · Python Backend")).toBeInViewport();
   await expect(page.getByText(/funds stay reserved\. The worker reconciles/)).toBeInViewport();
   const featured = page.locator(".home-project-grid").getByRole("link");
-  await expect(featured.nth(1)).toHaveAttribute("href", "/projects/ai-task-execution-platform");
-  await expect(featured.nth(2)).toHaveAttribute("href", "/projects/event-driven-order-processing");
+  await expect(featured).toHaveCount(4);
+  for (const [index, slug] of [
+    "payment-ledger-system",
+    "distributed-systems-reliability-testing",
+    "ai-task-execution-platform",
+    "automated-infrastructure-cicd",
+  ].entries()) {
+    await expect(featured.nth(index)).toHaveAttribute("href", `/projects/${slug}`);
+    await expect(featured.nth(index)).toContainText("Completed");
+  }
 });
 
 for (const width of [320, 390]) {
@@ -53,4 +61,38 @@ test("the workflow link reaches the agentic development section", async ({ page 
   await expect(workflow.getByRole("heading", { name: "Agentic development." })).toBeInViewport();
   await expect(workflow.getByRole("listitem")).toHaveCount(4);
   await expect(workflow.getByRole("link", { name: "See the decisions in Payment" })).toHaveAttribute("href", "/projects/payment-ledger-system");
+});
+
+test("the CV shows the flagship project proofs without changing the downloads", async ({ page }) => {
+  await page.goto("/cv");
+  const featured = page.getByRole("region", { name: "Start with the evidence" });
+  for (const slug of [
+    "payment-ledger-system",
+    "distributed-systems-reliability-testing",
+    "ai-task-execution-platform",
+    "automated-infrastructure-cicd",
+  ]) {
+    await expect(featured.locator(`a[href="/projects/${slug}"]`)).toBeVisible();
+  }
+  await expect(page.getByRole("link", { name: "English CV PDF" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "CV français PDF" })).toBeVisible();
+});
+
+test("in-progress SaaS is not advertised as unstarted, completed, or public", async ({ page }) => {
+  await page.goto("/projects/typescript-multi-tenant-saas");
+  await expect(page.locator(".case-meta")).toContainText("In Development");
+  await expect(page.locator(".development-note")).toContainText("Final release validation is still in progress");
+  await expect(page.getByText("Implementation has not started.", { exact: false })).toHaveCount(0);
+  await expect(page.locator('a[href*="WYLLLY/typescript-multi-tenant-saas"]')).toHaveCount(0);
+  await page.goto("/projects/api-testing-framework");
+  await expect(page.locator(".case-meta")).toContainText("Planned");
+});
+
+test("the Java and Fraud case studies distinguish private and public work", async ({ page }) => {
+  await page.goto("/projects/multi-tenant-saas-platform");
+  await expect(page.getByRole("heading", { name: "Workspace: Multi-Tenant SaaS (Java)" })).toBeVisible();
+  await expect(page.getByText("This repository is private and is not publicly accessible.")).toBeVisible();
+  await page.goto("/projects/fraud-detection-ml-service");
+  await expect(page.getByRole("heading", { name: "Fraud Detection ML Service" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/fraud-detection-ml-service");
 });

@@ -8,6 +8,7 @@ export type Project = {
   category?: "dsa";
   status: "in-development" | "completed" | "planned";
   completionNote?: string;
+  progressNote?: string;
   overview: string;
   challenge: string;
   scope: string[];
@@ -59,6 +60,9 @@ export const projects: Project[] = [
       "A completed FastAPI/PostgreSQL backend with an immutable double-entry ledger, idempotent transfers, and recoverable asynchronous payments.",
     focus: "Financial correctness",
     status: "completed",
+    repository: "https://github.com/WYLLLY/payment-ledger-system",
+    repositoryVisibility: "public",
+    evidence: [{ kind: "Result", title: "Current GitHub verification", description: "See the locked CI checks and the PostgreSQL and HTTP jobs on the audited public revision.", href: "https://github.com/WYLLLY/payment-ledger-system/actions/runs/46996712487" }],
     completionNote:
       "All six milestones are complete and merged. Verified on 13 October 2026: 317 tests passed, with no failures or skipped tests, and GitHub Actions passed on main. This project uses fictional funds and a simulated provider. Source code is publicly available on GitHub.",
     overview:
@@ -139,6 +143,9 @@ export const projects: Project[] = [
       "A Python backend for bounded AI agents: validated document tools, durable workflows, an OpenAI Responses adapter and SSE progress. Provider tests use simulations.",
     focus: "AI Engineering & durable systems",
     status: "completed",
+    repository: "https://github.com/WYLLLY/ai-task-execution-platform",
+    repositoryVisibility: "public",
+    evidence: [{ kind: "Result", title: "Current GitHub verification", description: "Includes local service integration and simulated provider, recovery, and delivery checks.", href: "https://github.com/WYLLLY/ai-task-execution-platform/actions/runs/43727193561" }],
     completionNote:
       "All seven backend milestones are merged. The 14–15 November audit records 834 backend tests against local services. Provider verification is synthetic; no paid OpenAI smoke has run. The repository is public.",
     overview:
@@ -381,6 +388,7 @@ export const projects: Project[] = [
     focus: "Distributed systems & reliability",
     status: "completed",
     completionNote: "Project 10: milestones M1–M5 delivered, with 94 tests passing in the test sandbox.",
+    evidence: [{ kind: "Result", title: "CI on the public release", description: "Build, PostgreSQL, HTTP E2E, monitoring smoke, and an isolated fault profile.", href: "https://github.com/WYLLLY/distributed-reliability-lab-public/actions/runs/47147983135" }],
     repository: "https://github.com/WYLLLY/distributed-reliability-lab-public",
     repositoryVisibility: "public",
     overview: "I built a disposable reliability lab around a FastAPI reference service, backed by PostgreSQL and Redis. Toxiproxy introduces bounded dependency failures, Locust drives controlled load, and Prometheus and Grafana make runs observable.",
@@ -391,8 +399,8 @@ export const projects: Project[] = [
       "Run bounded load with Locust and inspect the experiment using Prometheus and Grafana.",
     ],
     validation: [
-      "94 tests passed: 75 unit and PostgreSQL checks, 5 HTTP end-to-end checks, and 14 recovery checks.",
-      "CI runs in a disposable testing sandbox. The results describe controlled lab scenarios, not production behavior or SLOs.",
+      "94 tests passed: 67 unit, 8 real PostgreSQL integration, 5 HTTP end-to-end, and 14 recovery checks. An independent native replay used PostgreSQL, Redis and Toxiproxy; the container and monitoring stack were verified by GitHub Actions.",
+      "CI runs in a disposable sandbox. A separate local smoke recorded 37 successful requests in four seconds. It is not a benchmark, and does not qualify a recovery SLO under combined load and failure.",
     ],
     verifiedSections: [
       {
@@ -417,6 +425,7 @@ export const projects: Project[] = [
     focus: "Infrastructure & delivery automation",
     status: "completed",
     completionNote: "Project 11: milestones M1–M5 delivered and verified end to end on clean Linux ARM64. The public repository CI passes 37 tests.",
+    evidence: [{ kind: "Result", title: "Public release gate", description: "Runs the local-equivalent build, image scan, and smoke gate, not the full incident, rollback, and restore exercises.", href: "https://github.com/WYLLLY/automated-infrastructure-cicd/actions/runs/47172651371" }],
     repository: "https://github.com/WYLLLY/automated-infrastructure-cicd",
     repositoryVisibility: "public",
     overview: "I built reproducible development, staging, and simulated production environments using Linux, Docker Compose, OpenTofu, Ansible, and Nginx. Each release starts from an immutable archive; the same artifact can be promoted or rolled back while retaining the PostgreSQL data.",
@@ -445,6 +454,36 @@ export const projects: Project[] = [
         ],
       },
     ],
+  },
+
+  {
+    slug: "fraud-detection-ml-service",
+    title: "Fraud Detection ML Service",
+    summary: "A local Python scoring API for synthetic transactions, with a reproducible model experiment and explicit out-of-domain rejection.",
+    focus: "Applied ML & model delivery",
+    status: "completed",
+    completionNote: "The public API verification passed on main. The December independent audit replayed 145 tests and a local HTTP smoke on synthetic fixtures.",
+    overview: "The project compares logistic regression and a PyTorch MLP on 60,000 synthetic transactions. A versioned logistic regression artifact powers read-only FastAPI inference.",
+    challenge: "A usable scoring service needs to separate valid predictions from requests it cannot score. The synthetic training and CI fixtures cannot establish accuracy on real fraud.",
+    scope: ["Train and compare candidate models reproducibly on synthetic data.", "Load a selected, versioned artifact in a read-only scoring API.", "Reject invalid or out-of-domain inputs instead of silently assigning a score."],
+    validation: ["145 pytest checks and the local HTTP smoke passed in the December audit.", "Three synthetic HTTP scores matched the saved model exactly; boundary requests were rejected as expected."],
+    evidence: [{ kind: "Result", title: "Public verification workflow", description: "Python checks and container validation on the audited revision. No real bank data or fraud performance claim.", href: "https://github.com/WYLLLY/fraud-detection-ml-service/actions/runs/43726225789" }],
+    repository: "https://github.com/WYLLLY/fraud-detection-ml-service",
+    repositoryVisibility: "public",
+  },
+  {
+    slug: "multi-tenant-saas-platform",
+    title: "Workspace: Multi-Tenant SaaS (Java)",
+    summary: "A Java and React workspace that keeps each organization’s projects and task permissions separate, with HTTPS and a PostgreSQL recovery drill.",
+    focus: "Java backend & data isolation",
+    status: "completed",
+    completionNote: "Four delivery milestones are merged. CI passed on the reviewed main revision. This project is local, with private source.",
+    overview: "A Java 21 and Spring Boot modular monolith with a React frontend and PostgreSQL. It is separate from the TypeScript SaaS project.",
+    challenge: "Workspace roles and tenant isolation must survive ordinary membership changes, concurrent task edits, and a database restore.",
+    scope: ["Verified accounts, organizations, invitations and role-scoped access.", "Shared projects, versioned tasks and scoped dashboards.", "Local HTTPS, operational checks and a disposable database restore drill."],
+    validation: ["The November maintenance report records 189 tests including 12 desktop and mobile HTTPS checks, plus a disposable restore drill. These are local results, not evidence of a hosted service."],
+    evidence: [{ kind: "Result", title: "November maintenance report", description: "Read the public summary of verification and limits; the repository remains private.", href: "/maintenance#multi-tenant-saas-platform" }],
+    repositoryVisibility: "private",
   },
 
   {

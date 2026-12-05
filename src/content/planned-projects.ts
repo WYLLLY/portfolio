@@ -69,27 +69,27 @@ export const plannedProjects: Project[] = [
         "Exercise a controlled reference API before adding reporting and CI integration."
       ]
     },
-    "repository": "https://github.com/WYLLLY/api-qa-framework",
     "repositoryVisibility": "private"
   },
   {
     "slug": "typescript-multi-tenant-saas",
     "title": "Multi-Tenant SaaS Platform — Full Stack",
-    "summary": "A planned B2B SaaS platform for organizations, tenant isolation, role-based access, billing and a management dashboard.",
+    "summary": "A B2B SaaS project in development for organizations, tenant isolation, role-based access, billing and a management dashboard.",
     "focus": "Full stack & tenant isolation",
-    "status": "planned",
-    "overview": "A TypeScript B2B SaaS application is planned around organizations and their members. The proposed dashboard would let teams manage access and subscriptions through a shared product, with explicit boundaries between tenants.",
+    "status": "in-development",
+    "progressNote": "The first six implementation milestones are merged. Final release validation is still in progress. This is a private, local project using simulated billing.",
+    "overview": "A TypeScript B2B workspace with organizations, scoped permissions, shared projects, tasks and simulated billing. The sections below show the architectural plan; the final local release is still being verified.",
     "challenge": "A shared database and application make accidental cross-tenant access a central risk. Membership, roles, queries, background work and billing events would all need a trustworthy organization context.",
     "scope": [
       "Organization creation, membership invitations and organization switching.",
       "Authentication and server-side RBAC for organization-scoped operations.",
       "Tenant-scoped records and a dashboard for membership and account management.",
-      "Stripe test-mode subscriptions and verified, idempotent webhook processing."
+      "Simulated subscriptions and verified, idempotent webhook processing."
     ],
     "validation": [
       "Unit test role decisions and subscription transitions, including denied operations.",
       "Use real PostgreSQL integration tests for tenant boundaries, migrations and concurrent requests.",
-      "Run browser journeys for authentication, organization switching and denied access; replay signed Stripe test events for duplicate and out-of-order delivery."
+      "Run browser journeys for authentication, organization switching and denied access; replay signed simulated events for duplicate and out-of-order delivery."
     ],
     "sectionLabels": {
       "scope": "Planned Features",
@@ -137,10 +137,10 @@ export const plannedProjects: Project[] = [
       "development": [
         "Specify tenant invariants, the RBAC matrix and subscription transitions.",
         "Implement one organization-scoped vertical slice before expanding dashboard features.",
-        "Add billing in Stripe test mode after isolation tests pass, then review end-to-end account journeys."
+        "Add billing in simulation after isolation tests pass, then review end-to-end account journeys."
       ]
     },
-    "repository": "https://github.com/WYLLLY/typescript-multi-tenant-saas",
+    "evidence": [{ "kind": "Result", "title": "Milestones one through six", "description": "Merged scope includes authentication, tenancy, projects and tasks, simulated billing, dashboards and audit logs. The final release is not yet presented as complete." }],
     "repositoryVisibility": "private"
   },
 ];
