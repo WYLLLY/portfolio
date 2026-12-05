@@ -518,6 +518,47 @@ export const projects: Project[] = [
     repository: "https://github.com/WYLLLY/python-dsa",
   },
 
+  {
+    slug: "api-testing-framework",
+    title: "API Testing Framework — Python",
+    summary: "A completed Python REST testing framework with OpenAPI validation, reusable HTTP checks, and reproducible reports.",
+    focus: "API quality & test automation",
+    status: "completed",
+    completionNote: "Project 8: the local framework, reference API, reporting gates, and clean-checkout demos are complete. The source remains private.",
+    repositoryVisibility: "private",
+    overview: "I separated reusable HTTPX clients and OpenAPI checks from the task API's business assertions. The same framework exercises a second echo API over real TCP, without depending on the reference application's data model.",
+    challenge: "A passing client mock does not establish that HTTP contracts, database constraints, or parallel fixtures behave correctly together. I used separate tests and evidence for each boundary.",
+    scope: [
+      "Validate HTTP behavior and OpenAPI contracts; exercise generated edge cases with Hypothesis.",
+      "Run a FastAPI reference service against real PostgreSQL in an isolated Docker project.",
+      "Publish JUnit, Allure and coverage evidence in private CI, with at least 90% core branch coverage required.",
+    ],
+    validation: [
+      "135 tests passed in the full clean-checkout Linux demo, with zero skipped tests and 96.38% core branch coverage (133 of 138).",
+      "A separate clean-checkout echo API demo passed 2 tests. Both runs produced verified JUnit and Allure reports.",
+      "An independent review checked artifact isolation, reporting, coverage policy, reproducibility, and documentation.",
+    ],
+    verifiedSections: [
+      {
+        title: "Architecture",
+        paragraphs: [
+          "pytest drives the generic API QA package. The package checks HTTP and OpenAPI behavior; service-specific tests own fixtures and assertions. The reference task service uses PostgreSQL, while the independent echo service demonstrates reuse.",
+        ],
+      },
+      {
+        title: "Testing & Observability",
+        paragraphs: [
+          "Each run gets an isolated Compose project and a unique report directory. JUnit records outcomes, Allure explains test steps, and the coverage gate checks the branch fraction independently of the combined headline coverage.",
+        ],
+      },
+      {
+        title: "Limitations",
+        paragraphs: [
+          "This is a local synthetic test lab, not a hosted API, a production load benchmark, or a security audit. Diagnostics were checked against maintained synthetic secret canaries. No public package release is claimed.",
+        ],
+      },
+    ],
+  },
   ...plannedProjects,
 ];
 
