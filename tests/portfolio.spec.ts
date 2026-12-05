@@ -85,7 +85,10 @@ test("in-progress SaaS is not advertised as unstarted, completed, or public", as
   await expect(page.getByText("Implementation has not started.", { exact: false })).toHaveCount(0);
   await expect(page.locator('a[href*="WYLLLY/typescript-multi-tenant-saas"]')).toHaveCount(0);
   await page.goto("/projects/api-testing-framework");
-  await expect(page.locator(".case-meta")).toContainText("Planned");
+  await expect(page.locator(".case-meta")).toContainText("In Development");
+  await expect(page.locator(".development-note")).toContainText("The implementation branch passed CI");
+  await expect(page.getByText("This repository is private and is not publicly accessible.")).toBeVisible();
+  await expect(page.locator('a[href*="WYLLLY/api-qa-framework"]')).toHaveCount(0);
 });
 
 test("the Java and Fraud case studies distinguish private and public work", async ({ page }) => {
