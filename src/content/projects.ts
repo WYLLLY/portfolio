@@ -234,11 +234,12 @@ export const projects: Project[] = [
     completionNote: "Local V1 delivered: two separately deployable services, a shared readiness dashboard, a rollback drill and a verified logical restore. No cloud deployment is claimed.",
     repositoryVisibility: "private",
     overview: "I deployed pinned versions of Payment & Ledger and the AI Task Execution control plane in separate networks with independent databases. A local read-only dashboard watches both services and tracks readiness, errors and probe latency. The AI worker and paid providers are disabled.",
-    challenge: "An unhealthy release on one service should not replace or disrupt the other. A rollback is not evidence that a database can be restored.",
+    challenge: "Once several services share an operating environment, a bad release should affect only the service being changed. I built this lab to check that isolation directly, rather than assuming it from a successful single-application deployment.",
+    sectionLabels: { challenge: "Why this platform exists", scope: "How the platform works", validation: "What the exercise verified" },
     scope: [
-      "Reproducible local Docker staging with separate service release paths and no public application ports.",
-      "A common dashboard with independent HTTP readiness probes and bounded evidence.",
-      "Rollback to an exact AI image and logical Payment recovery into a fresh network-isolated database.",
+      "Start pinned releases of Payment & Ledger and the AI control plane in Docker Compose. Each API has its own data network and database; neither API publishes a host port.",
+      "Expose only the read-only dashboard on loopback. It polls the two APIs independently and displays readiness, probe errors and probe latency, not application-wide performance.",
+      "Replace only the AI container with a controlled release returning HTTP 503. Check Payment readiness and read the same test wallet, then restore the original AI image. Separately, restore a Payment backup into a clean, network-isolated PostgreSQL instance.",
     ],
     validation: [
       "AI readiness changed from 200 to a deliberate 503 and back to 200. Payment remained in the same container, recorded zero failed probes across 15 fresh observations, and returned the same synthetic wallet before, during and after.",
@@ -436,11 +437,12 @@ export const projects: Project[] = [
     repository: "https://github.com/WYLLLY/automated-infrastructure-cicd",
     repositoryVisibility: "public",
     overview: "I built reproducible development, staging, and simulated production environments using Linux, Docker Compose, OpenTofu, Ansible, and Nginx. Each release starts from an immutable archive; the same artifact can be promoted or rolled back while retaining the PostgreSQL data.",
-    challenge: "Reverting an application build cannot repair a lost database. The lab tests those recovery paths separately and checks that pending work survives a database restore without a duplicate effect in the synthetic replay.",
+    challenge: "Rebuilding an application for each environment makes it harder to know whether the tested artifact is the one being deployed. A bad release and a lost database also require different recovery procedures. I built the lab to rehearse both for one reference application.",
+    sectionLabels: { challenge: "Why this delivery lab exists", scope: "How a release moves", validation: "What the exercise verified" },
     scope: [
-      "Recreate development, staging, and simulated production from versioned infrastructure and host configuration.",
-      "Promote an immutable release archive and rehearse rollback without discarding the database.",
-      "Observe releases through private Prometheus, Grafana, and alerts; exercise PostgreSQL backup and restore.",
+      "Version the environment and host configuration with OpenTofu and Ansible. Docker Compose and Nginx run the reference application in local development, staging and simulated production.",
+      "Build and verify one release archive, then promote that same artifact. If a release fails, redeploy the previous artifact without replacing the PostgreSQL data.",
+      "Use private Prometheus, Grafana and alerts to observe releases. For data loss, use the separate PostgreSQL backup and restore procedure and check that pending work can resume without a duplicate effect.",
     ],
     validation: [
       "The local M1–M5 verification passed on a clean Linux ARM64 host with 36 unit tests. The public repository CI passes 37 tests, including a Buildx compatibility regression.",
