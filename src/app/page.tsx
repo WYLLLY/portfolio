@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ProjectCardDiagram } from "@/components/ProjectDiagram";
 import { ProjectRow } from "@/components/ProjectRow";
 import { StatusBadge } from "@/components/StatusBadge";
-import { getProject, projects } from "@/content/projects";
+import { getProject, projects, type Project } from "@/content/projects";
 import { site } from "@/content/site";
 
 const engineeringProjects = projects.filter((project) => project.category !== "dsa");
@@ -31,6 +31,31 @@ const agenticWorkflow = [
   { title: "Review", detail: "Use a separate review session to check the diff, assumptions and missing tests." },
   { title: "Verify", detail: "Run the suite against real dependencies and inspect the results before merging." },
 ];
+
+function AdditionalProjectCard({ project, index, full }: { project: Project; index: number; full: boolean }) {
+  const number = String(index + 5).padStart(2, "0");
+  const wide = index % 4 === 0 || index % 4 === 3;
+  const variant = full ? "home-production-project" : wide ? "home-order-project" : "home-ai-project";
+  const arrow = <span className="home-link-arrow" aria-hidden="true">↗</span>;
+  const copy = <div><h3>{project.title}</h3><p>{project.summary}</p></div>;
+
+  return (
+    <Link className={variant + " home-project-link home-additional-project"} href={"/projects/" + project.slug}>
+      <div className={full ? "home-production-heading" : "home-card-overline"}>
+        <span>{number} / {project.focus}</span>
+        <StatusBadge status={project.status} />
+      </div>
+      {full ? (
+        <div className="home-production-body">{copy}<ProjectCardDiagram project={project} />{arrow}</div>
+      ) : (
+        <>
+          <ProjectCardDiagram project={project} />
+          <div className="home-card-bottom">{copy}{arrow}</div>
+        </>
+      )}
+    </Link>
+  );
+}
 
 export default function Home() {
   return (
@@ -103,8 +128,10 @@ export default function Home() {
             <div className="home-production-body"><div><h3>{infrastructure.title}</h3><p>{infrastructure.summary}</p></div><ProjectCardDiagram project={infrastructure} /><span className="home-link-arrow" aria-hidden="true">↗</span></div>
             <span className="home-project-disclaimer">Local release gates / rollback and restore</span>
           </Link>
+          {additionalProjects.map((project, index) => (
+            <AdditionalProjectCard key={project.slug} project={project} index={index} full={index === additionalProjects.length - 1} />
+          ))}
         </div>
-        <div className="project-list">{additionalProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index + 4} />)}</div>
       </section>
 
       <section className="home-dsa shell" id="dsa" aria-labelledby="dsa-title">

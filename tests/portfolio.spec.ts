@@ -8,7 +8,7 @@ test("the Payment entry point is in the first desktop viewport", async ({ page }
   await expect(page.getByRole("link", { name: "How I use Claude Code & Codex" })).toBeInViewport({ ratio: 1 });
   await expect(page.getByText("Junior Software Engineer · Python Backend")).toBeInViewport();
   await expect(page.getByText(/funds stay reserved\. The worker reconciles/)).toBeInViewport();
-  const featured = page.locator(".home-project-grid").getByRole("link");
+  const featured = page.locator(".home-project-grid > a:not(.home-additional-project)");
   await expect(featured).toHaveCount(4);
   for (const [index, slug] of [
     "payment-ledger-system",
@@ -107,5 +107,39 @@ test("the bespoke Payment and AI case studies surface their audited GitHub runs"
   ]) {
     await page.goto(`/projects/${slug}`);
     await expect(page.getByRole("link", { name: "View GitHub CI" })).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}/actions/runs/${run}`);
+  }
+});
+
+test("the illustrated home grid keeps 13 project links, full diagrams and the featured arrangement", async ({ page }) => {
+  const featured = [
+    "/projects/payment-ledger-system",
+    "/projects/distributed-systems-reliability-testing",
+    "/projects/ai-task-execution-platform",
+    "/projects/automated-infrastructure-cicd",
+  ];
+  for (const width of [1363, 390, 320]) {
+    await page.setViewportSize({ width, height: 936 });
+    await page.goto("/#projects");
+    const cards = page.locator("#projects .home-project-grid > a");
+    await expect(cards).toHaveCount(13);
+    await expect(page.locator("#projects .home-project-grid .project-card-diagram")).toHaveCount(13);
+    const hrefs = await cards.evaluateAll((items) => items.map((item) => item.getAttribute("href")));
+    expect(hrefs.slice(0, 4)).toEqual(featured);
+    expect(new Set(hrefs).size).toBe(13);
+    await expect(page.locator("#dsa .project-list > a")).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const positions = await cards.evaluateAll((items) => items.map((item) => {
+      const { x, y, width } = item.getBoundingClientRect();
+      return { x, y, width };
+    }));
+    if (width === 1363) {
+      expect(positions[1].y).toBe(positions[2].y);
+      expect(positions[1].width).toBeGreaterThan(positions[2].width);
+      expect(positions[4].y).toBe(positions[5].y);
+      expect(positions[4].width).toBeGreaterThan(positions[5].width);
+      expect(positions[6].width).toBeLessThan(positions[7].width);
+    } else {
+      expect(new Set(positions.map(({ x, width }) => `${x}:${width}`)).size).toBe(1);
+    }
   }
 });
