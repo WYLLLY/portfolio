@@ -54,5 +54,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <p><Link className="inline-link" href="/projects/automated-infrastructure-cicd">See the completed Automated Infrastructure &amp; CI/CD lab ↗</Link></p>
     </CaseStudy>
   );
+  if (project.slug === "automated-infrastructure-cicd") return (
+    <CaseStudy project={project}>
+      <p><Link className="inline-link" href="/projects/production-platform">See how the Production Platform isolates two services ↗</Link></p>
+    </CaseStudy>
+  );
   return <CaseStudy project={project} />;
 }

@@ -171,3 +171,15 @@ test("the production platform case records measured local rollout and recovery",
   await page.getByRole("link", { name: /See the completed Automated Infrastructure/ }).click();
   await expect(page).toHaveURL(/\/projects\/automated-infrastructure-cicd$/);
 });
+
+test("the two operations case studies explain different problems and link both ways", async ({ page }) => {
+  await page.goto("/projects/automated-infrastructure-cicd");
+  await expect(page.getByRole("heading", { name: "Why this delivery lab exists" })).toBeVisible();
+  await expect(page.getByText(/build and verify one release archive/i)).toBeVisible();
+  await page.getByRole("link", { name: /See how the Production Platform/ }).click();
+  await expect(page).toHaveURL(/\/projects\/production-platform$/);
+  await expect(page.getByRole("heading", { name: "Why this platform exists" })).toBeVisible();
+  await expect(page.getByText(/each API has its own data network and database/i)).toBeVisible();
+  await page.getByRole("link", { name: /See the completed Automated Infrastructure/ }).click();
+  await expect(page).toHaveURL(/\/projects\/automated-infrastructure-cicd$/);
+});
