@@ -100,7 +100,7 @@ export function AICaseStudy({ project }: { project: Project }) {
             <div className="ledger-test-count"><strong>834</strong><span>TESTS PASSED</span><p>271 unit · 563 integration<br />0 failed · 0 errors · 0 skipped</p><small>Real PostgreSQL &amp; Redis</small></div>
             <div className="ledger-evidence-list">{evidence.map((item, index) => <div key={item.label}><span>0{index + 1}</span><h3>{item.label}</h3><p>{item.detail}</p></div>)}</div>
           </div>
-          <p className="ledger-evidence-footnote"><a href="https://github.com/WYLLLY/ai-task-execution-platform">View source on GitHub ↗</a> · <a href="https://github.com/WYLLLY/ai-task-execution-platform/blob/3b296351ef225bd94217d348e6f4516fde8b6b60/reviews/final-audit.md">Read the recorded audit ↗</a></p>
+          <p className="ledger-evidence-footnote"><a href="https://github.com/WYLLLY/ai-task-execution-platform">View source on GitHub ↗</a>{project.evidence?.[0]?.href && <> · <a href={project.evidence[0].href}>View GitHub CI ↗</a></>} · <a href="https://github.com/WYLLLY/ai-task-execution-platform/blob/3b296351ef225bd94217d348e6f4516fde8b6b60/reviews/final-audit.md">Read the recorded audit ↗</a></p>
           <p className="ledger-evidence-footnote">These are recorded audit results, not a new benchmark. Provider contracts use synthetic responses. Paid OpenAI smoke and real-model quality validation have not run.</p>
         </section>
 

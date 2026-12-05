@@ -104,7 +104,7 @@ export function PaymentCaseStudy({ project }: { project: Project }) {
 
         <section className="ledger-section ledger-evidence" aria-labelledby="ledger-evidence-title">
           <div className="ledger-section-heading"><p className="ledger-section-index">04 / ENGINEERING EVIDENCE</p><div><h2 id="ledger-evidence-title">Verified behavior,<br /><em>not inferred scale.</em></h2><p>Results from the merged main revision, verified on 13 October 2026. The backend repository is now public on GitHub.</p></div></div>
-          <p className="ledger-evidence-footnote"><a href="https://github.com/WYLLLY/payment-ledger-system">View source on GitHub ↗</a></p>
+          <p className="ledger-evidence-footnote"><a href="https://github.com/WYLLLY/payment-ledger-system">View source on GitHub ↗</a>{project.evidence?.[0]?.href && <> · <a href={project.evidence[0].href}>View GitHub CI ↗</a></>}</p>
           <div className="ledger-evidence-grid">
             <div className="ledger-test-count"><strong>317</strong><span>TESTS PASSED</span><p>31 unit · 286 integration<br />0 failed · 0 skipped</p><small>Real PostgreSQL integration suite</small></div>
             <div className="ledger-evidence-list">{evidence.map((item, index) => <div key={item.label}><span>0{index + 1}</span><h3>{item.label}</h3><p>{item.detail}</p></div>)}</div>

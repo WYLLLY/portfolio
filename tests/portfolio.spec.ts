@@ -96,3 +96,13 @@ test("the Java and Fraud case studies distinguish private and public work", asyn
   await expect(page.getByRole("heading", { name: "Fraud Detection ML Service" })).toBeVisible();
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/fraud-detection-ml-service");
 });
+
+test("the bespoke Payment and AI case studies surface their audited GitHub runs", async ({ page }) => {
+  for (const [slug, run] of [
+    ["payment-ledger-system", "46996712487"],
+    ["ai-task-execution-platform", "43727193561"],
+  ]) {
+    await page.goto(`/projects/${slug}`);
+    await expect(page.getByRole("link", { name: "View GitHub CI" })).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}/actions/runs/${run}`);
+  }
+});
