@@ -85,7 +85,8 @@ sbe --repo ./backup restore <snapshot-id> ./restored
 sbe --repo ./backup verify
 sbe --repo ./backup recover`}</code></pre>
           </div>
-          <p className={styles.caption}>Counts come from the installed CLI demonstration, not a benchmark. Both historical restores were checked; verification and repeated recovery passed. Source code remains private.</p>
+          <p className={styles.caption}>Counts come from the installed CLI demonstration, not a benchmark. Both historical restores were checked; verification and repeated recovery passed.</p>
+          {project.repository && <p className={styles.caption}><a href={project.repository}>View source on GitHub ↗</a></p>}
         </div>
       </section>
     </CaseStudy>
