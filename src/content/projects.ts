@@ -618,6 +618,42 @@ export const projects: Project[] = [
       { kind: "Result", title: "Local release verification", description: "Independent source review, HTTPS browser checks, real PostgreSQL tests, and restart and restore drills. Results are summarized here because the source repository and its CI are private." },
     ],
   },
+  {
+    slug: "agent-evaluation-lab",
+    title: "Agent Evaluation Lab",
+    summary: "An offline Python lab that checks whether an agent did the right thing, using real state changes and an independent tool journal.",
+    focus: "AI evaluation & regression testing",
+    status: "completed",
+    repositoryVisibility: "private",
+    completionNote: "The local lab and its isolated upstream replay are complete. All workloads are synthetic. No live model or hosted deployment was evaluated.",
+    overview: "I built a companion to AI Task Execution. It runs scripted strategies against the same versioned ticket scenarios, starts each run in a fresh SQLite database, and scores the observed outcome rather than the agent’s final message.",
+    challenge: "An agent can say “Completed” without taking an action. Even a correct final state can hide an extra write that was later reversed. I made the scorer check the complete state, exact effects, and independently recorded tool calls. An unsuccessful write attempt also fails an explicitly read-only scenario.",
+    sectionLabels: {
+      overview: "What this lab does",
+      challenge: "Why the final message is not enough",
+      scope: "How the evaluation works",
+      validation: "What the local runs verified",
+    },
+    scope: [
+      "Use versioned fixtures with bounded tools and deterministic faults. Each strategy receives the same task and starting state, but no expected answers or fault script.",
+      "Record tool attempts and writes in an append-only SQLite journal. Compare exact state and effects; check required observations such as recovering a lost response without writing twice.",
+      "Replay the evidence before comparing cases. Reject missing or duplicate cases and mismatched datasets, scorers or simulators. A regressed case blocks the gate even when aggregate results improve.",
+    ],
+    validation: [
+      "Across 14 synthetic scenarios, the baseline passed 4/14, the guarded strategy passed 14/14 and the no-op passed 1/14. These are scripted controls, not a benchmark of language models.",
+      "The no-op reports “Completed” without calling a tool. Compared with the guarded strategy, it triggered 13 regressions and the gate rejected the candidate.",
+      "A separate isolated replay of AI Task Execution’s report-delivery demo confirmed exactly one persisted report effect in PostgreSQL after a lost response. The stored payload, invocation journal and terminal receipt agreed. This result is separate from the 14 SQLite scenarios.",
+    ],
+    verifiedSections: [
+      {
+        title: "Engineering Decisions & Tradeoffs",
+        paragraphs: [
+          "A fresh database per attempt separates one strategy’s effects from another’s. Paired comparisons work case by case; timings are local diagnostics and never a pass condition. Neither token usage nor inference cost applies to the scripted runs.",
+          "The Python strategies are trusted implementations, not untrusted plugins. The narrow tool interface demonstrates how to separate a strategy from its evaluation oracle, not how to sandbox arbitrary Python.",
+        ],
+      },
+    ],
+  },
   ...plannedProjects,
 ];
 

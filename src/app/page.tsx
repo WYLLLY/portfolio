@@ -21,7 +21,11 @@ const reliability = getFeaturedProject("distributed-systems-reliability-testing"
 const infrastructure = getFeaturedProject("automated-infrastructure-cicd");
 const featuredSlugs = new Set([payment.slug, reliability.slug, ai.slug, infrastructure.slug]);
 const statuses = ["completed", "in-development", "planned"] as const;
-const additionalProjects = statuses.flatMap((status) => engineeringProjects.filter((project) => project.status === status && !featuredSlugs.has(project.slug)));
+// Keep the companion at the end without reordering or resizing existing cards.
+const evaluation = getFeaturedProject("agent-evaluation-lab");
+const additionalProjects = statuses.flatMap((status) => engineeringProjects.filter(
+  (project) => project.status === status && !featuredSlugs.has(project.slug) && project.slug !== evaluation.slug,
+));
 const completedCount = engineeringProjects.filter((project) => project.status === "completed").length;
 const developingCount = engineeringProjects.filter((project) => project.status === "in-development").length;
 const plannedCount = engineeringProjects.filter((project) => project.status === "planned").length;
@@ -124,6 +128,7 @@ export default function Home() {
           {additionalProjects.map((project, index) => (
             <AdditionalProjectCard key={project.slug} project={project} index={index} full={index === additionalProjects.length - 1} />
           ))}
+          <AdditionalProjectCard project={evaluation} index={additionalProjects.length} full />
         </div>
       </section>
 

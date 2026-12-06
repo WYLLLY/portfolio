@@ -102,6 +102,7 @@ export function AICaseStudy({ project }: { project: Project }) {
           </div>
           <p className="ledger-evidence-footnote"><a href="https://github.com/WYLLLY/ai-task-execution-platform">View source on GitHub ↗</a>{project.evidence?.[0]?.href && <> · <a href={project.evidence[0].href}>View GitHub CI ↗</a></>} · <a href="https://github.com/WYLLLY/ai-task-execution-platform/blob/3b296351ef225bd94217d348e6f4516fde8b6b60/reviews/final-audit.md">Read the recorded audit ↗</a></p>
           <p className="ledger-evidence-footnote">These are recorded audit results, not a new benchmark. Provider contracts use synthetic responses. Paid OpenAI smoke and real-model quality validation have not run.</p>
+          <p className="ledger-evidence-footnote"><Link href="/projects/agent-evaluation-lab">See the Agent Evaluation Lab for outcome-based checks ↗</Link></p>
         </section>
 
         <section className="ledger-section" aria-labelledby="ai-workspace-title">
