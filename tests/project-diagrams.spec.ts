@@ -108,13 +108,13 @@ test("the completed infrastructure lab shows release and restore evidence", asyn
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/automated-infrastructure-cicd");
 });
 
-test("the 15th engineering card links the migration lab and Payment case studies", async ({ page }) => {
+test("the second engineering card links the migration lab and Payment case studies", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("#projects .home-project-grid > a");
   await expect(cards).toHaveCount(15);
-  const lab = cards.last();
+  const lab = cards.nth(1);
   await expect(lab).toHaveAttribute("href", "/projects/postgresql-migration-lab");
-  await expect(lab).toHaveClass(/home-production-project/);
+  await expect(lab).toHaveClass(/home-order-project/);
   await expect(lab.getByTestId("project-card-diagram").locator(".project-map-wire")).toHaveCount(2);
   await lab.click();
   await expect(page.getByRole("heading", { name: "PostgreSQL Migration Lab", exact: true })).toBeVisible();
