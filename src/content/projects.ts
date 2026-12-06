@@ -263,7 +263,9 @@ export const projects: Project[] = [
     summary: "A Python developer tool that builds import graphs, detects static cycles and produces deterministic reports without executing the analyzed code.",
     focus: "Static analysis & developer tooling",
     status: "completed",
-    completionNote: "All three milestones are implemented and verified. On 5 November 2026, 682 maintained tests passed with no failures, errors or skips. Independent milestone and global reviews approved the final code; GitHub Actions verifies the source and an installed wheel under Python 3.14.6. Source is available on request.",
+    repository: "https://github.com/WYLLLY/python-code-analyzer-public",
+    repositoryVisibility: "public",
+    completionNote: "All three milestones are implemented and verified. On 5 November 2026, 682 maintained tests passed with no failures, errors or skips. Independent milestone and global reviews approved the final code; GitHub Actions verifies the source and an installed wheel under Python 3.14.6. A curated source snapshot is publicly available; the original working history is private.",
     overview: "A modular Python 3.14 CLI uses the standard-library AST, Typer and Rich to inspect Python repositories. It maps files to module identities, resolves absolute and relative references where possible, finds cyclic components and reports structural complexity and internal coupling in the terminal or versioned JSON.",
     challenge: "Static imports do not fully describe Python runtime behavior. A useful analyzer must preserve uncertainty around packages, namespace portions, from-import members and dynamic imports while keeping its graph, cycle witnesses and exports reproducible.",
     scope: [
@@ -315,7 +317,9 @@ export const projects: Project[] = [
     summary: "An offline Python CLI for identifying suspicious SSH authentication patterns in local Linux logs, with explainable alerts.",
     focus: "Defensive security & log analysis",
     status: "completed",
-    completionNote: "All three milestones are merged. November verification passed 156 tests, an independent alert oracle and a one-million-line synthetic workload. Source code is private.",
+    repository: "https://github.com/WYLLLY/security-log-analyzer-public",
+    repositoryVisibility: "public",
+    completionNote: "All three milestones are merged. November verification passed 156 tests, an independent alert oracle and a one-million-line synthetic workload. A curated source snapshot is publicly available; the original working history is private.",
     overview: "This Python 3.14 CLI parses local OpenSSH logs, normalizes authentication events to UTC, and correlates them over configurable time windows. Typer and Rich provide the terminal interface. JSON reports contain rule identifiers, source references and supporting events.",
     challenge: "Incomplete timestamps, time zones and malformed lines make correlation uncertain. Detection rules need to explain their evidence and limits without claiming to detect every attack.",
     scope: [
@@ -495,10 +499,11 @@ export const projects: Project[] = [
     scope: ["Verified accounts, organizations, invitations and role-scoped access.", "Shared projects, versioned tasks and scoped dashboards.", "Local HTTPS, operational checks and a disposable database restore drill."],
     validation: ["The November maintenance report records 189 tests including 12 desktop and mobile HTTPS checks, plus a disposable restore drill. These are local results, not evidence of a hosted service."],
     evidence: [
-      { kind: "Result", title: "November maintenance report", description: "Read the public summary of verification and limits; the repository remains private.", href: "/maintenance#multi-tenant-saas-platform" },
+      { kind: "Result", title: "November maintenance report", description: "Read the public summary of verification and limits. The original working history remains private.", href: "/maintenance#multi-tenant-saas-platform" },
       { kind: "Result", title: "December dependency maintenance", description: "Updated two frontend development dependencies and the affected pinned runtime packages: libexpat, NGINX and its matching modules, and BusyBox. The locked install and both npm audit scopes reported zero advisories on 5 December 2026. HTTPS browser tests, the PostgreSQL restore drill, and image scans were rerun. These are point-in-time checks, not a production security guarantee." },
     ],
-    repositoryVisibility: "private",
+    repository: "https://github.com/WYLLLY/multi-tenant-saas-platform-public",
+    repositoryVisibility: "public",
   },
 
   {
@@ -539,14 +544,15 @@ export const projects: Project[] = [
     summary: "A completed Python REST testing framework with OpenAPI validation, reusable HTTP checks, and reproducible reports.",
     focus: "API quality & test automation",
     status: "completed",
-    completionNote: "Project 8: the local framework, reference API, reporting gates, and clean-checkout demos are complete. The source remains private.",
-    repositoryVisibility: "private",
+    completionNote: "Project 8: the local framework, reference API, reporting gates, and clean-checkout demos are complete. A curated source snapshot is publicly available; the original working history is private.",
+    repository: "https://github.com/WYLLLY/api-qa-framework-public",
+    repositoryVisibility: "public",
     overview: "I separated reusable HTTPX clients and OpenAPI checks from the task API's business assertions. The same framework exercises a second echo API over real TCP, without depending on the reference application's data model.",
     challenge: "A passing client mock does not establish that HTTP contracts, database constraints, or parallel fixtures behave correctly together. I used separate tests and evidence for each boundary.",
     scope: [
       "Validate HTTP behavior and OpenAPI contracts; exercise generated edge cases with Hypothesis.",
       "Run a FastAPI reference service against real PostgreSQL in an isolated Docker project.",
-      "Publish JUnit, Allure and coverage evidence in private CI, with at least 90% core branch coverage required.",
+      "Publish JUnit, Allure and coverage evidence in CI, with at least 90% core branch coverage required.",
     ],
     validation: [
       "135 tests passed in the full clean-checkout Linux demo, with zero skipped tests and 96.38% core branch coverage (133 of 138).",
