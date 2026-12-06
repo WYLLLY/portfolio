@@ -45,6 +45,16 @@ test("all internal links and fragments resolve across the portfolio", async ({ p
     }
     if (hash) expect(pages.get(pathname)?.has(decodeURIComponent(hash.slice(1))), href).toBeTruthy();
   }
+  await page.goto("/cv");
+  for (const lang of ["EN", "FR"]) {
+    const current = `/cv/William_Decatoire_CV_Software_Engineer_${lang}.pdf`;
+    const legacy = `/cv/William_Decatoire_CV_${lang}.pdf`;
+    await expect(page.locator(`a[href="${current}"][download]`)).toHaveCount(1);
+    const [download, oldLink] = await Promise.all([page.request.get(current), page.request.get(legacy)]);
+    expect(download.ok()).toBeTruthy();
+    expect((await download.body()).equals(await oldLink.body())).toBeTruthy();
+  }
+  expect(await page.locator('a[href*="CV_AI_Engineer"]').count()).toBe(0);
   for (const link of ["/cv/William_Decatoire_CV_EN.pdf", "/cv/William_Decatoire_CV_FR.pdf"]) {
     const response = await page.request.get(link);
     expect(response.ok(), link).toBeTruthy();

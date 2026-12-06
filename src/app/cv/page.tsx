@@ -28,8 +28,8 @@ export default function CvPage() {
         <h2 id="cv-downloads">Download my CV</h2>
         <p>One A4 page. Available in English and French.</p>
         <div className={styles.downloads}>
-          <a href="/cv/William_Decatoire_CV_EN.pdf" download lang="en">English CV <span>PDF ↗</span></a>
-          <a href="/cv/William_Decatoire_CV_FR.pdf" download lang="fr">CV français <span>PDF ↗</span></a>
+          <a href="/cv/William_Decatoire_CV_Software_Engineer_EN.pdf" download lang="en">Software Engineer CV (English) <span>PDF ↗</span></a>
+          <a href="/cv/William_Decatoire_CV_Software_Engineer_FR.pdf" download lang="fr">CV Software Engineer (français) <span>PDF ↗</span></a>
         </div>
       </section>
       <section className={styles.section} aria-labelledby="cv-featured">
