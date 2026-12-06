@@ -103,14 +103,13 @@ test("the completed Python API QA lab shows verified local evidence", async ({ p
   await expect(page.locator(".case-meta")).toContainText("Completed");
   await expect(page.getByText("135 tests passed", { exact: false })).toBeVisible();
   await expect(page.getByText("96.38% core branch coverage", { exact: false })).toBeVisible();
-  await expect(page.getByText("This repository is private", { exact: false })).toBeVisible();
-  await expect(page.getByRole("link", { name: /view project repository/i })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/api-qa-framework-public");
 });
 
-test("the Java and Fraud case studies distinguish private and public work", async ({ page }) => {
+test("the Java and Fraud case studies link their verified public sources", async ({ page }) => {
   await page.goto("/projects/multi-tenant-saas-platform");
   await expect(page.getByRole("heading", { name: "Workspace: Multi-Tenant SaaS (Java)" })).toBeVisible();
-  await expect(page.getByText("This repository is private and is not publicly accessible.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/multi-tenant-saas-platform-public");
   await page.goto("/projects/fraud-detection-ml-service");
   await expect(page.getByRole("heading", { name: "Fraud Detection ML Service" })).toBeVisible();
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/fraud-detection-ml-service");
@@ -198,7 +197,7 @@ test("the Java case study records the verified December dependency update", asyn
   await page.goto("/projects/multi-tenant-saas-platform");
   await expect(page.getByRole("heading", { name: /December dependency maintenance/ })).toBeVisible();
   await expect(page.getByText("both npm audit scopes reported zero advisories", { exact: false })).toBeVisible();
-  await expect(page.getByText("This repository is private", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/multi-tenant-saas-platform-public");
 });
 
 test("the completed Agent Evaluation Lab is last and connects to AI Task Execution", async ({ page }) => {
@@ -225,4 +224,11 @@ test("the completed Agent Evaluation Lab is last and connects to AI Task Executi
 test("the verified public backup source is visible on its case study", async ({ page }) => {
   await page.goto("/projects/snapshot-backup-engine");
   await expect(page.getByRole("link", { name: /View source on GitHub/ })).toHaveAttribute("href", "https://github.com/WYLLLY/snapshot-backup-engine");
+});
+
+test("both analyzer pages link the clean public snapshots", async ({ page }) => {
+  for (const slug of ["python-code-analyzer", "security-log-analyzer"]) {
+    await page.goto(`/projects/${slug}`);
+    await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}-public`);
+  }
 });

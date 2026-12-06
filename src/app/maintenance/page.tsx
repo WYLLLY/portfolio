@@ -71,7 +71,7 @@ export default function MaintenancePage() {
         <p className="eyebrow"><time dateTime="2026-11">November 2026</time></p>
         <h1>Project maintenance</h1>
         <p className="case-deck">Changes, verification runs, and remaining limits across seven engineering projects.</p>
-        <p>GitHub enforces pull requests and CI on the three public repositories. The four private repositories use independently reviewed pull requests with passing CI. Repository rulesets are unavailable on their current GitHub plan.</p>
+        <p>These reports record the verification and pull-request practices observed at the time of each review. Some original working repositories remain private while curated source snapshots are linked on the corresponding project pages.</p>
       </header>
       <nav aria-label="Maintenance reports" className="case-section-body">
         <ul>
