@@ -59,5 +59,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <p><Link className="inline-link" href="/projects/production-platform">See how the Production Platform isolates two services ↗</Link></p>
     </CaseStudy>
   );
+  if (project.slug === "agent-evaluation-lab") return (
+    <CaseStudy project={project}>
+      <p><Link className="inline-link" href="/projects/ai-task-execution-platform">See the AI Task Execution Platform behind the replay ↗</Link></p>
+    </CaseStudy>
+  );
   return <CaseStudy project={project} />;
 }

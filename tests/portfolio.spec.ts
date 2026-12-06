@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the full-screen identity precedes the 13-project grid on desktop", async ({ page }) => {
+test("the full-screen identity precedes the 14-project grid on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const cover = page.locator(".wd-cover");
@@ -13,7 +13,7 @@ test("the full-screen identity precedes the 13-project grid on desktop", async (
   await expect(cover.getByRole("link", { name: "View CV" })).toBeInViewport({ ratio: 1 });
   await expect(cover.locator(".project-card-diagram, a[href*='/projects/']")).toHaveCount(0);
   await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
-  await cover.getByRole("link", { name: "Explore the 13 projects" }).click();
+  await cover.getByRole("link", { name: "Explore the 14 projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
   const featured = page.locator(".home-project-grid > a:not(.home-additional-project)");
   await expect(featured).toHaveCount(4);
@@ -34,7 +34,7 @@ for (const width of [320, 390]) {
     try {
       await page.goto("/");
       await expect(page.getByRole("heading", { name: "William Decatoire", level: 1 })).toBeVisible();
-      const heroLink = page.getByRole("link", { name: "Explore the 13 projects" });
+      const heroLink = page.getByRole("link", { name: "Explore the 14 projects" });
       await expect(heroLink).toBeInViewport({ ratio: 1 });
       await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -128,22 +128,32 @@ test("the bespoke Payment and AI case studies surface their audited GitHub runs"
   }
 });
 
-test("the illustrated home grid keeps 13 project links, full diagrams and the featured arrangement", async ({ page }) => {
-  const featured = [
+test("the illustrated home grid preserves the existing order and adds a full fourteenth diagram", async ({ page }) => {
+  const ordered = [
     "/projects/payment-ledger-system",
     "/projects/distributed-systems-reliability-testing",
     "/projects/ai-task-execution-platform",
     "/projects/automated-infrastructure-cicd",
+    "/projects/production-platform",
+    "/projects/python-code-analyzer",
+    "/projects/security-log-analyzer",
+    "/projects/snapshot-backup-engine",
+    "/projects/fraud-detection-ml-service",
+    "/projects/multi-tenant-saas-platform",
+    "/projects/api-testing-framework",
+    "/projects/typescript-multi-tenant-saas",
+    "/projects/event-driven-order-processing",
+    "/projects/agent-evaluation-lab",
   ];
   for (const width of [1363, 390, 320]) {
     await page.setViewportSize({ width, height: 936 });
     await page.goto("/#projects");
     const cards = page.locator("#projects .home-project-grid > a");
-    await expect(cards).toHaveCount(13);
-    await expect(page.locator("#projects .home-project-grid .project-card-diagram")).toHaveCount(13);
+    await expect(cards).toHaveCount(ordered.length);
+    await expect(page.locator("#projects .home-project-grid .project-card-diagram")).toHaveCount(ordered.length);
     const hrefs = await cards.evaluateAll((items) => items.map((item) => item.getAttribute("href")));
-    expect(hrefs.slice(0, 4)).toEqual(featured);
-    expect(new Set(hrefs).size).toBe(13);
+    expect(hrefs).toEqual(ordered);
+    expect(new Set(hrefs).size).toBe(ordered.length);
     await expect(page.locator("#dsa .project-list > a")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const positions = await cards.evaluateAll((items) => items.map((item) => {
@@ -156,6 +166,8 @@ test("the illustrated home grid keeps 13 project links, full diagrams and the fe
       expect(positions[4].y).toBe(positions[5].y);
       expect(positions[4].width).toBeGreaterThan(positions[5].width);
       expect(positions[6].width).toBeLessThan(positions[7].width);
+      expect(positions[12].width).toBe(positions[0].width);
+      expect(positions[13].width).toBe(positions[0].width);
     } else {
       expect(new Set(positions.map(({ x, width }) => `${x}:${width}`)).size).toBe(1);
     }
@@ -189,4 +201,27 @@ test("the Java case study records the verified December dependency update", asyn
   await expect(page.getByRole("heading", { name: /December dependency maintenance/ })).toBeVisible();
   await expect(page.getByText("both npm audit scopes reported zero advisories", { exact: false })).toBeVisible();
   await expect(page.getByText("This repository is private", { exact: false })).toBeVisible();
+});
+
+test("the completed Agent Evaluation Lab is last and connects to AI Task Execution", async ({ page }) => {
+  await page.goto("/#projects");
+  const cards = page.locator("#projects .home-project-grid > a");
+  const lab = cards.last();
+  await expect(lab).toHaveAttribute("href", "/projects/agent-evaluation-lab");
+  await expect(lab).toContainText("Completed");
+  await expect(lab.getByTestId("project-card-diagram")).toBeVisible();
+  await lab.click();
+  await expect(page.getByRole("heading", { name: "Agent Evaluation Lab", exact: true })).toBeVisible();
+  await expect(page.getByTestId("project-case-diagram")).toBeVisible();
+  await expect(page.getByText(/baseline passed 4\/14.*guarded strategy passed 14\/14.*no-op passed 1\/14/)).toBeVisible();
+  await expect(page.getByText(/13 regressions/)).toBeVisible();
+  await expect(page.getByText(/exactly one persisted report/)).toBeVisible();
+  await expect(page.getByText(/not a benchmark of language models/)).toBeVisible();
+  await expect(page.getByText("This repository is private and is not publicly accessible.")).toBeVisible();
+  await expect(page.locator('a[href*="WYLLLY/agent-evaluation-lab"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveCount(0);
+  await page.getByRole("link", { name: /See the AI Task Execution Platform/ }).click();
+  await expect(page).toHaveURL(/\/projects\/ai-task-execution-platform$/);
+  await page.getByRole("link", { name: /See the Agent Evaluation Lab/ }).click();
+  await expect(page).toHaveURL(/\/projects\/agent-evaluation-lab$/);
 });

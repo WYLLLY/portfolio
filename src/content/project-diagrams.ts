@@ -24,6 +24,13 @@ const diagrams: Record<string, ProjectDiagram> = {
     points: [[49, 70, "Task"], [166, 70, "Checkpoint"], [272, 112, "New worker"], [397, 70, "Resume"]],
     paths: ["M49 70 H397", "M166 70 C190 70 194 112 239 112 H281 C336 112 333 70 397 70"],
   },
+  "agent-evaluation-lab": {
+    title: "Score what actually happened.",
+    summary: "State and journal decide whether the task passed.",
+    description: "A bounded tool records its action independently. The scorer compares the resulting state and effect journal with the scenario. An agent’s completion claim does not count as evidence.",
+    points: [[49, 81, "Task"], [158, 48, "State"], [158, 112, "Journal"], [284, 81, "Score"], [390, 81, "Gate"]],
+    paths: ["M49 81 H82 Q107 81 116 62 T158 48 H182 C227 48 228 81 284 81 H390", "M49 81 H82 Q107 81 116 99 T158 112 H182 C227 112 228 81 284 81"],
+  },
   "event-driven-order-processing": {
     title: "One state, many events.",
     summary: "Duplicates should not move an order twice.",
