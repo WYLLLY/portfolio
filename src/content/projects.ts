@@ -670,13 +670,15 @@ export const projects: Project[] = [
     title: "PostgreSQL Migration Lab",
     summary: "A local PostgreSQL lab for moving payment amounts from decimal euros to integer cents without discarding the original data.",
     focus: "Schema evolution & rollback",
-    status: "in-development",
-    progressNote: "This case study describes a local migration design and its validation plan. A completed run and its results are not yet documented here.",
+    status: "completed",
+    completionNote: "Completed local lab: verified backfill restart, tested read cutover and rollback under synthetic HTTP traffic. No live migration or availability claim.",
+    repository: "https://github.com/WYLLLY/postgresql-migration-lab",
+    repositoryVisibility: "public",
     overview: "The lab starts with synthetic EUR payment data and an application that reads a decimal amount. I keep that column as the source of truth while PostgreSQL derives a second representation in integer cents. This is a separate lab with no shared datastore, code dependency, or live payment integration with Payment & Ledger.",
     challenge: "A batch job can pause or restart while old application instances still write. The migration needs to preserve the same amount in both forms, prove that all rows agree before V2 reads cents, and keep a safe route back to V1.",
     sectionLabels: {
       scope: "Migration sequence",
-      validation: "What the local checks are designed to prove",
+      validation: "What the local demonstration verified",
     },
     scope: [
       "Expand the schema with a nullable cents column. The old decimal EUR amount remains authoritative; a PostgreSQL trigger derives cents for new or changed amounts.",
@@ -685,9 +687,12 @@ export const projects: Project[] = [
       "After cutover, leave the original decimal column and trigger in place. Roll back reads to V1 without reversing the schema change or replaying writes.",
     ],
     validation: [
-      "Exercise interruption and resumption against a real local PostgreSQL instance populated with synthetic data.",
-      "Independently reconcile the migration receipts against database rows rather than trusting a success flag alone.",
-      "Check that V1 and V2 return equivalent amounts before and after the read switch and V1 rollback.",
+      "After a 200-row batch committed, a separate backfill worker was stopped with SIGKILL. It resumed and the lab verified parity, switched V2 reads to cents, then returned them to euros without reverting the schema.",
+      "The interrupted rollout recorded 600/600 successful HTTP responses across separate V1 and V2 processes. An independent oracle reconciled 328 distinct committed write receipts and 12,000 accounts with no mismatch.",
+      "In one matched macOS comparison, both arms returned 360/360 successful responses. Observed HTTP p99 was 22.01 ms in a single transaction and 7.20 ms in batches; total migration time was higher in the phased arm. These are local observations, not a performance guarantee.",
+    ],
+    evidence: [
+      { kind: "Result", title: "Recorded synthetic run", description: "Inspect the measured counters, exact workload and limitations.", href: "https://github.com/WYLLLY/postgresql-migration-lab/blob/main/examples/verified-demo-macos.json" },
     ],
     verifiedSections: [
       {

@@ -120,6 +120,9 @@ test("the 15th engineering card links the migration lab and Payment case studies
   await expect(page.getByRole("heading", { name: "PostgreSQL Migration Lab", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Migrate without losing the source.", exact: true })).toBeVisible();
   await expect(page.getByText("No shared datastore", { exact: false })).toBeVisible();
+  await expect(page.locator("main .status-badge")).toHaveText("Completed");
+  await expect(page.getByText(/600\/600 successful HTTP responses/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/postgresql-migration-lab");
   await page.getByRole("link", { name: "Payment & Ledger System", exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/payment-ledger-system$/);
   await page.getByRole("link", { name: "PostgreSQL Migration Lab", exact: true }).click();
