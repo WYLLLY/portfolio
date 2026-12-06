@@ -7,26 +7,35 @@ import { site } from "@/content/site";
 
 const engineeringProjects = projects.filter((project) => project.category !== "dsa");
 const dsaProjects = projects.filter((project) => project.category === "dsa");
-function getFeaturedProject(slug: string) {
+// Recruiter-facing order. Project metadata and routes remain independent of placement.
+const rankedSlugs = [
+  "payment-ledger-system",
+  "postgresql-migration-lab",
+  "ai-task-execution-platform",
+  "distributed-systems-reliability-testing",
+  "agent-evaluation-lab",
+  "production-platform",
+  "automated-infrastructure-cicd",
+  "typescript-multi-tenant-saas",
+  "api-testing-framework",
+  "multi-tenant-saas-platform",
+  "fraud-detection-ml-service",
+  "python-code-analyzer",
+  "snapshot-backup-engine",
+  "security-log-analyzer",
+  "event-driven-order-processing",
+] as const;
+const rankedProjects = rankedSlugs.map((slug) => {
   const project = getProject(slug);
   if (!project || project.category === "dsa") {
-    throw new Error(`Invalid featured engineering project: ${slug}`);
+    throw new Error(`Invalid ranked engineering project: ${slug}`);
   }
   return project;
+});
+if (new Set(rankedSlugs).size !== engineeringProjects.length || new Set(rankedSlugs).size !== rankedSlugs.length) {
+  throw new Error("Rank every engineering project exactly once.");
 }
-
-const payment = getFeaturedProject("payment-ledger-system");
-const ai = getFeaturedProject("ai-task-execution-platform");
-const reliability = getFeaturedProject("distributed-systems-reliability-testing");
-const infrastructure = getFeaturedProject("automated-infrastructure-cicd");
-const featuredSlugs = new Set([payment.slug, reliability.slug, ai.slug, infrastructure.slug]);
-const statuses = ["completed", "in-development", "planned"] as const;
-// Keep companion case studies at the end without reordering or resizing existing cards.
-const companionProjects = ["agent-evaluation-lab", "postgresql-migration-lab"].map(getFeaturedProject);
-const companionSlugs = new Set(companionProjects.map((project) => project.slug));
-const additionalProjects = statuses.flatMap((status) => engineeringProjects.filter(
-  (project) => project.status === status && !featuredSlugs.has(project.slug) && !companionSlugs.has(project.slug),
-));
+const [payment, migration, ai, reliability, ...additionalProjects] = rankedProjects;
 const completedCount = engineeringProjects.filter((project) => project.status === "completed").length;
 const developingCount = engineeringProjects.filter((project) => project.status === "in-development").length;
 const plannedCount = engineeringProjects.filter((project) => project.status === "planned").length;
@@ -107,11 +116,11 @@ export default function Home() {
             <ProjectCardDiagram project={payment} />
           </Link>
 
-          <Link className="home-order-project home-project-link" href={"/projects/" + reliability.slug}>
-            <div className="home-card-overline"><span>02 / RELIABILITY ENGINEERING</span><StatusBadge status={reliability.status} /></div>
-            <ProjectCardDiagram project={reliability} />
-            <div className="home-card-bottom"><div><h3>{reliability.title}</h3><p>{reliability.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
-            <span className="home-project-disclaimer">Controlled failures / measured recovery</span>
+          <Link className="home-order-project home-project-link" href={"/projects/" + migration.slug}>
+            <div className="home-card-overline"><span>02 / POSTGRESQL MIGRATIONS</span><StatusBadge status={migration.status} /></div>
+            <ProjectCardDiagram project={migration} />
+            <div className="home-card-bottom"><div><h3>{migration.title}</h3><p>{migration.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+            <span className="home-project-disclaimer">Concurrent writes / tested rollback</span>
           </Link>
 
           <Link className="home-ai-project home-project-link" href={"/projects/" + ai.slug}>
@@ -121,16 +130,13 @@ export default function Home() {
             <span className="home-project-disclaimer">Bounded tool calling / durable execution</span>
           </Link>
 
-          <Link className="home-production-project home-project-link" href={"/projects/" + infrastructure.slug}>
-            <div className="home-production-heading"><span>04 / PRODUCTION ENGINEERING</span><StatusBadge status={infrastructure.status} /></div>
-            <div className="home-production-body"><div><h3>{infrastructure.title}</h3><p>{infrastructure.summary}</p></div><ProjectCardDiagram project={infrastructure} /><span className="home-link-arrow" aria-hidden="true">↗</span></div>
-            <span className="home-project-disclaimer">Local release gates / rollback and restore</span>
+          <Link className="home-production-project home-project-link" href={"/projects/" + reliability.slug}>
+            <div className="home-production-heading"><span>04 / RELIABILITY ENGINEERING</span><StatusBadge status={reliability.status} /></div>
+            <div className="home-production-body"><div><h3>{reliability.title}</h3><p>{reliability.summary}</p></div><ProjectCardDiagram project={reliability} /><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+            <span className="home-project-disclaimer">Controlled failures / measured recovery</span>
           </Link>
           {additionalProjects.map((project, index) => (
-            <AdditionalProjectCard key={project.slug} project={project} index={index} full={index === additionalProjects.length - 1} />
-          ))}
-          {companionProjects.map((project, index) => (
-            <AdditionalProjectCard key={project.slug} project={project} index={additionalProjects.length + index} full />
+            <AdditionalProjectCard key={project.slug} project={project} index={index} full={index >= additionalProjects.length - 3} />
           ))}
         </div>
       </section>

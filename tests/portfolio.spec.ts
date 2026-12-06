@@ -19,9 +19,9 @@ test("the full-screen identity precedes the 15-project grid on desktop", async (
   await expect(featured).toHaveCount(4);
   for (const [index, slug] of [
     "payment-ledger-system",
-    "distributed-systems-reliability-testing",
+    "postgresql-migration-lab",
     "ai-task-execution-platform",
-    "automated-infrastructure-cicd",
+    "distributed-systems-reliability-testing",
   ].entries()) {
     await expect(featured.nth(index)).toHaveAttribute("href", `/projects/${slug}`);
     await expect(featured.nth(index)).toContainText("Completed");
@@ -125,23 +125,23 @@ test("the bespoke Payment and AI case studies surface their audited GitHub runs"
   }
 });
 
-test("the illustrated home grid preserves the existing order and adds a full fifteenth diagram", async ({ page }) => {
+test("the illustrated home grid follows recruiter priority without changing its layout", async ({ page }) => {
   const ordered = [
     "/projects/payment-ledger-system",
-    "/projects/distributed-systems-reliability-testing",
-    "/projects/ai-task-execution-platform",
-    "/projects/automated-infrastructure-cicd",
-    "/projects/production-platform",
-    "/projects/python-code-analyzer",
-    "/projects/security-log-analyzer",
-    "/projects/snapshot-backup-engine",
-    "/projects/fraud-detection-ml-service",
-    "/projects/multi-tenant-saas-platform",
-    "/projects/api-testing-framework",
-    "/projects/typescript-multi-tenant-saas",
-    "/projects/event-driven-order-processing",
-    "/projects/agent-evaluation-lab",
     "/projects/postgresql-migration-lab",
+    "/projects/ai-task-execution-platform",
+    "/projects/distributed-systems-reliability-testing",
+    "/projects/agent-evaluation-lab",
+    "/projects/production-platform",
+    "/projects/automated-infrastructure-cicd",
+    "/projects/typescript-multi-tenant-saas",
+    "/projects/api-testing-framework",
+    "/projects/multi-tenant-saas-platform",
+    "/projects/fraud-detection-ml-service",
+    "/projects/python-code-analyzer",
+    "/projects/snapshot-backup-engine",
+    "/projects/security-log-analyzer",
+    "/projects/event-driven-order-processing",
   ];
   for (const width of [1363, 390, 320]) {
     await page.setViewportSize({ width, height: 936 });
@@ -151,6 +151,9 @@ test("the illustrated home grid preserves the existing order and adds a full fif
     await expect(page.locator("#projects .home-project-grid .project-card-diagram")).toHaveCount(ordered.length);
     const hrefs = await cards.evaluateAll((items) => items.map((item) => item.getAttribute("href")));
     expect(hrefs).toEqual(ordered);
+    for (let index = 0; index < ordered.length; index++) {
+      await expect(cards.nth(index)).toContainText(new RegExp(`^${String(index + 1).padStart(2, "0")} /`));
+    }
     expect(new Set(hrefs).size).toBe(ordered.length);
     await expect(page.locator("#dsa .project-list > a")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -202,10 +205,10 @@ test("the Java case study records the verified December dependency update", asyn
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/multi-tenant-saas-platform-public");
 });
 
-test("the completed Agent Evaluation Lab stays fourteenth and connects to AI Task Execution", async ({ page }) => {
+test("the completed Agent Evaluation Lab ranks fifth and connects to AI Task Execution", async ({ page }) => {
   await page.goto("/#projects");
   const cards = page.locator("#projects .home-project-grid > a");
-  const lab = cards.nth(13);
+  const lab = cards.nth(4);
   await expect(lab).toHaveAttribute("href", "/projects/agent-evaluation-lab");
   await expect(lab).toContainText("Completed");
   await expect(lab.getByTestId("project-card-diagram")).toBeVisible();
