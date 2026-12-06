@@ -53,8 +53,8 @@ for (const width of [320, 390]) {
       await cv.tap();
       await expect(page).toHaveURL(/\/cv$/);
       await expect(page.getByRole("heading", { name: "Curriculum vitae" })).toBeVisible();
-      await expect(page.getByRole("link", { name: "English CV PDF" })).toBeVisible();
-      await expect(page.getByRole("link", { name: "CV français PDF" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Software Engineer CV (English) PDF" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "CV Software Engineer (français) PDF" })).toBeVisible();
     } finally {
       await page.close();
     }
@@ -83,8 +83,8 @@ test("the CV shows the flagship project proofs without changing the downloads", 
   ]) {
     await expect(featured.locator(`a[href="/projects/${slug}"]`)).toBeVisible();
   }
-  await expect(page.getByRole("link", { name: "English CV PDF" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "CV français PDF" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Software Engineer CV (English) PDF" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "CV Software Engineer (français) PDF" })).toBeVisible();
 });
 
 test("the completed local SaaS case study keeps its evidence and access scope clear", async ({ page }) => {
