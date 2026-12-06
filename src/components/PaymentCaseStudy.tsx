@@ -81,6 +81,7 @@ export function PaymentCaseStudy({ project }: { project: Project }) {
               <p>The system supports wallets in EUR, USD, and JPY, internal transfers, and outgoing payments. Each financial movement produces immutable double-entry ledger postings in PostgreSQL.</p>
               <p>Concurrent requests must not spend the same balance twice. A repeated idempotency key must not create a second transfer or payment. If a provider response is lost, the system must recover its outcome without guessing and without silently releasing reserved funds.</p>
               <p className="ledger-muted-note">Money is represented in integer minor units. There is no currency conversion.</p>
+              <p>How would an existing decimal-based system move there? The independent <Link className="inline-link" href="/projects/postgresql-migration-lab">PostgreSQL Migration Lab</Link> explores the backfill, validation, and rollback without sharing this project’s database.</p>
             </div>
           </div>
         </section>
