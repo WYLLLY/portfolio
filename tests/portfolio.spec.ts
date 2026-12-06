@@ -94,10 +94,8 @@ test("the completed local SaaS case study keeps its evidence and access scope cl
   await expect(page.getByRole("heading", { name: "Implemented Scope" })).toBeVisible();
   await expect(page.getByText("167 unit tests and 156 real PostgreSQL integration tests", { exact: false })).toBeVisible();
   await expect(page.getByText("9 real-network journeys and 72 checks with selected responses mocked", { exact: false })).toBeVisible();
-  await expect(page.getByText("This repository is private and is not publicly accessible.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "View project repository" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/typescript-multi-tenant-saas");
   await expect(page.getByRole("heading", { name: "Proposed Architecture" })).toHaveCount(0);
-  await expect(page.locator('a[href*="WYLLLY/typescript-multi-tenant-saas"]')).toHaveCount(0);
 });
 
 test("the completed Python API QA lab shows verified local evidence", async ({ page }) => {
@@ -179,7 +177,7 @@ test("the production platform case records measured local rollout and recovery",
   await expect(page.locator("main .status-badge")).toHaveText("Completed");
   await expect(page.getByText(/zero failed probes across 15 fresh observations/)).toBeVisible();
   await expect(page.getByText(/one synthetic wallet/)).toBeVisible();
-  await expect(page.getByText("This repository is private", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/production-platform");
   await page.getByRole("link", { name: /See the completed Automated Infrastructure/ }).click();
   await expect(page).toHaveURL(/\/projects\/automated-infrastructure-cicd$/);
 });
@@ -217,11 +215,14 @@ test("the completed Agent Evaluation Lab is last and connects to AI Task Executi
   await expect(page.getByText(/13 regressions/)).toBeVisible();
   await expect(page.getByText(/exactly one persisted report/)).toBeVisible();
   await expect(page.getByText(/not a benchmark of language models/)).toBeVisible();
-  await expect(page.getByText("This repository is private and is not publicly accessible.")).toBeVisible();
-  await expect(page.locator('a[href*="WYLLLY/agent-evaluation-lab"]')).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "View project repository" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/agent-evaluation-lab");
   await page.getByRole("link", { name: /See the AI Task Execution Platform/ }).click();
   await expect(page).toHaveURL(/\/projects\/ai-task-execution-platform$/);
   await page.getByRole("link", { name: /See the Agent Evaluation Lab/ }).click();
   await expect(page).toHaveURL(/\/projects\/agent-evaluation-lab$/);
+});
+
+test("the verified public backup source is visible on its case study", async ({ page }) => {
+  await page.goto("/projects/snapshot-backup-engine");
+  await expect(page.getByRole("link", { name: /View source on GitHub/ })).toHaveAttribute("href", "https://github.com/WYLLLY/snapshot-backup-engine");
 });
