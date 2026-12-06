@@ -665,6 +665,40 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "postgresql-migration-lab",
+    title: "PostgreSQL Migration Lab",
+    summary: "A local PostgreSQL lab for moving payment amounts from decimal euros to integer cents without discarding the original data.",
+    focus: "Schema evolution & rollback",
+    status: "in-development",
+    progressNote: "This case study describes a local migration design and its validation plan. A completed run and its results are not yet documented here.",
+    overview: "The lab starts with synthetic EUR payment data and an application that reads a decimal amount. I keep that column as the source of truth while PostgreSQL derives a second representation in integer cents. This is a separate lab with no shared datastore, code dependency, or live payment integration with Payment & Ledger.",
+    challenge: "A batch job can pause or restart while old application instances still write. The migration needs to preserve the same amount in both forms, prove that all rows agree before V2 reads cents, and keep a safe route back to V1.",
+    sectionLabels: {
+      scope: "Migration sequence",
+      validation: "What the local checks are designed to prove",
+    },
+    scope: [
+      "Expand the schema with a nullable cents column. The old decimal EUR amount remains authoritative; a PostgreSQL trigger derives cents for new or changed amounts.",
+      "Backfill older rows in restartable batches. Rerunning the job should finish any remaining rows without changing values already brought into agreement.",
+      "Before routing reads to V2, validate that no row is missing cents and each cents amount is exactly equivalent to the decimal amount.",
+      "After cutover, leave the original decimal column and trigger in place. Roll back reads to V1 without reversing the schema change or replaying writes.",
+    ],
+    validation: [
+      "Exercise interruption and resumption against a real local PostgreSQL instance populated with synthetic data.",
+      "Independently reconcile the migration receipts against database rows rather than trusting a success flag alone.",
+      "Check that V1 and V2 return equivalent amounts before and after the read switch and V1 rollback.",
+    ],
+    verifiedSections: [
+      {
+        title: "Limitations",
+        paragraphs: [
+          "This case study concerns a disposable local lab. It does not establish zero downtime, production availability, a latency budget, or effects on real payments.",
+          "The old amount remains in place for the rollback window. Removing it would be a separate migration, outside this lab’s scope.",
+        ],
+      },
+    ],
+  },
   ...plannedProjects,
 ];
 

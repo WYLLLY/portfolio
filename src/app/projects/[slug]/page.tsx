@@ -64,5 +64,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <p><Link className="inline-link" href="/projects/ai-task-execution-platform">See the AI Task Execution Platform behind the replay ↗</Link></p>
     </CaseStudy>
   );
+  if (project.slug === "postgresql-migration-lab") return (
+    <CaseStudy project={project}>
+      <p>Related case study: <Link className="inline-link" href="/projects/payment-ledger-system">Payment &amp; Ledger System</Link> uses integer minor units directly. This lab explores how a separate system could reach that representation without removing the old amount.</p>
+    </CaseStudy>
+  );
   return <CaseStudy project={project} />;
 }

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the full-screen identity precedes the 14-project grid on desktop", async ({ page }) => {
+test("the full-screen identity precedes the 15-project grid on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const cover = page.locator(".wd-cover");
@@ -13,7 +13,7 @@ test("the full-screen identity precedes the 14-project grid on desktop", async (
   await expect(cover.getByRole("link", { name: "View CV" })).toBeInViewport({ ratio: 1 });
   await expect(cover.locator(".project-card-diagram, a[href*='/projects/']")).toHaveCount(0);
   await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
-  await cover.getByRole("link", { name: "Explore the 14 projects" }).click();
+  await cover.getByRole("link", { name: "Explore the 15 projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
   const featured = page.locator(".home-project-grid > a:not(.home-additional-project)");
   await expect(featured).toHaveCount(4);
@@ -34,7 +34,7 @@ for (const width of [320, 390]) {
     try {
       await page.goto("/");
       await expect(page.getByRole("heading", { name: "William Decatoire", level: 1 })).toBeVisible();
-      const heroLink = page.getByRole("link", { name: "Explore the 14 projects" });
+      const heroLink = page.getByRole("link", { name: "Explore the 15 projects" });
       await expect(heroLink).toBeInViewport({ ratio: 1 });
       await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -125,7 +125,7 @@ test("the bespoke Payment and AI case studies surface their audited GitHub runs"
   }
 });
 
-test("the illustrated home grid preserves the existing order and adds a full fourteenth diagram", async ({ page }) => {
+test("the illustrated home grid preserves the existing order and adds a full fifteenth diagram", async ({ page }) => {
   const ordered = [
     "/projects/payment-ledger-system",
     "/projects/distributed-systems-reliability-testing",
@@ -141,6 +141,7 @@ test("the illustrated home grid preserves the existing order and adds a full fou
     "/projects/typescript-multi-tenant-saas",
     "/projects/event-driven-order-processing",
     "/projects/agent-evaluation-lab",
+    "/projects/postgresql-migration-lab",
   ];
   for (const width of [1363, 390, 320]) {
     await page.setViewportSize({ width, height: 936 });
@@ -165,6 +166,7 @@ test("the illustrated home grid preserves the existing order and adds a full fou
       expect(positions[6].width).toBeLessThan(positions[7].width);
       expect(positions[12].width).toBe(positions[0].width);
       expect(positions[13].width).toBe(positions[0].width);
+      expect(positions[14].width).toBe(positions[0].width);
     } else {
       expect(new Set(positions.map(({ x, width }) => `${x}:${width}`)).size).toBe(1);
     }
@@ -200,10 +202,10 @@ test("the Java case study records the verified December dependency update", asyn
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/multi-tenant-saas-platform-public");
 });
 
-test("the completed Agent Evaluation Lab is last and connects to AI Task Execution", async ({ page }) => {
+test("the completed Agent Evaluation Lab stays fourteenth and connects to AI Task Execution", async ({ page }) => {
   await page.goto("/#projects");
   const cards = page.locator("#projects .home-project-grid > a");
-  const lab = cards.last();
+  const lab = cards.nth(13);
   await expect(lab).toHaveAttribute("href", "/projects/agent-evaluation-lab");
   await expect(lab).toContainText("Completed");
   await expect(lab.getByTestId("project-card-diagram")).toBeVisible();

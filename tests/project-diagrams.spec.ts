@@ -107,3 +107,21 @@ test("the completed infrastructure lab shows release and restore evidence", asyn
   await expect(page.getByText("not a production recovery target or an SLO", { exact: false })).toBeVisible();
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/automated-infrastructure-cicd");
 });
+
+test("the 15th engineering card links the migration lab and Payment case studies", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#projects .home-project-grid > a");
+  await expect(cards).toHaveCount(15);
+  const lab = cards.last();
+  await expect(lab).toHaveAttribute("href", "/projects/postgresql-migration-lab");
+  await expect(lab).toHaveClass(/home-production-project/);
+  await expect(lab.getByTestId("project-card-diagram").locator(".project-map-wire")).toHaveCount(2);
+  await lab.click();
+  await expect(page.getByRole("heading", { name: "PostgreSQL Migration Lab", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Migrate without losing the source.", exact: true })).toBeVisible();
+  await expect(page.getByText("No shared datastore", { exact: false })).toBeVisible();
+  await page.getByRole("link", { name: "Payment & Ledger System", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/payment-ledger-system$/);
+  await page.getByRole("link", { name: "PostgreSQL Migration Lab", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/postgresql-migration-lab$/);
+});

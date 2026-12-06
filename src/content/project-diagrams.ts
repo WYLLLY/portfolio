@@ -115,6 +115,13 @@ const diagrams: Record<string, ProjectDiagram> = {
     points: [[52, 48, "Tenant A"], [52, 114, "Tenant B"], [211, 48, "Role check"], [211, 114, "Role check"], [371, 48, "A records"], [371, 114, "B records"]],
     paths: ["M52 48 H371", "M52 114 H371"],
   },
+  "postgresql-migration-lab": {
+    title: "Migrate without losing the source.",
+    summary: "Backfill cents, validate both amounts, then switch reads.",
+    description: "The decimal EUR column remains authoritative. Trigger updates and a restartable backfill keep the cents column derived from it. Validation gates the V2 read switch; the retained decimal column remains available for V1 rollback.",
+    points: [[55, 74, "Decimal EUR"], [158, 74, "Backfill"], [267, 74, "Validate"], [374, 111, "V1 rollback"], [374, 45, "V2 reads"]],
+    paths: ["M55 74 H267 C320 74 322 45 374 45", "M374 45 H404 Q419 45 419 62 V95 Q419 111 404 111 H374"],
+  },
 };
 
 export function getProjectDiagram(slug: string): ProjectDiagram {
