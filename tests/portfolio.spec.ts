@@ -237,3 +237,16 @@ test("both analyzer pages link the clean public snapshots", async ({ page }) => 
     await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}-public`);
   }
 });
+
+test("site responses include conservative browser security headers", async ({ request }) => {
+  for (const path of ["/", "/cv", "/projects/payment-ledger-system"]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBeTruthy();
+    const headers = response.headers();
+    expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(headers["x-frame-options"]).toBe("DENY");
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["permissions-policy"]).toBe("camera=(), microphone=(), geolocation=()");
+  }
+});
