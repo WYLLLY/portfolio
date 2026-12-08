@@ -2,6 +2,8 @@
 
 A personal Software and Backend Engineering portfolio built with Next.js and TypeScript. Featured public work: Payment & Ledger System, Distributed Systems Reliability Testing, AI Task Execution Platform, and Automated Infrastructure & CI/CD. Each case study distinguishes implemented work from plans, local experiments from production evidence, and public references from private source.
 
+See [Product requirements](PRD.md) for scope, acceptance criteria and limitations.
+
 ## Run locally
 
 Use Node.js 24 and pnpm 11.25.0.
