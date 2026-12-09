@@ -18,7 +18,13 @@ for (const width of [320, 1363]) {
 
     const backendRequests: string[] = [];
     page.on("request", (request) => {
-      if (["fetch", "xhr", "websocket"].includes(request.resourceType())) backendRequests.push(request.url());
+      const url = new URL(request.url());
+      const isStaticCvPrefetch = url.origin === new URL(page.url()).origin
+        && url.pathname === "/cv" && url.searchParams.has("_rsc")
+        && request.method() === "GET" && request.headers().rsc === "1";
+      if (!isStaticCvPrefetch && ["fetch", "xhr", "websocket"].includes(request.resourceType())) {
+        backendRequests.push(request.url());
+      }
     });
     const control = demo.getByRole("button", { name: "Start replay" });
     await control.focus();
