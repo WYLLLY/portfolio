@@ -128,3 +128,56 @@ test("the second engineering card links the migration lab and Payment case studi
   await page.getByRole("link", { name: "PostgreSQL Migration Lab", exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/postgresql-migration-lab$/);
 });
+
+for (const lab of [
+  {
+    slug: "agent-evaluation-lab",
+    group: "Agent evaluation scenarios",
+    nodes: 5,
+    node: /Effect journal/,
+    detail: "append-only SQLite journal",
+    scenarios: [
+      ["Guarded run", "Expected state and effects match"],
+      ["False completion", "Regression gate blocks the candidate"],
+      ["Lost response", "One persisted report effect"],
+    ],
+  },
+  {
+    slug: "postgresql-migration-lab",
+    group: "Migration scenarios",
+    nodes: 5,
+    node: /Parity check/,
+    detail: "every row has cents",
+    scenarios: [
+      ["Read cutover", "V2 reads integer cents"],
+      ["Read rollback", "V1 reads decimal EUR again"],
+      ["Interrupted backfill", "Backfill resumes from committed progress"],
+    ],
+  },
+]) {
+  for (const width of [320, 1363]) {
+    test(`${lab.slug} has a usable architecture grid at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 936 });
+      await page.goto("/#projects");
+      await page.locator(`#projects .home-project-grid > a[href="/projects/${lab.slug}"]`).click();
+      await expect(page.getByTestId("project-case-diagram")).toBeVisible();
+
+      const grid = page.getByRole("group", { name: /Architecture components/ });
+      await expect(grid.getByRole("button")).toHaveCount(lab.nodes);
+      const node = grid.getByRole("button", { name: lab.node });
+      await node.focus();
+      await page.keyboard.press("Space");
+      await expect(node).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".ledger-node-detail")).toContainText(lab.detail);
+
+      const controls = page.getByRole("group", { name: lab.group });
+      for (const [label, outcome] of lab.scenarios) {
+        const button = controls.getByRole("button", { name: label, exact: true });
+        await button.click();
+        await expect(button).toHaveAttribute("aria-pressed", "true");
+        await expect(page.getByText(outcome, { exact: true })).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      }
+    });
+  }
+}
