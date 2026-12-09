@@ -1,0 +1,131 @@
+.demo {
+  padding: clamp(42px, 7vw, 88px) 0;
+  border-top: 1px solid var(--ledger-line);
+  scroll-margin-top: 24px;
+}
+
+.heading {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(24px, 4vw, 42px);
+}
+
+.heading h2 {
+  margin: 0;
+  color: var(--ledger-paper);
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 570;
+  line-height: 1.02;
+  letter-spacing: -.06em;
+}
+
+.heading > p:last-child,
+.panelBody p,
+.evidence p {
+  margin: 0;
+  color: var(--ledger-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.panel {
+  background: #121917;
+  border: 1px solid #445451;
+}
+
+.panelTop {
+  padding: 14px clamp(14px, 3vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: space-between;
+  border-bottom: 1px solid #3a4946;
+  color: #a6beab;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: .07em;
+}
+
+.panelBody {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  padding: clamp(14px, 3vw, 28px);
+}
+
+.panelBody h3 {
+  margin: 0;
+  color: var(--ledger-paper);
+  font-size: clamp(21px, 3vw, 33px);
+  letter-spacing: -.035em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards > * {
+  padding: clamp(9px, 2vw, 16px);
+  display: grid;
+  gap: 7px;
+  border: 1px solid #3a4946;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cards strong {
+  color: var(--ledger-paper);
+}
+
+.cards span {
+  color: #a6beab;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.counts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.controls {
+  padding: 0 clamp(14px, 3vw, 28px) clamp(14px, 3vw, 28px);
+}
+
+.controls button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #9cbe9f;
+  background: transparent;
+  color: var(--ledger-paper);
+  cursor: pointer;
+  font: inherit;
+}
+
+.controls button:hover {
+  background: #263b32;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #e9dfa9;
+  outline-offset: 3px;
+}
+
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+
+.evidence p {
+  flex-basis: 100%;
+  font-size: 13px;
+}
+
+@media (max-width: 620px) {
+  .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
