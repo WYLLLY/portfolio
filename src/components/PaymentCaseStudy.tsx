@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { PaymentArchitecture } from "./PaymentArchitecture";
+import { PaymentReplay } from "./PaymentReplay";
 import { ProjectCaseDiagram } from "./ProjectDiagram";
 import { StatusBadge } from "./StatusBadge";
 
@@ -55,6 +56,7 @@ export function PaymentCaseStudy({ project }: { project: Project }) {
             <p className="ledger-kicker">01 / PERSONAL ENGINEERING PROJECT</p>
             <h1>Payment &amp;<br />Ledger <em>System.</em></h1>
             <p className="ledger-deck">A financial backend designed around the hardest question in payments: what remains true when a request, worker, or external provider fails?</p>
+            <p><a className="inline-link" href="#demo">Try the 90-second demo <span aria-hidden="true">↗</span></a></p>
           </div>
           <aside className="ledger-hero-aside" aria-label="Project details">
             <div className="ledger-aside-status"><span>PROJECT STATUS</span><StatusBadge status={project.status} /></div>
@@ -63,6 +65,8 @@ export function PaymentCaseStudy({ project }: { project: Project }) {
             <div className="ledger-aside-field"><span>BOUNDARY</span><p>Fictional funds<br />Simulated external provider</p></div>
           </aside>
         </header>
+
+        <PaymentReplay />
 
         <ProjectCaseDiagram project={project} />
 
