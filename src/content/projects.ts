@@ -62,7 +62,7 @@ export const projects: Project[] = [
     status: "completed",
     repository: "https://github.com/WYLLLY/payment-ledger-system",
     repositoryVisibility: "public",
-    evidence: [{ kind: "Result", title: "Current GitHub verification", description: "See the locked CI checks and the PostgreSQL and HTTP jobs on the audited public revision.", href: "https://github.com/WYLLLY/payment-ledger-system/actions/runs/46996712487" }],
+    evidence: [{ kind: "Result", title: "GitHub Actions run", description: "GitHub Actions passed on 2026-12-02 at e5a49cb. Includes the PostgreSQL and HTTP jobs.", href: "https://github.com/WYLLLY/payment-ledger-system/actions/runs/46996712487" }],
     completionNote:
       "All six milestones are complete and merged. Verified on 13 October 2026: 317 tests passed, with no failures or skipped tests, and GitHub Actions passed on main. This project uses fictional funds and a simulated provider. Source code is publicly available on GitHub.",
     overview:
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     status: "completed",
     repository: "https://github.com/WYLLLY/ai-task-execution-platform",
     repositoryVisibility: "public",
-    evidence: [{ kind: "Result", title: "Current GitHub verification", description: "Includes local service integration and simulated provider, recovery, and delivery checks.", href: "https://github.com/WYLLLY/ai-task-execution-platform/actions/runs/43727193561" }],
+    evidence: [{ kind: "Result", title: "GitHub Actions run", description: "GitHub Actions passed on 2026-11-15 at 3b29635. Includes local service integration, simulated provider, recovery and delivery checks.", href: "https://github.com/WYLLLY/ai-task-execution-platform/actions/runs/43727193561" }],
     completionNote:
       "All seven backend milestones are merged. The 14–15 November audit records 834 backend tests against local services. Provider verification is synthetic; no paid OpenAI smoke has run. The repository is public.",
     overview:
@@ -483,7 +483,7 @@ export const projects: Project[] = [
     challenge: "A usable scoring service needs to separate valid predictions from requests it cannot score. The synthetic training and CI fixtures cannot establish accuracy on real fraud.",
     scope: ["Train and compare candidate models reproducibly on synthetic data.", "Load a selected, versioned artifact in a read-only scoring API.", "Reject invalid or out-of-domain inputs instead of silently assigning a score."],
     validation: ["145 pytest checks and the local HTTP smoke passed in the December audit.", "Three synthetic HTTP scores matched the saved model exactly; boundary requests were rejected as expected."],
-    evidence: [{ kind: "Result", title: "Public verification workflow", description: "Python checks and container validation on the audited revision. No real bank data or fraud performance claim.", href: "https://github.com/WYLLLY/fraud-detection-ml-service/actions/runs/43726225789" }],
+    evidence: [{ kind: "Result", title: "GitHub Actions run", description: "GitHub Actions passed on 2026-11-15 at 820441e. Includes Python and container checks with synthetic data.", href: "https://github.com/WYLLLY/fraud-detection-ml-service/actions/runs/43726225789" }],
     repository: "https://github.com/WYLLLY/fraud-detection-ml-service",
     repositoryVisibility: "public",
   },
