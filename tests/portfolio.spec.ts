@@ -250,3 +250,16 @@ test("site responses include conservative browser security headers", async ({ re
     expect(headers["permissions-policy"]).toBe("camera=(), microphone=(), geolocation=()");
   }
 });
+
+for (const [slug, revision, date, run] of [
+  ["payment-ledger-system", "e5a49cb", "2026-12-02", "46996712487"],
+  ["ai-task-execution-platform", "3b29635", "2026-11-15", "43727193561"],
+  ["fraud-detection-ml-service", "820441e", "2026-11-15", "43726225789"],
+]) {
+  test(`CI evidence on ${slug} identifies the tested revision`, async ({ page }) => {
+    await page.goto(`/projects/${slug}`);
+    const evidence = page.locator(`a[href="https://github.com/WYLLLY/${slug}/actions/runs/${run}"]`);
+    await expect(evidence).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}/actions/runs/${run}`);
+    await expect(page.getByText(`GitHub Actions passed on ${date} at ${revision}.`, { exact: false })).toBeVisible();
+  });
+}
