@@ -35,9 +35,9 @@ export default function CvPage() {
       <section className={styles.section} aria-labelledby="cv-featured">
         <h2 id="cv-featured">Start with the evidence</h2>
         <ul className={styles.projects}>
-          <li><Link href="/projects/payment-ledger-system">Payment &amp; Ledger System ↗</Link><p>Atomic transfers, a double-entry ledger, and recovery after a simulated provider timeout.</p></li>
+          <li><Link href="/projects/payment-ledger-system">Payment &amp; Ledger System ↗</Link><p>Atomic transfers, a double-entry ledger, and recovery after a simulated provider timeout. Related: <Link href="/projects/postgresql-migration-lab">PostgreSQL Migration Lab ↗</Link>.</p></li>
           <li><Link href="/projects/distributed-systems-reliability-testing">Distributed Systems Reliability Testing ↗</Link><p>Real PostgreSQL and Redis checks, controlled dependency failures and a bounded load smoke test.</p></li>
-          <li><Link href="/projects/ai-task-execution-platform">AI Task Execution Platform ↗</Link><p>Durable workers, bounded tool execution, and recovery verified with simulated providers.</p></li>
+          <li><Link href="/projects/ai-task-execution-platform">AI Task Execution Platform ↗</Link><p>Durable workers, bounded tool execution, and recovery verified with simulated providers. Related: <Link href="/projects/agent-evaluation-lab">Agent Evaluation Lab ↗</Link>.</p></li>
           <li><Link href="/projects/automated-infrastructure-cicd">Automated Infrastructure &amp; CI/CD ↗</Link><p>Reproducible local delivery, immutable artifacts, rollback and a separate PostgreSQL restore drill.</p></li>
           <li><Link href="/workflow">Agentic development with Claude Code and Codex ↗</Link><p>From acceptance criteria to separate review and automated verification.</p></li>
         </ul>

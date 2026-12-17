@@ -80,6 +80,8 @@ test("the CV shows the flagship project proofs without changing the downloads", 
     "distributed-systems-reliability-testing",
     "ai-task-execution-platform",
     "automated-infrastructure-cicd",
+    "postgresql-migration-lab",
+    "agent-evaluation-lab",
   ]) {
     await expect(featured.locator(`a[href="/projects/${slug}"]`)).toBeVisible();
   }
@@ -117,11 +119,11 @@ test("the Java and Fraud case studies link their verified public sources", async
 
 test("the bespoke Payment and AI case studies surface their audited GitHub runs", async ({ page }) => {
   for (const [slug, run] of [
-    ["payment-ledger-system", "46996712487"],
-    ["ai-task-execution-platform", "43727193561"],
+    ["payment-ledger-system", "50092496239"],
+    ["ai-task-execution-platform", "50090736764"],
   ]) {
     await page.goto(`/projects/${slug}`);
-    await expect(page.getByRole("link", { name: "View GitHub CI" })).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}/actions/runs/${run}`);
+    await expect(page.getByRole("link", { name: "Main branch CI" })).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}/actions/runs/${run}`);
   }
 });
 
@@ -251,15 +253,29 @@ test("site responses include conservative browser security headers", async ({ re
   }
 });
 
-for (const [slug, revision, date, run] of [
-  ["payment-ledger-system", "e5a49cb", "2026-12-02", "46996712487"],
-  ["ai-task-execution-platform", "3b29635", "2026-11-15", "43727193561"],
-  ["fraud-detection-ml-service", "820441e", "2026-11-15", "43726225789"],
+for (const [slug, repo, revision, date, run] of [
+  ["payment-ledger-system", "payment-ledger-system", "444a5e4", "2026-12-17", "50092496239"],
+  ["ai-task-execution-platform", "ai-task-execution-platform", "19aa9d8", "2026-12-17", "50090736764"],
+  ["postgresql-migration-lab", "postgresql-migration-lab", "d1d54cc", "2026-12-17", "50090917664"],
+  ["agent-evaluation-lab", "agent-evaluation-lab", "6db5e8f", "2026-12-17", "50090853579"],
+  ["distributed-systems-reliability-testing", "distributed-reliability-lab-public", "a0d96f5", "2026-12-17", "50090819950"],
+  ["payment-ledger-system", "payment-ledger-system", "e5a49cb", "2026-12-02", "46996712487"],
+  ["ai-task-execution-platform", "ai-task-execution-platform", "3b29635", "2026-11-15", "43727193561"],
+  ["fraud-detection-ml-service", "fraud-detection-ml-service", "820441e", "2026-11-15", "43726225789"],
 ]) {
-  test(`CI evidence on ${slug} identifies the tested revision`, async ({ page }) => {
+  test(`CI evidence on ${slug} identifies the tested revision ${revision}`, async ({ page }) => {
     await page.goto(`/projects/${slug}`);
-    const evidence = page.locator(`a[href="https://github.com/WYLLLY/${slug}/actions/runs/${run}"]`);
-    await expect(evidence).toHaveAttribute("href", `https://github.com/WYLLLY/${slug}/actions/runs/${run}`);
+    const url = `https://github.com/WYLLLY/${repo}/actions/runs/${run}`;
+    const evidence = page.locator(`a[href="${url}"]`);
+    await expect(evidence).toBeVisible();
     await expect(page.getByText(`GitHub Actions passed on ${date} at ${revision}.`, { exact: false })).toBeVisible();
   });
 }
+
+test("Agent Evaluation exposes the checked-in comparison at the verified revision", async ({ page }) => {
+  await page.goto("/projects/agent-evaluation-lab");
+  await expect(page.getByRole("link", { name: "View artifact" })).toHaveAttribute(
+    "href",
+    "https://github.com/WYLLLY/agent-evaluation-lab/blob/6db5e8f20238fcf0dc64d4a1b8766b50b328fef6/examples/comparison.json",
+  );
+});

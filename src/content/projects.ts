@@ -45,7 +45,7 @@ export type Project = {
     development: string[];
   };
   evidence?: {
-    kind: "Result" | "Metric" | "Demo" | "Screenshot";
+    kind: "Result" | "Metric" | "Demo" | "Screenshot" | "Artifact";
     title: string;
     description: string;
     href?: string;
@@ -62,7 +62,10 @@ export const projects: Project[] = [
     status: "completed",
     repository: "https://github.com/WYLLLY/payment-ledger-system",
     repositoryVisibility: "public",
-    evidence: [{ kind: "Result", title: "GitHub Actions run", description: "GitHub Actions passed on 2026-12-02 at e5a49cb. Includes the PostgreSQL and HTTP jobs.", href: "https://github.com/WYLLLY/payment-ledger-system/actions/runs/46996712487" }],
+    evidence: [
+      { kind: "Result", title: "Main branch CI", description: "GitHub Actions passed on 2026-12-17 at 444a5e4. PostgreSQL and HTTP regression checks, plus the runtime image scan.", href: "https://github.com/WYLLLY/payment-ledger-system/actions/runs/50092496239" },
+      { kind: "Result", title: "Earlier GitHub Actions run", description: "GitHub Actions passed on 2026-12-02 at e5a49cb. Includes the PostgreSQL and HTTP jobs.", href: "https://github.com/WYLLLY/payment-ledger-system/actions/runs/46996712487" },
+    ],
     completionNote:
       "All six milestones are complete and merged. Verified on 13 October 2026: 317 tests passed, with no failures or skipped tests, and GitHub Actions passed on main. This project uses fictional funds and a simulated provider. Source code is publicly available on GitHub.",
     overview:
@@ -145,7 +148,10 @@ export const projects: Project[] = [
     status: "completed",
     repository: "https://github.com/WYLLLY/ai-task-execution-platform",
     repositoryVisibility: "public",
-    evidence: [{ kind: "Result", title: "GitHub Actions run", description: "GitHub Actions passed on 2026-11-15 at 3b29635. Includes local service integration, simulated provider, recovery and delivery checks.", href: "https://github.com/WYLLLY/ai-task-execution-platform/actions/runs/43727193561" }],
+    evidence: [
+      { kind: "Result", title: "Main branch CI", description: "GitHub Actions passed on 2026-12-17 at 19aa9d8. Integration, simulated provider, recovery, delivery and release image checks.", href: "https://github.com/WYLLLY/ai-task-execution-platform/actions/runs/50090736764" },
+      { kind: "Result", title: "Earlier GitHub Actions run", description: "GitHub Actions passed on 2026-11-15 at 3b29635. Includes local service integration, simulated provider, recovery and delivery checks.", href: "https://github.com/WYLLLY/ai-task-execution-platform/actions/runs/43727193561" },
+    ],
     completionNote:
       "All seven backend milestones are merged. The 14–15 November audit records 834 backend tests against local services. Provider verification is synthetic; no paid OpenAI smoke has run. The repository is public.",
     overview:
@@ -403,7 +409,10 @@ export const projects: Project[] = [
     focus: "Distributed systems & reliability",
     status: "completed",
     completionNote: "Project 10: milestones M1–M5 delivered, with 94 tests passing in the test sandbox.",
-    evidence: [{ kind: "Result", title: "CI on the public release", description: "Build, PostgreSQL, HTTP E2E, monitoring smoke, and an isolated fault profile.", href: "https://github.com/WYLLLY/distributed-reliability-lab-public/actions/runs/47147983135" }],
+    evidence: [
+      { kind: "Result", title: "Main branch CI", description: "GitHub Actions passed on 2026-12-17 at a0d96f5. PostgreSQL, HTTP E2E and controlled dependency-fault checks against disposable services.", href: "https://github.com/WYLLLY/distributed-reliability-lab-public/actions/runs/50090819950" },
+      { kind: "Result", title: "Earlier GitHub Actions run", description: "Earlier public release: build, PostgreSQL, HTTP E2E, monitoring smoke, and an isolated fault profile.", href: "https://github.com/WYLLLY/distributed-reliability-lab-public/actions/runs/47147983135" },
+    ],
     repository: "https://github.com/WYLLLY/distributed-reliability-lab-public",
     repositoryVisibility: "public",
     overview: "I built a disposable reliability lab around a FastAPI reference service, backed by PostgreSQL and Redis. Toxiproxy introduces bounded dependency failures, Locust drives controlled load, and Prometheus and Grafana make runs observable.",
@@ -655,6 +664,10 @@ export const projects: Project[] = [
       "The no-op reports “Completed” without calling a tool. Compared with the guarded strategy, it triggered 13 regressions and the gate rejected the candidate.",
       "A separate isolated replay of AI Task Execution’s report-delivery demo confirmed exactly one persisted report effect in PostgreSQL after a lost response. The stored payload, invocation journal and terminal receipt agreed. This result is separate from the 14 SQLite scenarios.",
     ],
+    evidence: [
+      { kind: "Result", title: "Main branch CI", description: "GitHub Actions passed on 2026-12-17 at 6db5e8f. Offline evaluation tests, checked-in example consistency and the comparison gate.", href: "https://github.com/WYLLLY/agent-evaluation-lab/actions/runs/50090853579" },
+      { kind: "Artifact", title: "Checked-in comparison JSON", description: "Inspect the scripted strategy results, scenario outcomes and gate decision. This is a regression fixture, not a model benchmark.", href: "https://github.com/WYLLLY/agent-evaluation-lab/blob/6db5e8f20238fcf0dc64d4a1b8766b50b328fef6/examples/comparison.json" },
+    ],
     verifiedSections: [
       {
         title: "Engineering Decisions & Tradeoffs",
@@ -692,6 +705,7 @@ export const projects: Project[] = [
       "In one matched macOS comparison, both arms returned 360/360 successful responses. Observed HTTP p99 was 22.01 ms in a single transaction and 7.20 ms in batches; total migration time was higher in the phased arm. These are local observations, not a performance guarantee.",
     ],
     evidence: [
+      { kind: "Result", title: "Main branch CI", description: "GitHub Actions passed on 2026-12-17 at d1d54cc. PostgreSQL integration and synthetic migration checks.", href: "https://github.com/WYLLLY/postgresql-migration-lab/actions/runs/50090917664" },
       { kind: "Result", title: "Recorded synthetic run", description: "Inspect the measured counters, exact workload and limitations.", href: "https://github.com/WYLLLY/postgresql-migration-lab/blob/main/examples/verified-demo-macos.json" },
     ],
     verifiedSections: [
