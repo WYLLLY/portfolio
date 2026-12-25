@@ -89,6 +89,30 @@ test("the CV shows the flagship project proofs without changing the downloads", 
   await expect(page.getByRole("link", { name: "CV Software Engineer (français) PDF" })).toBeVisible();
 });
 
+test("CV and cover letter downloads expose mobility without a residence location", async ({ page, request }) => {
+  await page.goto("/cv");
+  const header = page.locator("main > header");
+  await expect(header).toContainText("French citizen (EU)");
+  await expect(header).toContainText("Available immediately");
+  await expect(header).toContainText("Open to international relocation at my own expense");
+  await expect(header).not.toContainText(/Paris|France/);
+  for (const [label, filename] of [
+    ["Software Engineer CV (English) PDF", "William_Decatoire_CV_Software_Engineer_EN.pdf"],
+    ["CV Software Engineer (français) PDF", "William_Decatoire_CV_Software_Engineer_FR.pdf"],
+    ["Cover letter (English) PDF", "William_Decatoire_Cover_Letter_EN.pdf"],
+    ["Lettre de motivation (français) PDF", "William_Decatoire_Cover_Letter_FR.pdf"],
+  ]) {
+    const link = page.getByRole("link", { name: label });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", `/cv/${filename}`);
+    await expect(link).toHaveAttribute("download", "");
+    const response = await request.get(`/cv/${filename}`);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
+});
+
 test("the completed local SaaS case study keeps its evidence and access scope clear", async ({ page }) => {
   await page.goto("/projects/typescript-multi-tenant-saas");
   await expect(page.locator(".case-meta")).toContainText("Completed");

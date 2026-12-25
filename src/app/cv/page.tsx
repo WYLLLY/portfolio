@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "CV | William Decatoire",
-  description: "English and French CVs for junior software engineering and Python backend development roles.",
+  description: "English and French CVs and cover letters for junior software engineering and Python backend development roles.",
   alternates: { canonical: "/cv" },
 };
 
@@ -22,7 +22,7 @@ export default function CvPage() {
       <header className={styles.header}>
         <p className="eyebrow">William Decatoire</p>
         <h1>Curriculum vitae</h1>
-        <p>Junior Software Engineer · Python Backend<br />Available immediately · Open to international relocation at my own expense</p>
+        <p>Junior Software Engineer · Python Backend<br />French citizen (EU) · Available immediately<br />Open to international relocation at my own expense · On-site, hybrid or remote</p>
       </header>
       <section className={styles.section} aria-labelledby="cv-downloads">
         <h2 id="cv-downloads">Download my CV</h2>
@@ -30,6 +30,14 @@ export default function CvPage() {
         <div className={styles.downloads}>
           <a href="/cv/William_Decatoire_CV_Software_Engineer_EN.pdf" download lang="en">Software Engineer CV (English) <span>PDF ↗</span></a>
           <a href="/cv/William_Decatoire_CV_Software_Engineer_FR.pdf" download lang="fr">CV Software Engineer (français) <span>PDF ↗</span></a>
+        </div>
+      </section>
+      <section className={styles.section} aria-labelledby="cover-letters">
+        <h2 id="cover-letters">Cover letters</h2>
+        <p>English and French versions outlining my background, availability and international mobility.</p>
+        <div className={styles.downloads}>
+          <a href="/cv/William_Decatoire_Cover_Letter_EN.pdf" download lang="en">Cover letter (English) <span>PDF ↗</span></a>
+          <a href="/cv/William_Decatoire_Cover_Letter_FR.pdf" download lang="fr">Lettre de motivation (français) <span>PDF ↗</span></a>
         </div>
       </section>
       <section className={styles.section} aria-labelledby="cv-featured">
