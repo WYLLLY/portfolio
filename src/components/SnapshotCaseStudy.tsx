@@ -1,6 +1,6 @@
 import type { Project } from "@/content/projects";
 import { ArchitectureExplorer, type ArchitectureScenario, type ScenarioKey } from "./ArchitectureExplorer";
-import { CaseStudy } from "./CaseStudy";
+import { CaseStudy, CaseStudySection } from "./CaseStudy";
 import styles from "./SnapshotCaseStudy.module.css";
 
 const nodes = [
@@ -50,45 +50,39 @@ const scenarios: Record<ScenarioKey, ArchitectureScenario> = {
 export function SnapshotCaseStudy({ project }: { project: Project }) {
   return (
     <CaseStudy project={project}>
-      <section className={`case-section ${styles.section}`} aria-labelledby="snapshot-publication">
-        <h2 id="snapshot-publication">Publication & recovery</h2>
-        <div className="case-section-body">
-          <p>The filesystem and SQLite have separate durability boundaries. Explore how the engine orders them before a snapshot becomes visible.</p>
-          <ArchitectureExplorer
-            nodes={nodes}
-            initialNodeId="manifest"
-            scenarios={scenarios}
-            flowLabel="Read → validate → publish → commit"
-            scenarioLabel="Backup and integrity scenario"
-            scenarioLabels={{ success: "Published", failure: "Interrupted", timeout: "Corrupt object" }}
-            traceLabel="LOCAL BACKUP FLOW"
-            description="Follow the implemented publication and integrity boundaries."
-            note="Simplified behavior maps, not captured logs or a live backup. Interruption here means before the SQLite commit; a process killed after commit can leave a complete snapshot without a success response. SIGKILL tests do not establish physical power-loss durability."
-          />
-        </div>
-      </section>
-      <section className={`case-section ${styles.section}`} aria-labelledby="snapshot-demo">
-        <h2 id="snapshot-demo">Verified local demonstration</h2>
-        <div className="case-section-body">
-          <p>Two files initially share the same bytes. The next version renames one path, modifies another, deletes a distinct file and adds a duplicate.</p>
-          <dl className={styles.facts}>
-            <div><dt>Snapshots created</dt><dd>3</dd></div>
-            <div><dt>Distinct objects retained</dt><dd>3</dd></div>
-            <div><dt>Historical versions restored</dt><dd>2</dd></div>
-          </dl>
-          <div className={styles.console}>
-            <p>Command sequence / illustration of the verified workflow</p>
-            <pre><code>{`sbe --repo ./backup init
+      <CaseStudySection title="Publication & recovery" id="snapshot-publication" wide>
+        <p>The filesystem and SQLite have separate durability boundaries. Explore how the engine orders them before a snapshot becomes visible.</p>
+        <ArchitectureExplorer
+          nodes={nodes}
+          initialNodeId="manifest"
+          scenarios={scenarios}
+          flowLabel="Read → validate → publish → commit"
+          scenarioLabel="Backup and integrity scenario"
+          scenarioLabels={{ success: "Published", failure: "Interrupted", timeout: "Corrupt object" }}
+          traceLabel="LOCAL BACKUP FLOW"
+          description="Follow the implemented publication and integrity boundaries."
+          note="Simplified behavior maps, not captured logs or a live backup. Interruption here means before the SQLite commit; a process killed after commit can leave a complete snapshot without a success response. SIGKILL tests do not establish physical power-loss durability."
+        />
+      </CaseStudySection>
+      <CaseStudySection title="Verified local demonstration" id="snapshot-demo" wide>
+        <p>Two files initially share the same bytes. The next version renames one path, modifies another, deletes a distinct file and adds a duplicate.</p>
+        <dl className={styles.facts}>
+          <div><dt>Snapshots created</dt><dd>3</dd></div>
+          <div><dt>Distinct objects retained</dt><dd>3</dd></div>
+          <div><dt>Historical versions restored</dt><dd>2</dd></div>
+        </dl>
+        <div className={styles.console}>
+          <p>Command sequence / illustration of the verified workflow</p>
+          <pre><code>{`sbe --repo ./backup init
 sbe --repo ./backup backup ./source
 sbe --repo ./backup snapshots
 sbe --repo ./backup restore <snapshot-id> ./restored
 sbe --repo ./backup verify
 sbe --repo ./backup recover`}</code></pre>
-          </div>
-          <p className={styles.caption}>Counts come from the installed CLI demonstration, not a benchmark. Both historical restores were checked; verification and repeated recovery passed.</p>
-          {project.repository && <p className={styles.caption}><a href={project.repository}>View source on GitHub ↗</a></p>}
         </div>
-      </section>
+        <p className={styles.caption}>Counts come from the installed CLI demonstration, not a benchmark. Both historical restores were checked; verification and repeated recovery passed.</p>
+        {project.repository && <p className={styles.caption}><a href={project.repository}>View source on GitHub ↗</a></p>}
+      </CaseStudySection>
     </CaseStudy>
   );
 }

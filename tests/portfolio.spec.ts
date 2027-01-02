@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the full-screen identity precedes the 15-project grid on desktop", async ({ page }) => {
+test("the full-screen identity precedes the 17-project grid on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const cover = page.locator(".wd-cover");
@@ -13,7 +13,7 @@ test("the full-screen identity precedes the 15-project grid on desktop", async (
   await expect(cover.getByRole("link", { name: "View CV" })).toBeInViewport({ ratio: 1 });
   await expect(cover.locator(".project-card-diagram, a[href*='/projects/']")).toHaveCount(0);
   await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
-  await cover.getByRole("link", { name: "Explore the 15 projects" }).click();
+  await cover.getByRole("link", { name: "Explore the 17 projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
   const featured = page.locator(".home-project-grid > a:not(.home-additional-project)");
   await expect(featured).toHaveCount(4);
@@ -34,7 +34,7 @@ for (const width of [320, 390]) {
     try {
       await page.goto("/");
       await expect(page.getByRole("heading", { name: "William Decatoire", level: 1 })).toBeVisible();
-      const heroLink = page.getByRole("link", { name: "Explore the 15 projects" });
+      const heroLink = page.getByRole("link", { name: "Explore the 17 projects" });
       await expect(heroLink).toBeInViewport({ ratio: 1 });
       await expect(page.locator("#projects .home-project-grid > a").first()).not.toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -159,6 +159,8 @@ test("the illustrated home grid follows recruiter priority without changing its 
     "/projects/distributed-systems-reliability-testing",
     "/projects/agent-evaluation-lab",
     "/projects/production-platform",
+    "/projects/matching-engine-java",
+    "/projects/trading-simulator-java",
     "/projects/automated-infrastructure-cicd",
     "/projects/typescript-multi-tenant-saas",
     "/projects/api-testing-framework",
@@ -192,10 +194,9 @@ test("the illustrated home grid follows recruiter priority without changing its 
       expect(positions[1].width).toBeGreaterThan(positions[2].width);
       expect(positions[4].y).toBe(positions[5].y);
       expect(positions[4].width).toBeGreaterThan(positions[5].width);
+      expect(positions[6].y).toBe(positions[7].y);
       expect(positions[6].width).toBeLessThan(positions[7].width);
-      expect(positions[12].width).toBe(positions[0].width);
-      expect(positions[13].width).toBe(positions[0].width);
-      expect(positions[14].width).toBe(positions[0].width);
+      for (const card of positions.slice(-3)) expect(card.width).toBe(positions[0].width);
     } else {
       expect(new Set(positions.map(({ x, width }) => `${x}:${width}`)).size).toBe(1);
     }

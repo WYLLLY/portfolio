@@ -1,3 +1,4 @@
+import { fintechProjects } from "./fintech-projects";
 import { plannedProjects } from "./planned-projects";
 
 export type Project = {
@@ -718,6 +719,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  ...fintechProjects,
   ...plannedProjects,
 ];
 

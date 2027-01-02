@@ -1,4 +1,3 @@
-.section > * { min-width: 0; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 28px 0; border: 1px solid var(--line); }
 .facts > div { min-width: 0; padding: 20px 16px; border-right: 1px solid var(--line); }
 .facts > div:last-child { border-right: 0; }

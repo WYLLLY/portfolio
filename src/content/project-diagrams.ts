@@ -31,6 +31,20 @@ const diagrams: Record<string, ProjectDiagram> = {
     points: [[49, 81, "Task"], [158, 48, "State"], [158, 112, "Journal"], [284, 81, "Score"], [390, 81, "Gate"]],
     paths: ["M49 81 H82 Q107 81 116 62 T158 48 H182 C227 48 228 81 284 81 H390", "M49 81 H82 Q107 81 116 99 T158 112 H182 C227 112 228 81 284 81"],
   },
+  "matching-engine-java": {
+    title: "Commit before matching.",
+    summary: "One sequence feeds the book and its replay.",
+    description: "The command journal is authoritative. The engine still returns the committed book and accepts cancellations when diagnostic storage fails.",
+    points: [[52, 48, "Order"], [152, 48, "Journal"], [258, 48, "Book"], [361, 100, "Replay"]],
+    paths: ["M52 48 H258", "M152 48 C182 48 183 100 231 100 H361", "M258 48 H304 Q361 48 361 100"],
+  },
+  "trading-simulator-java": {
+    title: "Reconcile every fill.",
+    summary: "Cash and lots move in exact units.",
+    description: "Matching output changes the ledger only after validation. The browser reads the committed portfolio revision.",
+    points: [[47, 76, "Order"], [155, 44, "Fill"], [155, 116, "Cancel"], [278, 76, "Ledger"], [390, 76, "Portfolio"]],
+    paths: ["M47 76 C97 76 103 44 155 44 S238 76 278 76 H390", "M47 76 C97 76 103 116 155 116 S238 76 278 76"],
+  },
   "event-driven-order-processing": {
     title: "One state, many events.",
     summary: "Duplicates should not move an order twice.",
