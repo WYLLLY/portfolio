@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "CV | William Decatoire",
-  description: "English and French CVs and cover letters for junior software engineering and Python backend development roles.",
+  description: "English and French CVs and cover letters for junior software engineering and Python / Java backend development roles.",
   alternates: { canonical: "/cv" },
 };
 
@@ -22,7 +22,7 @@ export default function CvPage() {
       <header className={styles.header}>
         <p className="eyebrow">William Decatoire</p>
         <h1>Curriculum vitae</h1>
-        <p>Junior Software Engineer · Python Backend<br />French citizen (EU) · Available immediately<br />Open to international relocation at my own expense · On-site, hybrid or remote</p>
+        <p>Junior Software Engineer · Backend Python / Java<br />French citizen (EU) · Available immediately<br />Open to international relocation at my own expense · On-site, hybrid or remote</p>
       </header>
       <section className={styles.section} aria-labelledby="cv-downloads">
         <h2 id="cv-downloads">Download my CV</h2>
@@ -44,6 +44,8 @@ export default function CvPage() {
         <h2 id="cv-featured">Start with the evidence</h2>
         <ul className={styles.projects}>
           <li><Link href="/projects/payment-ledger-system">Payment &amp; Ledger System ↗</Link><p>Atomic transfers, a double-entry ledger, and recovery after a simulated provider timeout. Related: <Link href="/projects/postgresql-migration-lab">PostgreSQL Migration Lab ↗</Link>.</p></li>
+          <li><Link href="/projects/matching-engine-java">Matching Engine ↗</Link><p>Java 21, price-time FIFO, bounded concurrent admission and deterministic PostgreSQL journal replay.</p></li>
+          <li><Link href="/projects/trading-simulator-java">Trading Simulator ↗</Link><p>Simulated trading with exact-cent accounting, isolated accounts and a React / TypeScript dashboard.</p></li>
           <li><Link href="/projects/distributed-systems-reliability-testing">Distributed Systems Reliability Testing ↗</Link><p>Real PostgreSQL and Redis checks, controlled dependency failures and a bounded load smoke test.</p></li>
           <li><Link href="/projects/ai-task-execution-platform">AI Task Execution Platform ↗</Link><p>Durable workers, bounded tool execution, and recovery verified with simulated providers. Related: <Link href="/projects/agent-evaluation-lab">Agent Evaluation Lab ↗</Link>.</p></li>
           <li><Link href="/projects/automated-infrastructure-cicd">Automated Infrastructure &amp; CI/CD ↗</Link><p>Reproducible local delivery, immutable artifacts, rollback and a separate PostgreSQL restore drill.</p></li>
