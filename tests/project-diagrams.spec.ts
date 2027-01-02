@@ -275,8 +275,9 @@ test("Event-Driven Order Processing is the completed fifth illustrated project w
     await expect(order).toContainText("Completed");
     await expect(order.getByTestId("project-card-diagram")).toHaveAttribute("data-diagram-status", "completed");
     await order.click();
-    await expect(page.getByRole("heading", { name: "Event-Driven Order Processing", exact: true })).toBeVisible();
-    await expect(page.locator("main .status-badge")).toHaveText("Completed");
+    await expect(page).toHaveURL(/\/projects\/event-driven-order-processing$/);
+    await expect(page.getByRole("heading", { name: "Event-Driven Order Processing", exact: true, level: 1 })).toBeVisible();
+    await expect(page.locator(".case-meta .status-badge")).toHaveText("Completed");
     await expect(page.getByText(/56 Java tests and 2 Python delivery regression tests/)).toBeVisible();
     await expect(page.getByText(/nine fulfilled and seven rejected/)).toBeVisible();
     await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/event-driven-order-processing-java");
