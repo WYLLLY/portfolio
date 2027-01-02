@@ -46,11 +46,11 @@ const diagrams: Record<string, ProjectDiagram> = {
     paths: ["M47 76 C97 76 103 44 155 44 S238 76 278 76 H390", "M47 76 C97 76 103 116 155 116 S238 76 278 76"],
   },
   "event-driven-order-processing": {
-    title: "One state, many events.",
-    summary: "Duplicates should not move an order twice.",
-    description: "The intended flow will coordinate inventory, payment and fulfillment while enforcing valid order-state transitions. The dashed paths show a design to validate, not measured behavior.",
-    points: [[51, 81, "Order"], [166, 42, "Inventory"], [166, 122, "Payment"], [386, 81, "Fulfillment"]],
-    paths: ["M51 81 C113 81 110 42 166 42 H208 C292 42 294 81 386 81", "M51 81 C113 81 110 122 166 122 H208 C292 122 294 81 386 81"],
+    title: "Replay without repeating effects.",
+    summary: "Durable commands. One verified terminal state.",
+    description: "A simplified behavior map: the order saga publishes durable Kafka commands, consumes replies from the service-owned databases and reaches fulfillment or compensation. The verified packaged workflow retained the same business effects after restart and full event replay.",
+    points: [[45, 80, "Order"], [135, 80, "Kafka"], [238, 38, "Reserve"], [238, 114, "Payment"], [389, 80, "Terminal"]],
+    paths: ["M45 80 H135 C173 80 192 38 238 38 H265 C317 38 334 80 389 80", "M135 80 C173 80 192 114 238 114 H265 C317 114 334 80 389 80"],
   },
   "production-platform": {
     title: "Close the operational loop.",

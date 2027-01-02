@@ -122,22 +122,65 @@ export const projects: Project[] = [
     slug: "event-driven-order-processing",
     title: "Event-Driven Order Processing",
     summary:
-      "Building an asynchronous order workflow to study duplicate messages and partial failures.",
-    focus: "Distributed systems",
-    status: "in-development",
+      "Java and Kafka order orchestration with durable outbox and inbox, idempotent handlers, simulated payment reconciliation, and compensating actions.",
+    focus: "Java · Distributed systems",
+    status: "completed",
+    repository: "https://github.com/WYLLLY/event-driven-order-processing-java",
+    repositoryVisibility: "public",
+    completionNote:
+      "All eight milestones are complete and merged in version 1.0.0. Independent code review and QA approved the implementation; the hosted full-stack verification passed. The system uses fictional payments, stock and notifications; no live payment or production service is claimed.",
+    evidence: [
+      { kind: "Result", title: "Main branch CI", description: "Merged main at 3aa9beb: Java and Python tests, real PostgreSQL/Kafka integration and five-process packaged workflow; Docker Compose, Prometheus, Grafana and Jaeger smoke.", href: "https://github.com/WYLLLY/event-driven-order-processing-java/actions/runs/53296615265" },
+      { kind: "Result", title: "Independent milestone verification", description: "The final reviewed PR passed both CI jobs, including exact distributed trace verification across all five services.", href: "https://github.com/WYLLLY/event-driven-order-processing-java/actions/runs/53286060186" },
+      { kind: "Artifact", title: "Version 1.0.0", description: "Public versioned source release with a reproducible Maven build and Docker Compose demo.", href: "https://github.com/WYLLLY/event-driven-order-processing-java/releases/tag/v1.0.0" },
+    ],
     overview:
-      "This personal project will accept orders through an API and coordinate inventory, payment, fulfillment, and notification through asynchronous processing.",
+      "Five separately running Spring Boot services coordinate the asynchronous order lifecycle over Kafka. Each service owns its PostgreSQL database and login; Flyway establishes local constraints. A local Docker Compose environment includes Prometheus, a provisioned Grafana dashboard and Jaeger for trace inspection.",
     challenge:
-      "Independent workers can fail at different points. A useful system must preserve understandable order state despite repeated or out-of-order events, slow dependencies, and backlogs.",
+      "A broker acknowledgement, duplicate message or ambiguous provider outcome cannot establish whether a business effect committed. The system must preserve stock and exact-cent accounting across retries and restart, reject illegal state transitions, and compensate only after a definitive simulated outcome.",
     scope: [
-      "Model order transitions and durable event publication without assuming one-time message delivery.",
-      "Make consumers safe to retry and define bounded retries, failure handling, and backlog behavior.",
-      "Carry correlation context across work so a single order can be followed through the system.",
+      "Java 21, Spring Boot REST, PostgreSQL, Flyway and Kafka; canonical HTTP idempotency, exact integer cents and durable domain transition invariants.",
+      "Transactional outboxes and inboxes with stable message identity, per-order ordering, causation/version guards and service-owned data.",
+      "Atomic inventory reservation, simulated payment uncertainty and reconciliation without a second charge; confirmed refunds precede stock release on fulfillment failure.",
+      "Bounded consumer retry and group-specific dead-letter queues with explicit redrive; producer backoff and durable quarantine isolate failed order keys without permitting their successors to overtake.",
+      "Micrometer, OpenTelemetry W3C context through the asynchronous database boundary, Prometheus metrics, Grafana and Jaeger; reproducible Docker Compose demonstration.",
     ],
     validation: [
-      "Crash a worker during processing and verify that unfinished work can be recovered.",
-      "Deliver duplicate and out-of-order messages and inspect resulting order state.",
-      "Slow payment, fail notification, and build a queue backlog to test recovery and throughput limits.",
+      "56 Java tests and 2 Python delivery regression tests passed, with no failures or skipped Java tests. CI exercised real PostgreSQL and Kafka using Testcontainers, transactional rollback, duplicate delivery, concurrency, poison message recovery and out-of-order replies.",
+      "The packaged five-JVM harness verified successful and ambiguous payment outcomes, fulfillment compensation, insufficient inventory, idempotent retry, restart and full Kafka replay without duplicated business effects.",
+      "A synthetic concurrent run submitted 16 orders under finite inventory: nine fulfilled and seven rejected, with exact remaining stock and one terminal notification per order. This validates correctness under contention, not production throughput.",
+      "The fresh Compose demo reached FULFILLED v4, REJECTED v1 and CANCELLED v6. Prometheus scraped all five service targets, Grafana exposed the provisioned dashboard, and Jaeger contained the exact request trace across all five service names.",
+      "Independent code review and testing were required for every milestone; the full final audit approved the exact reviewed source before merge.",
+    ],
+    verifiedSections: [
+      {
+        title: "Engineering Decisions & Tradeoffs",
+        paragraphs: [
+          "An order transaction commits both the domain state and its outgoing command. At-least-once delivery can still repeat messages; a stable event identity and a local transactional inbox prevent a repeated business effect. The project does not claim distributed exactly-once delivery.",
+          "An uncertain simulated charge remains unresolved until reconciliation returns a definite outcome. Cancellation after payment requires a confirmed refund followed by inventory release; a terminal notification is recorded locally rather than sent externally.",
+        ],
+      },
+      {
+        title: "Reliability & Security",
+        paragraphs: [
+          "The producer retains failed outbox rows, uses bounded backoff and quarantines poison heads without blocking unrelated order keys. An operator must repair and explicitly redrive the same event. A consumer acknowledges the source only after its dead-letter publication succeeds.",
+          "The broker is an internal trusted boundary in this single-broker local lab. Each of the five databases has a distinct login; an independent check accepted each own-database connection and refused all 20 cross-service connections. Published local demo ports bind to loopback.",
+        ],
+      },
+      {
+        title: "Testing & Observability",
+        paragraphs: [
+          "The verification workflow runs tests against real dependencies and launches the packaged applications. Fault probes cover transaction rollback, broker disruption, duplicate messages and restart; test cases are committed as durable regressions.",
+          "The outbox stores only W3C trace context, not arbitrary request baggage. A known HTTP trace was verified across the order, inventory, payment, fulfillment and notification service spans in Jaeger; Prometheus uses bounded metric labels rather than per-order identities.",
+        ],
+      },
+      {
+        title: "Limitations",
+        paragraphs: [
+          "This is a fictional local engineering lab, not a production e-commerce platform, financial system, or distributed exactly-once implementation. The simulated payment provider and notification journal have no real external payment, shipment or message side effects.",
+          "The Compose environment uses local synthetic credentials, one Kafka broker and one PostgreSQL cluster. The measured finite-stock exercise is a correctness experiment rather than a capacity benchmark or service-level guarantee.",
+        ],
+      },
     ],
   },
   {

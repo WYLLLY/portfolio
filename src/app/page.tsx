@@ -12,6 +12,7 @@ const rankedSlugs = [
   "matching-engine-java",
   "trading-simulator-java",
   "ai-task-execution-platform",
+  "event-driven-order-processing",
   "typescript-multi-tenant-saas",
   "postgresql-migration-lab",
   "distributed-systems-reliability-testing",
@@ -24,7 +25,6 @@ const rankedSlugs = [
   "api-testing-framework",
   "fraud-detection-ml-service",
   "security-log-analyzer",
-  "event-driven-order-processing",
 ] as const;
 const rankedProjects = rankedSlugs.map((slug) => {
   const project = getProject(slug);

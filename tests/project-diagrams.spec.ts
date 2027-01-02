@@ -108,11 +108,11 @@ test("the completed infrastructure lab shows release and restore evidence", asyn
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/automated-infrastructure-cicd");
 });
 
-test("the sixth engineering card links the migration lab and Payment case studies", async ({ page }) => {
+test("the seventh engineering card links the migration lab and Payment case studies", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("#projects .home-project-grid > a");
   await expect(cards).toHaveCount(18);
-  const lab = cards.nth(5);
+  const lab = cards.nth(6);
   await expect(lab).toHaveAttribute("href", "/projects/postgresql-migration-lab");
   await expect(lab).toHaveClass(/home-ai-project/);
   await expect(lab.getByTestId("project-card-diagram").locator(".project-map-wire")).toHaveCount(2);
@@ -263,3 +263,31 @@ for (const width of [320, 1363]) {
     }
   });
 }
+
+test("Event-Driven Order Processing is the completed fifth illustrated project with verified evidence", async ({ page }) => {
+  for (const width of [1363, 390, 320]) {
+    await page.setViewportSize({ width, height: 936 });
+    await page.goto("/#projects");
+    const cards = page.locator("#projects .home-project-grid > a");
+    await expect(cards).toHaveCount(18);
+    const order = cards.nth(4);
+    await expect(order).toHaveAttribute("href", "/projects/event-driven-order-processing");
+    await expect(order).toContainText("Completed");
+    await expect(order.getByTestId("project-card-diagram")).toHaveAttribute("data-diagram-status", "completed");
+    await order.click();
+    await expect(page).toHaveURL(/\/projects\/event-driven-order-processing$/);
+    await expect(page.getByRole("heading", { name: "Event-Driven Order Processing", exact: true, level: 1 })).toBeVisible();
+    await expect(page.locator(".case-meta .status-badge")).toHaveText("Completed");
+    await expect(page.getByText(/56 Java tests and 2 Python delivery regression tests/)).toBeVisible();
+    await expect(page.getByText(/nine fulfilled and seven rejected/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/event-driven-order-processing-java");
+    await expect(page.locator('a[href="https://github.com/WYLLLY/event-driven-order-processing-java/actions/runs/53296615265"]')).toBeVisible();
+    await expect(page.locator('a[href="https://github.com/WYLLLY/event-driven-order-processing-java/releases/tag/v1.0.0"]')).toBeVisible();
+    await expect(page.getByTestId("project-case-diagram")).toHaveAttribute("data-diagram-status", "completed");
+    const control = page.getByRole("button", { name: "Compensation", exact: true });
+    await control.click();
+    await expect(control).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText("Refund confirmed · stock released · CANCELLED", { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
