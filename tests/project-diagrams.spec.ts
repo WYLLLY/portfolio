@@ -111,7 +111,7 @@ test("the completed infrastructure lab shows release and restore evidence", asyn
 test("the sixth engineering card links the migration lab and Payment case studies", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("#projects .home-project-grid > a");
-  await expect(cards).toHaveCount(17);
+  await expect(cards).toHaveCount(18);
   const lab = cards.nth(5);
   await expect(lab).toHaveAttribute("href", "/projects/postgresql-migration-lab");
   await expect(lab).toHaveClass(/home-ai-project/);
@@ -209,7 +209,7 @@ for (const lab of [
 test("every project uses the shared case-study frame on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/");
-  const paths = await page.locator("#projects .home-project-grid > a, #dsa .project-list > a")
+  const paths = await page.locator("#projects .home-project-grid > a")
     .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).pathname));
   expect(paths).toHaveLength(18);
   for (const path of paths) {
@@ -234,7 +234,7 @@ for (const width of [320, 1363]) {
     test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const cards = page.locator('#projects .home-project-grid > a, #dsa .home-project-grid > a');
+    const cards = page.locator('#projects .home-project-grid > a');
     await expect(cards).toHaveCount(18);
     await expect(cards.getByTestId('project-card-diagram')).toHaveCount(18);
     for (const project of projects) {

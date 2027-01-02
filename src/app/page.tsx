@@ -36,7 +36,7 @@ const rankedProjects = rankedSlugs.map((slug) => {
 if (new Set(rankedSlugs).size !== engineeringProjects.length || new Set(rankedSlugs).size !== rankedSlugs.length) {
   throw new Error("Rank every engineering project exactly once.");
 }
-const [payment, matching, trading, ai, ...additionalProjects] = rankedProjects;
+const [payment, matching, trading, ai, ...additionalProjects] = [...rankedProjects, ...dsaProjects];
 const completedCount = engineeringProjects.filter((project) => project.status === "completed").length;
 const developingCount = engineeringProjects.filter((project) => project.status === "in-development").length;
 const plannedCount = engineeringProjects.filter((project) => project.status === "planned").length;
@@ -47,27 +47,21 @@ const agenticWorkflow = [
   { title: "Verify", detail: "Run the suite against real dependencies and inspect the results before merging." },
 ];
 
-function AdditionalProjectCard({ project, index, full }: { project: Project; index: number; full: boolean }) {
+function AdditionalProjectCard({ project, index }: { project: Project; index: number }) {
   const number = String(index + 5).padStart(2, "0");
   const wide = index % 4 === 0 || index % 4 === 3;
-  const variant = full ? "home-production-project" : wide ? "home-order-project" : "home-ai-project";
+  const variant = wide ? "home-order-project" : "home-ai-project";
   const arrow = <span className="home-link-arrow" aria-hidden="true">↗</span>;
   const copy = <div><h3>{project.title}</h3><p>{project.summary}</p></div>;
 
   return (
-    <Link className={variant + " home-project-link home-additional-project"} href={"/projects/" + project.slug}>
-      <div className={full ? "home-production-heading" : "home-card-overline"}>
+    <Link id={project.category === "dsa" ? "dsa" : undefined} className={variant + " home-project-link home-additional-project"} href={"/projects/" + project.slug}>
+      <div className="home-card-overline">
         <span>{number} / {project.focus}</span>
         <StatusBadge status={project.status} />
       </div>
-      {full ? (
-        <div className="home-production-body">{copy}<ProjectCardDiagram project={project} />{arrow}</div>
-      ) : (
-        <>
-          <ProjectCardDiagram project={project} />
-          <div className="home-card-bottom">{copy}{arrow}</div>
-        </>
-      )}
+      <ProjectCardDiagram project={project} />
+      <div className="home-card-bottom">{copy}{arrow}</div>
     </Link>
   );
 }
@@ -92,7 +86,7 @@ export default function Home() {
          </ul>
         </div>
         <div className="wd-cover-foot">
-         <a href="#projects" className="wd-cover-scroll"><i aria-hidden="true">↓</i><span>Explore the {engineeringProjects.length} projects</span></a>
+         <a href="#projects" className="wd-cover-scroll"><i aria-hidden="true">↓</i><span>Explore the {projects.length} projects</span></a>
          <Link href="/cv" className="wd-cover-cv">View CV <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
@@ -103,7 +97,7 @@ export default function Home() {
             <p className="home-section-index">01 / SELECTED WORK</p>
             <h2 id="projects-title">Systems, examined closely.</h2>
           </div>
-          <p>{completedCount} completed projects. {developingCount} in development. {plannedCount} planned.<br />All are personal engineering work.<br /><Link href="/maintenance" className="inline-link">November maintenance reports</Link></p>
+          <p>{completedCount} completed projects. {developingCount} in development. {plannedCount} planned.<br />Plus {dsaProjects.length} algorithm practice collection.<br />All are personal engineering work.<br /><Link href="/maintenance" className="inline-link">November maintenance reports</Link></p>
         </div>
 
         <div className="home-project-grid">
@@ -137,22 +131,14 @@ export default function Home() {
             <span className="home-project-disclaimer">Bounded tool calling / durable execution</span>
           </Link>
           {additionalProjects.map((project, index) => (
-            <AdditionalProjectCard key={project.slug} project={project} index={index} full={index >= additionalProjects.length - 3} />
+            <AdditionalProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       </section>
 
-      <section className="home-dsa shell" id="dsa" aria-labelledby="dsa-title">
-        <div className="home-section-header">
-          <div><p className="home-section-index">02 / ALGORITHM PRACTICE</p><h2 id="dsa-title">Data Structures &amp; Algorithms</h2></div>
-          <p>Python exercises, worked explanations and tests. A separate collection for practising problem-solving fundamentals.</p>
-        </div>
-        <div className="project-list home-project-grid">{dsaProjects.map((project, index) => <AdditionalProjectCard key={project.slug} project={project} index={additionalProjects.length + index} full />)}</div>
-      </section>
-
       <section className="home-engineering shell" id="engineering" aria-labelledby="engineering-title">
         <div className="home-section-header">
-          <div><p className="home-section-index">03 / ENGINEERING</p><h2 id="engineering-title">How I work.</h2></div>
+          <div><p className="home-section-index">02 / ENGINEERING</p><h2 id="engineering-title">How I work.</h2></div>
           <p>Systems are shaped by the decisions that remain sound when conditions change.</p>
         </div>
         <div className="home-agentic" id="agentic-development" aria-labelledby="agentic-title">
@@ -179,7 +165,7 @@ export default function Home() {
       </section>
 
       <section className="home-contact shell" id="contact" aria-labelledby="contact-title">
-        <p className="home-section-index">04 / CONTACT</p>
+        <p className="home-section-index">03 / CONTACT</p>
         <div className="home-contact-grid"><h2 id="contact-title">Let&apos;s talk<br /><em>engineering.</em></h2><div><p>Interested in discussing a Software or Backend Engineering opportunity?</p><a className="home-contact-email" href={"mailto:" + site.email}>{site.email} <span aria-hidden="true">↗</span></a><a className="home-inline-link" href={site.github}>View GitHub profile <span aria-hidden="true">↗</span></a></div></div>
       </section>
     </main>
