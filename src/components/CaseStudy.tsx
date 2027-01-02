@@ -1,29 +1,25 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Project } from "@/content/projects";
 import { ProjectCaseDiagram } from "./ProjectDiagram";
-import { StatusBadge } from "./StatusBadge";
+import { CaseStudyFrame } from "./CaseStudyFrame";
 
-function CaseStudySection({ title, children }: { title: string; children: React.ReactNode }) {
+export function CaseStudySection({ title, children, wide = false, id }: {
+  title: string; children: ReactNode; wide?: boolean; id?: string;
+}) {
+  const headingId = id ?? `section-${title.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`;
   return (
-    <section className="case-section" aria-labelledby={`section-${title.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`}>
-      <h2 id={`section-${title.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`}>{title}</h2>
+    <section className={wide ? "case-section case-section-wide" : "case-section"} aria-labelledby={headingId}>
+      <h2 id={headingId}>{title}</h2>
       <div className="case-section-body">{children}</div>
     </section>
   );
 }
 
-export function CaseStudy({ project, children }: { project: Project; children?: ReactNode }) {
+export function CaseStudy({ project, architecture, children }: {
+  project: Project; architecture?: ReactNode; children?: ReactNode;
+}) {
   return (
-    <main id="main" className="case-study shell">
-      <Link href={project.category === "dsa" ? "/#dsa" : "/#projects"} className="back-link"><span aria-hidden="true">←</span> {project.category === "dsa" ? "DSA collection" : "All projects"}</Link>
-      <header className="case-header">
-        <p className="eyebrow"><span className="eyebrow-rule" />Personal Engineering Project{project.plan && ` / Project ${project.plan.projectNumber}`}</p>
-        <h1>{project.title}</h1>
-        <p className="case-deck">{project.summary}</p>
-        <div className="case-meta"><StatusBadge status={project.status} /><span>{project.focus}</span></div>
-      </header>
-
+    <CaseStudyFrame project={project}>
       <ProjectCaseDiagram project={project} />
 
       <div className="development-note">
@@ -36,9 +32,10 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
       </div>
 
       <div className="case-content">
-        {children}
         <CaseStudySection title={project.sectionLabels?.overview ?? "Overview"}><p>{project.overview}</p></CaseStudySection>
         <CaseStudySection title={project.sectionLabels?.challenge ?? "Engineering Challenge"}><p>{project.challenge}</p></CaseStudySection>
+        {architecture && <CaseStudySection title="System Architecture" wide>{architecture}</CaseStudySection>}
+        {children}
         {project.plan && <>
           <CaseStudySection title="Technical & Business Goals"><ul>{project.plan.goals.map((goal) => <li key={goal}>{goal}</li>)}</ul></CaseStudySection>
           <CaseStudySection title="Proposed Technology Stack"><ul>{project.plan.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul></CaseStudySection>
@@ -81,7 +78,6 @@ export function CaseStudy({ project, children }: { project: Project; children?: 
           </CaseStudySection>
         )}
       </div>
-      <Link href={project.category === "dsa" ? "/#dsa" : "/#projects"} className="case-bottom-link"><span aria-hidden="true">←</span> {project.category === "dsa" ? "Back to DSA collection" : "Back to selected projects"}</Link>
-    </main>
+    </CaseStudyFrame>
   );
 }

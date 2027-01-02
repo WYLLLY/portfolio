@@ -77,28 +77,39 @@ h1, h2, h3, p { margin-top: 0; }
 .back-link, .case-bottom-link { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; font-weight: 500; transition: color 180ms ease; }
 .back-link:hover, .case-bottom-link:hover { color: var(--accent); }
 .back-link span, .case-bottom-link span { font-size: 17px; }
-.case-header { max-width: 800px; padding-top: 90px; padding-bottom: 52px; }
-.case-header .eyebrow { margin-bottom: 26px; }
-.case-header h1 { margin-bottom: 22px; font-size: clamp(43px, 5.8vw, 72px); line-height: 1.06; letter-spacing: -.062em; font-weight: 600; }
+.case-study .case-header { max-width: 800px; padding-top: 90px; padding-bottom: 52px; }
+.case-study .case-header .eyebrow { margin-bottom: 26px; }
+.case-study .case-header h1 { margin-bottom: 22px; font-size: clamp(43px, 5.8vw, 72px); line-height: 1.06; letter-spacing: -.062em; font-weight: 600; }
 .case-deck { max-width: 680px; margin-bottom: 26px; color: var(--muted); font-size: clamp(18px, 2vw, 21px); line-height: 1.58; letter-spacing: -.022em; }
-.case-meta { display: flex; align-items: center; gap: 16px; }
-.case-meta > span:last-child { color: var(--subtle); font-size: 12px; }
+.case-study .case-meta { display: flex; align-items: center; gap: 16px; }
+.case-study .case-meta > span:last-child { color: var(--subtle); font-size: 12px; }
 .development-note { display: flex; gap: 16px; max-width: 800px; padding: 18px 22px; border: 1px solid #31434d; border-radius: 6px; background: #111b20; }
 .development-note p { max-width: 680px; margin: 0; color: #b6c8d0; font-size: 13px; line-height: 1.65; }
 .note-marker { flex: 0 0 6px; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--accent); }
-.case-content { max-width: 800px; margin-top: 64px; }
-.case-section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding-block: 34px 40px; border-top: 1px solid var(--line); }
-.case-section h2 { margin: 3px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
-.case-section-body p, .case-section-body li { color: var(--muted); font-size: 15px; line-height: 1.75; }
-.case-section-body p { margin-bottom: 16px; }
-.case-section-body p:last-child { margin-bottom: 0; }
-.case-section-body ul { margin: 0; padding-left: 20px; }
-.case-section-body li { padding-left: 6px; margin-bottom: 13px; }
-.case-section-body li:last-child { margin-bottom: 0; }
-.case-section-body li::marker { color: var(--accent); }
+.case-study .case-content { max-width: 800px; margin-top: 64px; }
+.case-study .case-section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding-block: 34px 40px; border-top: 1px solid var(--line); }
+.case-study .case-section h2 { margin: 3px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
+.case-study .case-section-body p, .case-study .case-section-body li { color: var(--muted); font-size: 15px; line-height: 1.75; }
+.case-study .case-section-body p { margin-bottom: 16px; }
+.case-study .case-section-body p:last-child { margin-bottom: 0; }
+.case-study .case-section-body ul { margin: 0; padding-left: 20px; }
+.case-study .case-section-body li { padding-left: 6px; margin-bottom: 13px; }
+.case-study .case-section-body li:last-child { margin-bottom: 0; }
+.case-study .case-section-body li::marker { color: var(--accent); }
+.ledger-page .development-note { max-width: none; padding: 20px clamp(16px, 3vw, 30px); border: 1px solid var(--ledger-line); border-radius: 0; background: #151d19; }
+.ledger-page .development-note p { color: var(--ledger-muted); font-size: 14px; }
+.ledger-page .case-content { display: grid; gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(36px, 6vw, 80px); }
+.ledger-page .case-section { display: grid; grid-template-columns: minmax(0, .35fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); padding: clamp(18px, 4vw, 50px); border: 1px solid var(--ledger-line); background: #101612; }
+.ledger-page .case-section-wide { grid-template-columns: minmax(0, 1fr); }
+.ledger-page .case-section h2 { margin: 0; color: var(--ledger-paper); font: 400 clamp(27px, 3.5vw, 45px)/1.04 var(--editorial-serif); letter-spacing: -.05em; }
+.ledger-page .case-section-body { min-width: 0; }
+.ledger-page .case-section-body > p, .ledger-page .case-section-body > :is(ul, ol) > li { color: var(--ledger-muted); font-size: 15px; line-height: 1.75; }
+.ledger-page .case-section-body > p, .ledger-page .case-section-body > :is(ul, ol) > li { margin: 0 0 14px; }
+.ledger-page .case-section-body > p:last-child, .ledger-page .case-section-body > :is(ul, ol) > li:last-child { margin-bottom: 0; }
+.ledger-page .case-section-body > :is(ul, ol) { margin: 0; padding-left: 20px; }
+.ledger-page .case-section-body > :is(ul, ol) > li::marker { color: var(--accent); }
 .inline-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: #59798b; text-underline-offset: 4px; }
 .inline-link:hover { text-decoration-color: var(--accent); }
-.case-bottom-link { margin-top: 46px; }
 .not-found { min-height: 70vh; padding-block: 128px; }
 .not-found h1 { margin: 0 0 20px; font-size: clamp(48px, 6vw, 70px); line-height: 1.06; letter-spacing: -.06em; }
 .not-found > p:not(.section-index) { color: var(--muted); font-size: 17px; line-height: 1.6; }
@@ -125,10 +136,11 @@ h1, h2, h3, p { margin-top: 0; }
   .capability-row { grid-template-columns: 1fr; gap: 6px; }
   .contact-section { padding-bottom: 96px; }
   .case-study { padding-top: 34px; padding-bottom: 88px; }
-  .case-header { padding-top: 70px; padding-bottom: 38px; }
-  .case-content { margin-top: 52px; }
-  .case-section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 28px 34px; }
-  .case-section h2 { font-size: 16px; }
+  .case-study .case-header { padding-top: 70px; padding-bottom: 38px; }
+  .case-study .case-content { margin-top: 52px; }
+  .case-study .case-section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 28px 34px; }
+  .case-study .case-section h2 { font-size: 16px; }
+  .ledger-page .case-section { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .not-found { padding-block: 96px; }
 }
 
@@ -283,8 +295,8 @@ h1, h2, h3, p { margin-top: 0; }
   .home-contact h2 { font-size: 56px; }
 }
 
-/* Payment case study. Other project pages continue to use the original template. */
-.ledger-page { --ledger-paper: #f0f2ee; --ledger-line: #35403f; --ledger-muted: #acb9b6; }
+/* Shared case-study frame and interactive panels. */
+.ledger-page { --editorial-serif: "Iowan Old Style", "Baskerville", Georgia, serif; --ledger-paper: #f0f2ee; --ledger-line: #35403f; --ledger-muted: #acb9b6; }
 .ledger-wrap.shell { width: min(100% - 72px, 1200px); }
 .ledger-back, .ledger-bottom-link { display: inline-flex; align-items: center; gap: 11px; color: #a7b5b2; font-size: 13px; transition: color 180ms ease, gap 180ms ease; }
 .ledger-back:hover, .ledger-bottom-link:hover { color: var(--ledger-paper); gap: 15px; }
@@ -292,7 +304,7 @@ h1, h2, h3, p { margin-top: 0; }
 .ledger-back span, .ledger-bottom-link span { font-size: 18px; }
 .ledger-hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(220px, .35fr); gap: clamp(45px, 7vw, 100px); padding: 102px 0 91px; }
 .ledger-kicker, .ledger-hero-aside > div > span:first-child, .ledger-section-index, .ledger-fact-strip span, .ledger-explorer-topline, .ledger-node-number, .ledger-node-detail > span, .ledger-small-label, .ledger-scenario-lead > span, .ledger-explorer-note, .ledger-decision-number, .ledger-decision > div > span, .ledger-test-count > span, .ledger-test-count small, .ledger-evidence-list > div > span, .ledger-evidence-footnote { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-.ledger-kicker { margin: 0 0 32px; color: #9db9b2; font-size: 11px; letter-spacing: .12em; }
+.ledger-kicker { margin: 0 0 32px; color: #9db9b2; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .ledger-hero h1 { margin: 0; color: var(--ledger-paper); font-size: clamp(61px, 8.8vw, 126px); font-weight: 580; letter-spacing: -.085em; line-height: .93; }
 .ledger-hero h1 em, .ledger-intro h2 em, .ledger-evidence h2 em { color: #bbccc3; font-family: Georgia, "Times New Roman", serif; font-size: .85em; font-weight: 400; letter-spacing: -.07em; }
 .ledger-deck { max-width: 715px; margin: 42px 0 0; color: #c2ceca; font-size: clamp(19px, 2vw, 25px); line-height: 1.45; letter-spacing: -.025em; }
@@ -524,7 +536,7 @@ h1, h2, h3, p { margin-top: 0; }
 .planned-architecture h3 { margin: 7px 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
 .planned-architecture .project-focus { margin: 0; }
 .planned-architecture > p { font-size: 13px; }
-.case-meta { flex-wrap: wrap; }
+.ledger-hero.case-hero h1 { font-size: clamp(38px, 8vw, 105px); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .planned-architecture { padding: 16px; }
 }

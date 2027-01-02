@@ -111,7 +111,7 @@ test("the completed infrastructure lab shows release and restore evidence", asyn
 test("the second engineering card links the migration lab and Payment case studies", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("#projects .home-project-grid > a");
-  await expect(cards).toHaveCount(15);
+  await expect(cards).toHaveCount(17);
   const lab = cards.nth(1);
   await expect(lab).toHaveAttribute("href", "/projects/postgresql-migration-lab");
   await expect(lab).toHaveClass(/home-order-project/);
@@ -140,6 +140,30 @@ for (const lab of [
       ["Guarded run", "Expected state and effects match"],
       ["False completion", "Regression gate blocks the candidate"],
       ["Lost response", "One persisted report effect"],
+    ],
+  },
+  {
+    slug: "matching-engine-java",
+    group: "Matching engine scenarios",
+    nodes: 5,
+    node: /Command journal/,
+    detail: "commits each new command before applying it",
+    scenarios: [
+      ["Partial fill", "The residual remains available"],
+      ["Diagnostic fault", "The cancellation is stored once"],
+      ["Restart", "Replay restores the same book"],
+    ],
+  },
+  {
+    slug: "trading-simulator-java",
+    group: "Trading simulator scenarios",
+    nodes: 5,
+    node: /Settlement and journal/,
+    detail: "PostgreSQL row lock",
+    scenarios: [
+      ["Settle a fill", "The portfolio reflects the fill"],
+      ["Journal limit", "The reservation is released"],
+      ["Lost response", "One order outcome is reflected"],
     ],
   },
   {
@@ -181,3 +205,26 @@ for (const lab of [
     });
   }
 }
+
+test("every project uses the shared case-study frame on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/");
+  const paths = await page.locator("#projects .home-project-grid > a, #dsa .project-list > a")
+    .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).pathname));
+  expect(paths).toHaveLength(18);
+  for (const path of paths) {
+    await page.goto(path);
+    await expect(page.locator("main.ledger-page > .ledger-wrap > .ledger-hero h1")).toBeVisible();
+    await expect(page.getByRole("complementary", { name: "Project details" })).toContainText("PROJECT STATUS");
+    await expect(page.getByTestId("project-case-diagram")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
+  }
+});
+
+test("the two FinTech case studies link to each other", async ({ page }) => {
+  await page.goto("/projects/matching-engine-java");
+  await page.getByRole("link", { name: "Trading Simulator", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/trading-simulator-java$/);
+  await page.getByRole("link", { name: "Matching Engine", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/matching-engine-java$/);
+});

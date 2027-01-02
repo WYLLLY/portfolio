@@ -15,6 +15,8 @@ const rankedSlugs = [
   "distributed-systems-reliability-testing",
   "agent-evaluation-lab",
   "production-platform",
+  "matching-engine-java",
+  "trading-simulator-java",
   "automated-infrastructure-cicd",
   "typescript-multi-tenant-saas",
   "api-testing-framework",
