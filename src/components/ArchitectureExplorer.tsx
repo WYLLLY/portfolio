@@ -29,6 +29,7 @@ type ArchitectureExplorerProps = {
   traceLabel: string;
   description: string;
   note: string;
+  systemLabel?: string;
 };
 
 const defaultScenarioLabels: Readonly<Record<ScenarioKey, string>> = {
@@ -37,7 +38,7 @@ const defaultScenarioLabels: Readonly<Record<ScenarioKey, string>> = {
 
 export function ArchitectureExplorer({
   nodes, initialNodeId, scenarios, flowLabel, scenarioLabel, traceLabel, description, note,
-  scenarioLabels = defaultScenarioLabels,
+  scenarioLabels = defaultScenarioLabels, systemLabel = "IMPLEMENTED SYSTEM / SIMPLIFIED VIEW",
 }: ArchitectureExplorerProps) {
   const [scenario, setScenario] = useState<ScenarioKey>("success");
   const [selectedNode, setSelectedNode] = useState(initialNodeId);
@@ -46,7 +47,7 @@ export function ArchitectureExplorer({
 
   return (
     <div className="ledger-explorer" data-scenario={scenario}>
-      <div className="ledger-explorer-topline"><span>IMPLEMENTED SYSTEM / SIMPLIFIED VIEW</span><span>{flowLabel}</span></div>
+      <div className="ledger-explorer-topline"><span>{systemLabel}</span><span>{flowLabel}</span></div>
       <div className="ledger-architecture-nodes" role="group" aria-label="Architecture components. Select a component to read its responsibility.">
         {nodes.map((node) => (
           <button

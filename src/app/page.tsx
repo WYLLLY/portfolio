@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ProjectCardDiagram } from "@/components/ProjectDiagram";
-import { ProjectRow } from "@/components/ProjectRow";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getProject, projects, type Project } from "@/content/projects";
 import { site } from "@/content/site";
@@ -10,20 +9,20 @@ const dsaProjects = projects.filter((project) => project.category === "dsa");
 // Recruiter-facing order. Project metadata and routes remain independent of placement.
 const rankedSlugs = [
   "payment-ledger-system",
-  "postgresql-migration-lab",
-  "ai-task-execution-platform",
-  "distributed-systems-reliability-testing",
-  "agent-evaluation-lab",
-  "production-platform",
   "matching-engine-java",
   "trading-simulator-java",
-  "automated-infrastructure-cicd",
+  "ai-task-execution-platform",
   "typescript-multi-tenant-saas",
-  "api-testing-framework",
+  "postgresql-migration-lab",
+  "distributed-systems-reliability-testing",
+  "agent-evaluation-lab",
   "multi-tenant-saas-platform",
-  "fraud-detection-ml-service",
-  "python-code-analyzer",
+  "production-platform",
+  "automated-infrastructure-cicd",
   "snapshot-backup-engine",
+  "python-code-analyzer",
+  "api-testing-framework",
+  "fraud-detection-ml-service",
   "security-log-analyzer",
   "event-driven-order-processing",
 ] as const;
@@ -37,7 +36,7 @@ const rankedProjects = rankedSlugs.map((slug) => {
 if (new Set(rankedSlugs).size !== engineeringProjects.length || new Set(rankedSlugs).size !== rankedSlugs.length) {
   throw new Error("Rank every engineering project exactly once.");
 }
-const [payment, migration, ai, reliability, ...additionalProjects] = rankedProjects;
+const [payment, matching, trading, ai, ...additionalProjects] = rankedProjects;
 const completedCount = engineeringProjects.filter((project) => project.status === "completed").length;
 const developingCount = engineeringProjects.filter((project) => project.status === "in-development").length;
 const plannedCount = engineeringProjects.filter((project) => project.status === "planned").length;
@@ -118,24 +117,24 @@ export default function Home() {
             <ProjectCardDiagram project={payment} />
           </Link>
 
-          <Link className="home-order-project home-project-link" href={"/projects/" + migration.slug}>
-            <div className="home-card-overline"><span>02 / POSTGRESQL MIGRATIONS</span><StatusBadge status={migration.status} /></div>
-            <ProjectCardDiagram project={migration} />
-            <div className="home-card-bottom"><div><h3>{migration.title}</h3><p>{migration.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
-            <span className="home-project-disclaimer">Concurrent writes / tested rollback</span>
+          <Link className="home-order-project home-project-link" href={"/projects/" + matching.slug}>
+            <div className="home-card-overline"><span>02 / JAVA MATCHING ENGINE</span><StatusBadge status={matching.status} /></div>
+            <ProjectCardDiagram project={matching} />
+            <div className="home-card-bottom"><div><h3>{matching.title}</h3><p>{matching.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+            <span className="home-project-disclaimer">Price–time priority / deterministic replay</span>
           </Link>
 
-          <Link className="home-ai-project home-project-link" href={"/projects/" + ai.slug}>
-            <div className="home-card-overline"><span>03 / AI BACKEND</span><StatusBadge status={ai.status} /></div>
-            <ProjectCardDiagram project={ai} />
-            <div className="home-card-bottom"><div><h3>{ai.title}</h3><p>{ai.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+          <Link className="home-ai-project home-project-link" href={"/projects/" + trading.slug}>
+            <div className="home-card-overline"><span>03 / JAVA TRADING SIMULATOR</span><StatusBadge status={trading.status} /></div>
+            <ProjectCardDiagram project={trading} />
+            <div className="home-card-bottom"><div><h3>{trading.title}</h3><p>{trading.summary}</p></div><span className="home-link-arrow" aria-hidden="true">↗</span></div>
+            <span className="home-project-disclaimer">Exact-cent settlement / simulated trading</span>
+          </Link>
+
+          <Link className="home-production-project home-project-link" href={"/projects/" + ai.slug}>
+            <div className="home-production-heading"><span>04 / AI BACKEND</span><StatusBadge status={ai.status} /></div>
+            <div className="home-production-body"><div><h3>{ai.title}</h3><p>{ai.summary}</p></div><ProjectCardDiagram project={ai} /><span className="home-link-arrow" aria-hidden="true">↗</span></div>
             <span className="home-project-disclaimer">Bounded tool calling / durable execution</span>
-          </Link>
-
-          <Link className="home-production-project home-project-link" href={"/projects/" + reliability.slug}>
-            <div className="home-production-heading"><span>04 / RELIABILITY ENGINEERING</span><StatusBadge status={reliability.status} /></div>
-            <div className="home-production-body"><div><h3>{reliability.title}</h3><p>{reliability.summary}</p></div><ProjectCardDiagram project={reliability} /><span className="home-link-arrow" aria-hidden="true">↗</span></div>
-            <span className="home-project-disclaimer">Controlled failures / measured recovery</span>
           </Link>
           {additionalProjects.map((project, index) => (
             <AdditionalProjectCard key={project.slug} project={project} index={index} full={index >= additionalProjects.length - 3} />
@@ -148,7 +147,7 @@ export default function Home() {
           <div><p className="home-section-index">02 / ALGORITHM PRACTICE</p><h2 id="dsa-title">Data Structures &amp; Algorithms</h2></div>
           <p>Python exercises, worked explanations and tests. A separate collection for practising problem-solving fundamentals.</p>
         </div>
-        <div className="project-list">{dsaProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index} />)}</div>
+        <div className="project-list home-project-grid">{dsaProjects.map((project, index) => <AdditionalProjectCard key={project.slug} project={project} index={additionalProjects.length + index} full />)}</div>
       </section>
 
       <section className="home-engineering shell" id="engineering" aria-labelledby="engineering-title">

@@ -19,9 +19,9 @@ test("the full-screen identity precedes the 17-project grid on desktop", async (
   await expect(featured).toHaveCount(4);
   for (const [index, slug] of [
     "payment-ledger-system",
-    "postgresql-migration-lab",
+    "matching-engine-java",
+    "trading-simulator-java",
     "ai-task-execution-platform",
-    "distributed-systems-reliability-testing",
   ].entries()) {
     await expect(featured.nth(index)).toHaveAttribute("href", `/projects/${slug}`);
     await expect(featured.nth(index)).toContainText("Completed");
@@ -154,20 +154,20 @@ test("the bespoke Payment and AI case studies surface their audited GitHub runs"
 test("the illustrated home grid follows recruiter priority without changing its layout", async ({ page }) => {
   const ordered = [
     "/projects/payment-ledger-system",
-    "/projects/postgresql-migration-lab",
-    "/projects/ai-task-execution-platform",
-    "/projects/distributed-systems-reliability-testing",
-    "/projects/agent-evaluation-lab",
-    "/projects/production-platform",
     "/projects/matching-engine-java",
     "/projects/trading-simulator-java",
-    "/projects/automated-infrastructure-cicd",
+    "/projects/ai-task-execution-platform",
     "/projects/typescript-multi-tenant-saas",
-    "/projects/api-testing-framework",
+    "/projects/postgresql-migration-lab",
+    "/projects/distributed-systems-reliability-testing",
+    "/projects/agent-evaluation-lab",
     "/projects/multi-tenant-saas-platform",
-    "/projects/fraud-detection-ml-service",
-    "/projects/python-code-analyzer",
+    "/projects/production-platform",
+    "/projects/automated-infrastructure-cicd",
     "/projects/snapshot-backup-engine",
+    "/projects/python-code-analyzer",
+    "/projects/api-testing-framework",
+    "/projects/fraud-detection-ml-service",
     "/projects/security-log-analyzer",
     "/projects/event-driven-order-processing",
   ];
@@ -232,10 +232,10 @@ test("the Java case study records the verified December dependency update", asyn
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/multi-tenant-saas-platform-public");
 });
 
-test("the completed Agent Evaluation Lab ranks fifth and connects to AI Task Execution", async ({ page }) => {
+test("the completed Agent Evaluation Lab ranks eighth and connects to AI Task Execution", async ({ page }) => {
   await page.goto("/#projects");
   const cards = page.locator("#projects .home-project-grid > a");
-  const lab = cards.nth(4);
+  const lab = cards.nth(7);
   await expect(lab).toHaveAttribute("href", "/projects/agent-evaluation-lab");
   await expect(lab).toContainText("Completed");
   await expect(lab.getByTestId("project-card-diagram")).toBeVisible();
