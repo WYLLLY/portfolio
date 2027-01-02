@@ -132,7 +132,7 @@ export const projects: Project[] = [
     evidence: [
       { kind: "Result", title: "Main branch CI", description: "Merged main at 3aa9beb: Java and Python tests, real PostgreSQL/Kafka integration and five-process packaged workflow; Docker Compose, Prometheus, Grafana and Jaeger smoke.", href: "https://github.com/WYLLLY/event-driven-order-processing-java/actions/runs/53296615265" },
       { kind: "Result", title: "Independent milestone verification", description: "The final reviewed PR passed both CI jobs, including exact distributed trace verification across all five services.", href: "https://github.com/WYLLLY/event-driven-order-processing-java/actions/runs/53286060186" },
-      { kind: "Artifact", title: "Version 1.0.0", description: "Public release and source, with executable Java artifacts and checksum manifest.", href: "https://github.com/WYLLLY/event-driven-order-processing-java/releases/tag/v1.0.0" },
+      { kind: "Artifact", title: "Version 1.0.0", description: "Public versioned source release with a reproducible Maven build and Docker Compose demo.", href: "https://github.com/WYLLLY/event-driven-order-processing-java/releases/tag/v1.0.0" },
     ],
     overview:
       "Five separately running Spring Boot services coordinate the asynchronous order lifecycle over Kafka. Each service owns its PostgreSQL database and login; Flyway establishes local constraints. A local Docker Compose environment includes Prometheus, a provisioned Grafana dashboard and Jaeger for trace inspection.",
