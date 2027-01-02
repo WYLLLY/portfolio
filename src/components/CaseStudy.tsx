@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Project } from "@/content/projects";
 import { ProjectCaseDiagram } from "./ProjectDiagram";
+import { ProjectArchitecture } from "./ProjectArchitecture";
 import { CaseStudyFrame } from "./CaseStudyFrame";
 
 export function CaseStudySection({ title, children, wide = false, id }: {
@@ -15,8 +16,8 @@ export function CaseStudySection({ title, children, wide = false, id }: {
   );
 }
 
-export function CaseStudy({ project, architecture, children }: {
-  project: Project; architecture?: ReactNode; children?: ReactNode;
+export function CaseStudy({ project, architecture, architectureTitle = "System Architecture", architectureId, children }: {
+  project: Project; architecture?: ReactNode; architectureTitle?: string; architectureId?: string; children?: ReactNode;
 }) {
   return (
     <CaseStudyFrame project={project}>
@@ -34,7 +35,7 @@ export function CaseStudy({ project, architecture, children }: {
       <div className="case-content">
         <CaseStudySection title={project.sectionLabels?.overview ?? "Overview"}><p>{project.overview}</p></CaseStudySection>
         <CaseStudySection title={project.sectionLabels?.challenge ?? "Engineering Challenge"}><p>{project.challenge}</p></CaseStudySection>
-        {architecture && <CaseStudySection title="System Architecture" wide>{architecture}</CaseStudySection>}
+        <CaseStudySection title={architectureTitle} id={architectureId} wide>{architecture ?? <ProjectArchitecture project={project} />}</CaseStudySection>
         {children}
         {project.plan && <>
           <CaseStudySection title="Technical & Business Goals"><ul>{project.plan.goals.map((goal) => <li key={goal}>{goal}</li>)}</ul></CaseStudySection>

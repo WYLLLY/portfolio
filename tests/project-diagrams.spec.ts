@@ -108,13 +108,13 @@ test("the completed infrastructure lab shows release and restore evidence", asyn
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/automated-infrastructure-cicd");
 });
 
-test("the second engineering card links the migration lab and Payment case studies", async ({ page }) => {
+test("the sixth engineering card links the migration lab and Payment case studies", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("#projects .home-project-grid > a");
   await expect(cards).toHaveCount(17);
-  const lab = cards.nth(1);
+  const lab = cards.nth(5);
   await expect(lab).toHaveAttribute("href", "/projects/postgresql-migration-lab");
-  await expect(lab).toHaveClass(/home-order-project/);
+  await expect(lab).toHaveClass(/home-ai-project/);
   await expect(lab.getByTestId("project-card-diagram").locator(".project-map-wire")).toHaveCount(2);
   await lab.click();
   await expect(page.getByRole("heading", { name: "PostgreSQL Migration Lab", exact: true })).toBeVisible();
@@ -228,3 +228,38 @@ test("the two FinTech case studies link to each other", async ({ page }) => {
   await page.getByRole("link", { name: "Matching Engine", exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/matching-engine-java$/);
 });
+
+for (const width of [320, 1363]) {
+  test(`all 18 project fiches have interactive architecture grids at ${width}px`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const cards = page.locator('#projects .home-project-grid > a, #dsa .home-project-grid > a');
+    await expect(cards).toHaveCount(18);
+    await expect(cards.getByTestId('project-card-diagram')).toHaveCount(18);
+    for (const project of projects) {
+      await page.goto(`/projects/${project.slug}`);
+      const explorer = page.locator('.ledger-explorer');
+      await expect(explorer, project.slug).toHaveCount(1);
+      await expect(explorer).toBeVisible();
+      const nodes = explorer.locator('.ledger-architecture-nodes button');
+      await expect(nodes).toHaveCount(5);
+      for (const node of await nodes.all()) {
+        await node.click();
+        await expect(node).toHaveAttribute('aria-pressed', 'true');
+        await expect(explorer.locator('.ledger-node-detail p')).not.toBeEmpty();
+      }
+      const outcomes = new Set<string>();
+      const controls = explorer.locator('.ledger-scenario-buttons button');
+      await expect(controls).toHaveCount(3);
+      for (const button of await controls.all()) {
+        await button.click();
+        await expect(button).toHaveAttribute('aria-pressed', 'true');
+        outcomes.add((await explorer.locator('.ledger-demo-state strong').innerText()).trim());
+      }
+      expect(outcomes.size, project.slug).toBe(3);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), project.slug).toBe(width);
+      if (project.status !== 'completed') await expect(explorer.locator('.ledger-explorer-topline')).toContainText('TARGET');
+    }
+  });
+}

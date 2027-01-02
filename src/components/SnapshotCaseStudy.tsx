@@ -49,8 +49,7 @@ const scenarios: Record<ScenarioKey, ArchitectureScenario> = {
 
 export function SnapshotCaseStudy({ project }: { project: Project }) {
   return (
-    <CaseStudy project={project}>
-      <CaseStudySection title="Publication & recovery" id="snapshot-publication" wide>
+    <CaseStudy project={project} architectureTitle="Publication & recovery" architectureId="snapshot-publication" architecture={<>
         <p>The filesystem and SQLite have separate durability boundaries. Explore how the engine orders them before a snapshot becomes visible.</p>
         <ArchitectureExplorer
           nodes={nodes}
@@ -63,7 +62,7 @@ export function SnapshotCaseStudy({ project }: { project: Project }) {
           description="Follow the implemented publication and integrity boundaries."
           note="Simplified behavior maps, not captured logs or a live backup. Interruption here means before the SQLite commit; a process killed after commit can leave a complete snapshot without a success response. SIGKILL tests do not establish physical power-loss durability."
         />
-      </CaseStudySection>
+      </>}>
       <CaseStudySection title="Verified local demonstration" id="snapshot-demo" wide>
         <p>Two files initially share the same bytes. The next version renames one path, modifies another, deletes a distinct file and adds a duplicate.</p>
         <dl className={styles.facts}>
