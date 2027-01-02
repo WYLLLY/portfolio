@@ -157,6 +157,7 @@ test("the illustrated home grid follows recruiter priority without changing its 
     "/projects/matching-engine-java",
     "/projects/trading-simulator-java",
     "/projects/ai-task-execution-platform",
+    "/projects/event-driven-order-processing",
     "/projects/typescript-multi-tenant-saas",
     "/projects/postgresql-migration-lab",
     "/projects/distributed-systems-reliability-testing",
@@ -169,7 +170,6 @@ test("the illustrated home grid follows recruiter priority without changing its 
     "/projects/api-testing-framework",
     "/projects/fraud-detection-ml-service",
     "/projects/security-log-analyzer",
-    "/projects/event-driven-order-processing",
     "/projects/python-dsa",
   ];
   for (const width of [1363, 390, 320]) {
@@ -237,10 +237,10 @@ test("the Java case study records the verified December dependency update", asyn
   await expect(page.getByRole("link", { name: "View project repository" })).toHaveAttribute("href", "https://github.com/WYLLLY/multi-tenant-saas-platform-public");
 });
 
-test("the completed Agent Evaluation Lab ranks eighth and connects to AI Task Execution", async ({ page }) => {
+test("the completed Agent Evaluation Lab ranks ninth and connects to AI Task Execution", async ({ page }) => {
   await page.goto("/#projects");
   const cards = page.locator("#projects .home-project-grid > a");
-  const lab = cards.nth(7);
+  const lab = cards.nth(8);
   await expect(lab).toHaveAttribute("href", "/projects/agent-evaluation-lab");
   await expect(lab).toContainText("Completed");
   await expect(lab.getByTestId("project-card-diagram")).toBeVisible();
